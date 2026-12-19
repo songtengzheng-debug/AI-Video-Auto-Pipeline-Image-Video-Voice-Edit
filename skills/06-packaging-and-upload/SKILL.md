@@ -1,4 +1,4 @@
-# 06 — Packaging and Upload (v2.0)
+# 06 — Packaging and Upload (v2.1)
 
 Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check.
 

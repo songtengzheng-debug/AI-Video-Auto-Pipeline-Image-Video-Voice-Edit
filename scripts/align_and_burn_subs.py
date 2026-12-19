@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate single-line ASS subtitles and hard-burn them with FFmpeg.
 
-Original MIT-compatible implementation for the YT- v2.0 skill suite.
+Original MIT-compatible implementation for the YT- v2.1 skill suite.
 
 Alignment sources:
   * faster-whisper word timestamps from 20-second WAV chunks (vad_filter=False)

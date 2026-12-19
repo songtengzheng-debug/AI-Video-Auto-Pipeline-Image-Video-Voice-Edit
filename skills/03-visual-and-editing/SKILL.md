@@ -1,4 +1,4 @@
-# 03 — Visuals and Editing (v2.0)
+# 03 — Visuals and Editing (v2.1)
 
 Third stage. Build picture to the locked `channel_tier` and the mixed soundtrack length.
 
@@ -8,8 +8,8 @@ Use a mix of:
 
 - copyright-safe stock (Pexels / Pixabay / Mixkit or equivalent cleared libraries)
 - original graphics, charts, and cards
-- 1–3s freeze-frames with yellow callout / zoom boxes
-- short 1–3s **muted** clips
+- freeze-frames with yellow callout / zoom boxes
+- short **muted** clips
 - side-by-side comparisons
 - progressive infographics via `matplotlib`, `playwright`, or `manim`
 
@@ -29,6 +29,20 @@ The remaining runtime uses the hybrid stack above. Do not burn the whole generat
 - Tier A: slow motion / chapter crossfades; no 2–3s rapid cuts.
 - Tier B: meaningful change every 4–8 seconds.
 - Tier C and all Shorts: change every 2–4 seconds.
+- Shorts single-shot minimum duration: **1.5–2.0 seconds**. Avoid 0.4–0.8s micro-cuts and sudden framing or zoom jumps on the same image.
+
+## Anti-Flicker & Anti-Jitter Standard
+
+Slow Ken Burns at delivery resolution is unsafe. Integer-pixel rounding every 2–3 frames produces a ~0.85–1.0 px sawtooth wobble across the background while subtitles stay still.
+
+Rules:
+
+- Prefer a `static` / `hold` clip when stillness beats motion.
+- Never run raw-resolution FFmpeg `zoompan` or integer `PIL.Image.crop()` for slow pan/zoom.
+- Always render Ken Burns with [`scripts/render_visuals.py`](../../scripts/render_visuals.py): default **8x** lanczos supersample (`scale=8*W:8*H:flags=lanczos` before `zoompan`, then lanczos downscale to `W×H`), or `--engine pillow` with float-box `Image.resize((W, H), Image.Resampling.LANCZOS, box=(left, top, right, bottom))`.
+- `--supersample` may be 6, 7, or 8. Values below 6 are rejected.
+- Burn subtitles **after** motion so the text stays rock-steady. Picture lock first, then Skill 04.
+- Do not jump scale or crop on the same still between adjacent Shorts shots.
 
 ## Visual Style Lock
 
@@ -40,6 +54,8 @@ Any 30-second test clip **must** use the exact same rendering pipeline and visua
 
 ```bash
 python3 scripts/render_visuals.py kenburns --image still.jpg --out kb.mp4 --duration 4 --aspect 16:9
+python3 scripts/render_visuals.py kenburns --engine pillow --image still.jpg --out kb.mp4 --duration 4 --aspect 16:9
+python3 scripts/render_visuals.py static --image still.jpg --out hold.mp4 --duration 2 --aspect 16:9
 python3 scripts/render_visuals.py callout --input still.jpg --out call.mp4 --box 0.2,0.3,0.5,0.3 --label "Key figure" --duration 2
 python3 scripts/render_visuals.py sidebyside --left a.jpg --right b.jpg --out ab.mp4 --left-label Before --right-label After
 python3 scripts/render_visuals.py card --title "Margin" --value "42%" --subtitle "Year over year" --out card.mp4 --engine pillow
@@ -50,7 +66,8 @@ Modes:
 
 | Mode | What it does |
 | --- | --- |
-| `kenburns` | FFmpeg `zoompan` Ken Burns with exact fps, duration, and resolution (`1920x1080` or `1080x1920`). Source is upscaled first so integer pan steps do not jitter at the edges. |
+| `kenburns` | Zero-jitter Ken Burns. Default engine supersamples 8x with lanczos, runs `zoompan` on that raster, then lanczos-downscales to `1920x1080` or `1080x1920`. `--engine pillow` uses float-box LANCZOS. |
+| `static` / `hold` | Rock-steady still clip with zero motion and zero jitter. |
 | `callout` | Freeze-frame with a yellow highlight/callout box (Pillow; FFmpeg encode) and optional zoom. |
 | `sidebyside` | Horizontal comparison with labels. |
 | `card` | Infographic/stat card via Pillow or Matplotlib. |

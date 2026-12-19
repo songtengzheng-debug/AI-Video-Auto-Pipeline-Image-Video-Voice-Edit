@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mix narration with copyright-free BGM using auto-ducking and two-pass loudnorm.
 
-Original MIT-compatible implementation for the YT- v2.0 skill suite.
+Original MIT-compatible implementation for the YT- v2.1 skill suite.
 Requires ffmpeg and ffprobe on PATH.
 """
 
