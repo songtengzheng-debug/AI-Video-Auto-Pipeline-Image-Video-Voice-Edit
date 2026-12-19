@@ -1,10 +1,10 @@
-# Delivery and publish checklist (v2.6)
+# Delivery and publish checklist (v2.7)
 
 Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
 
 ## Start
 
-- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching v2.6 specialists loaded from the Channel Archetype table in `SKILL.md`.
+- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching v2.7 specialists loaded from the Channel Archetype table in `SKILL.md`.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
 - [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone.
 - [ ] Pre-Script 3 Non-Generic Seeds written: (a) editorial stance / counter-intuitive insight, (b) concrete contrast / number / rare detail, (c) real-world takeaway or viewer-comment tie-in. No Wikipedia summary or straight plot retelling.
@@ -13,6 +13,9 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, `blueprint`, `hook_type`, `opening_visual_rhythm`, `seeds`, `line_out_uniqueness_pct`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
 - [ ] Shorts single-shot duration is at least **1.5–2.0 seconds**. No 0.4–0.8s micro-cuts.
+- [ ] Shorts: 3-second hook scored on the 10-point rubric in `skills/specialists/shorts-hooks-and-muse-os/SKILL.md`. Winning hook is **≥ 6/10**. If all five candidates scored under 6, the topic angle was rewritten before voice.
+- [ ] Every load-bearing number has a Claim Ledger line with **two independent sources** checked this session. Missing analytics stay unknown. Invented stats are forbidden. See `skills/specialists/documentary-and-whatif-explainer/SKILL.md`.
+- [ ] Chinese narrated videos: scene timings locked to measured voiceover; captions split by natural clause, never mid-word or fixed-character chops. See `skills/specialists/chinese-audio-first-narration/SKILL.md`.
 
 ## Audio
 
@@ -44,6 +47,7 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Hard-burn via FFmpeg `ass=`. Bottom-center safe margins. Exact audio alignment. Zero missing lines.
 - [ ] Shorts / 9:16: ASS margins overridden before burn-in (`MarginV` 672, `MarginR` 192, `MarginL` 64 on 1080×1920). Hard-sub sits above the YouTube Shorts title/description bar, left of the action rail, and clear of the CC overlay band. See `skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`.
 - [ ] Primary-language `.srt` exported with `scripts/align_and_burn_subs.py --srt`.
+- [ ] Chinese channels: clause-based splits still keep CJK ≤ 16 characters per line and 1:1 bilingual cue counts.
 - [ ] Both `<slug>.zh-Hant.srt` and `<slug>.en.srt` exist, with natural idiomatic translation, exact 1:1 cue count, matching timestamps, zero empty cues, and zero missing lines.
 - [ ] `scripts/check_bilingual_srt.py` returned **PASS** (exit 0).
 
@@ -53,6 +57,7 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Jitter/flicker gate ran (default on): jumps/sec ≤ 3.0, detrended amplitude ≤ 0.6 px, non-cut luminance jump ≤ 3.0. Scene-cut MAD threshold 8.0.
 - [ ] `report.json` / `report.md` include jitter, flicker, and bilingual SRT metrics.
 - [ ] Start / mid / end proof frames inspected.
+- [ ] Stickman channels: contact-sheet preview passed; every mentioned prop appeared on screen; frozen/black frame check found no accidental freeze or black gap. See `skills/specialists/stickman-and-2d-explainer/SKILL.md`.
 - [ ] Gate 2: `scripts/check_bilingual_srt.py` returned **PASS**.
 - [ ] Video uploaded **Unlisted** or **Private** to YouTube Studio. Raw file was never published before checks finished.
 - [ ] Gate 3: YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims** and zero copyright restrictions.

@@ -1,8 +1,8 @@
-# Master Orchestrator Skill (v2.6)
+# Master Orchestrator Skill (v2.7)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap.
 
-v2.6 adds a categorized specialist library under [`skills/specialists/`](./skills/specialists/). Specialists add craft. They never replace Core `01`–`08`.
+v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. Specialists add craft. They never replace Core `01`–`08`.
 
 ## Channel Archetype → Exact Skill Extraction Table
 
@@ -27,17 +27,17 @@ Do not skip a production stage. Do not invent a parallel workflow. Modules 07 an
 
 | Channel archetype | Load these specialists | Notes |
 | --- | --- | --- |
-| **Chinese Commentary / Current Affairs / Anime** | [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**ZH section**) + [`knowledge-motion-and-paper-thumb`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) + [`shorts-safe-zone-and-export-qa`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) | Safe-zone module is mandatory on every Short and every 9:16 export. Long-form still runs its 16:9 preflight. |
-| **Chinese or English Business / Brand Case Studies** | [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) + [`knowledge-motion-and-paper-thumb`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) + [`shorts-safe-zone-and-export-qa`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) | Use the ZH or EN humanize section that matches the channel primary language. |
-| **English Stickman / Science Explainer** | [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**EN section**) + [`stickman-and-2d-explainer`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) + [`shorts-safe-zone-and-export-qa`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) | Character reuse and GSAP/HTML motion still obey the v2.1 zero-jitter floor. |
-| **English Sleep / Storytelling (Tier A)** | [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**EN section**) + [`shorts-safe-zone-and-export-qa`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) (**Shorts only**) | Tier A long-form keeps slow pacing and skips burned-in subtitles by default. Any Short from this channel still uses Tier C plus the safe-zone module. |
-| **New Hands-Free / Turnkey Traffic Channel** | [`turnkey-channel-pipelines`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) + Core `01`–`08` monetization wrapper | A turnkey kit may assemble. It must still inject IP Bible + 30% Line-Out Test + `full_video_qa.py` + dual ZH/EN CC. |
+| **2D Stickman / Science Explainer (EN)** | [`stickman-and-2d-explainer`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) + [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**EN section**) + [`documentary-and-whatif-explainer`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md) (**What-If + Claim Ledger**) | Shorts also load [`shorts-safe-zone-and-export-qa`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) and [`shorts-hooks-and-muse-os`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md). Character reuse and GSAP/HTML motion still obey the v2.1 zero-jitter floor. |
+| **Business / Brand Documentary (ZH/EN)** | [`documentary-and-whatif-explainer`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md) (**7-Act Doc**) + [`knowledge-motion-and-paper-thumb`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) + [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | Use the ZH or EN humanize section that matches the channel primary language. Chinese channels also load [`chinese-audio-first-narration`](./skills/specialists/chinese-audio-first-narration/SKILL.md). Shorts also load both Shorts specialists. |
+| **Chinese Current Affairs / Knowledge & Anime/Movie Commentary** | [`chinese-audio-first-narration`](./skills/specialists/chinese-audio-first-narration/SKILL.md) + [`knowledge-motion-and-paper-thumb`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) + [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**ZH section**) | Shorts also load both Shorts specialists. Long-form still runs the 16:9 preflight. |
+| **Sleep / Ambient Long-Form** | Core `01`–`08` + [`humanize-writing-zh-en`](./skills/specialists/humanize-writing-zh-en/SKILL.md) (**EN section**) | Skip fast-cut and Shorts specialists on Tier A long-form. Load both Shorts specialists only when making bedtime Shorts. |
+| **New Turnkey Channel Setup** | [`turnkey-channel-pipelines`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) + the matching niche specialists from the rows above | A turnkey kit may assemble. It must still inject IP Bible + 30% Line-Out Test + `full_video_qa.py` + dual ZH/EN CC. |
 
 If a channel matches more than one row, load the union of those specialists. Core `01`–`08` still win on every conflict.
 
 Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass.
 
-The suite is **1 Master Skill + 8 modular Core sub-skills + 5 specialist modules + 5 Python CLI scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each channel instantiates that template once in its own local workspace as `IP_BIBLE.md`.
+The suite is **1 Master Skill + 8 modular Core sub-skills + 8 specialist modules + 5 Python CLI scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each channel instantiates that template once in its own local workspace as `IP_BIBLE.md`.
 
 ## Iron Rule (No Regression)
 
@@ -72,6 +72,8 @@ v2.5 editorial and monetization gates in Module 08 must also be complete before 
 
 v2.6 specialist gates sit beside those checks: humanize pass on the script, archetype visual craft, and Shorts safe-zone hard-sub placement when the export is 9:16.
 
+v2.7 specialist gates sit beside those checks: Shorts 3-second hook score **≥ 6/10**, a 2-independent-source Claim Ledger for every load-bearing number, Chinese audio-first clause captions when that module is loaded, and Stickman Director v3.2 contact-sheet / prop-continuity checks when that module is loaded.
+
 Right after switching to Public, post this one-line confirmation in chat:
 
 ```text
@@ -103,7 +105,7 @@ Each agent maintains its own recurring production schedule and self-audit loop. 
 
 Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, and the four monetization guardrails stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint.
 
-A v2.6 specialist may add a storyboard method, a paper thumbnail layout, or a GSAP rig. It may not import karaoke captions, stacked bilingual hard-subs, looping gameplay plates, integer-pixel Ken Burns, or a turnkey auto-upload that skips the four hard gates.
+A specialist may add a storyboard method, a paper thumbnail layout, a GSAP rig, a 7-act documentary spine, or a 3-layer Shorts hook. It may not import karaoke captions, stacked bilingual hard-subs, looping gameplay plates, integer-pixel Ken Burns, a hardcoded API-key workflow, or a turnkey auto-upload that skips the four hard gates.
 
 ## Personal IP and Anti-Template Rule
 
@@ -186,6 +188,8 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 - Latest `main` pulled at the start of every scheduled run; no legacy workflow.
 - Local `IP_BIBLE.md` instantiated; 20% fingerprint locked; blueprint `A/B/C/D` rotated and logged; Pre-Script 3 Seeds written; Line-Out Test ≥ 30%.
 - Matching specialists loaded for the channel archetype; humanize pass completed before voice.
+- Shorts 3-second hook scored ≥ 6/10; if every candidate scored under 6, the topic angle was rewritten.
+- Every load-bearing number has a 2-independent-source Claim Ledger line. No invented analytics or stats.
 - Correct pacing tier for the channel type.
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
 - Shorts hard-subs sit inside the 9:16 safe box (bottom 672 px, right 192 px, top 288 px, left 48 px on 1080×1920).
@@ -224,3 +228,20 @@ v2.6 distills techniques from these free public skills. This repository does not
 | faceless-creator-free | https://github.com/afraimhossainruman/faceless-creator-kit-free |
 | motion-preflight-qa | https://github.com/Shk2005/motion-preflight-qa |
 | storyboard-director | https://github.com/jiazehe0818/director-skills |
+
+v2.7 distills craft from these free specialist skills. Slugs only; no source trees, license wrappers, or key-handling steps are copied into this repository.
+
+| Slug | Used by |
+| --- | --- |
+| muse-youtube-shorts-faceless-channel-operating-system | `shorts-hooks-and-muse-os` |
+| 3-second-hook-check-free-9-16-shorts-hook-qa | `shorts-hooks-and-muse-os` |
+| youtube-documentary-video-maker-from-one-prompt | `documentary-and-whatif-explainer` |
+| what-if-explainer-shorts | `documentary-and-whatif-explainer` |
+| youtube-creator-intelligence-scripts-hooks-analytics | `documentary-and-whatif-explainer` |
+| video-fast | `chinese-audio-first-narration` |
+| anime-content-automation-skills | `chinese-audio-first-narration` |
+| ai-video-animator-stickman-director | `stickman-and-2d-explainer` |
+| stickman-outlier-video-pipeline-turn-viral-shorts-patterns | `stickman-and-2d-explainer` |
+| stickman-shorts-3d-ai-video-maker | craft notes only; API-key-in-HTML workflow omitted |
+| ai-shorts-reels-starter-engine-free | Shorts hook / prosody overlap; suite floor wins |
+| faceless-youtube-channel-automation | turnkey overlap; suite wrapper wins |

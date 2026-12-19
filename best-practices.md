@@ -1,6 +1,6 @@
-# Best practices (v2.6)
+# Best practices (v2.7)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching v2.6 specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
+These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching v2.7 specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
 
 ## 1. Pacing follows channel tier
 
@@ -15,6 +15,8 @@ Shorts always use Tier C and a standalone script. Do not lazily clip a Short out
 ## 2. First 30 seconds
 
 Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Spend AI image budget on the thumbnail and the first 15 seconds (90/10 rule). A new hook shape is a Module 07 experiment: one variable, cited niche pattern, 2-line rationale.
+
+Shorts also load [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md): 3-layer hook, five candidates scored 0–10, lock at **≥ 6/10**. If every candidate scores under 6, rewrite the topic angle.
 
 ## 3. Voice and mix
 
@@ -100,5 +102,7 @@ Instantiate [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)
 - Pre-define four narrative blueprints (`A` Cold-Open Mystery / Reverse Chronology, `B` Head-to-Head Contrast / Versus, `C` Turning-Point Timeline Anatomy, `D` Myth-Busting / Hidden Mistake Breakdown) and reuse visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration). Never repeat the same blueprint, hook type, or opening visual rhythm on two consecutive videos. Log `A/B/C/D` in the local ledger.
 - Before drafting, write 3 non-generic seeds: stance, concrete contrast/number/rare detail, and a real-world takeaway or comment tie-in. Ban Wikipedia summaries and straight plot retellings.
 - After drafting, run the matching ZH/EN humanize specialist, then the Line-Out Test (劃線測試). At least 30% of the script must remain unique to this channel. Synonym-swapping generic sentences does not pass.
+- Every load-bearing number needs two independent sources in a Claim Ledger. Missing analytics stay unknown. See [`skills/specialists/documentary-and-whatif-explainer/SKILL.md`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md).
+- Chinese narrated channels lock scene timings to measured voiceover and split captions by natural clause. See [`skills/specialists/chinese-audio-first-narration/SKILL.md`](./skills/specialists/chinese-audio-first-narration/SKILL.md).
 - Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle.
 - On upload, complete the YouTube Studio Altered / Synthetic content disclosure check for realistic AI visuals or realistic synthetic voices of real people/events/scenes. Stylized animation, stick figures, text/data cards, and clearly stylized illustrations do not require over-checking.

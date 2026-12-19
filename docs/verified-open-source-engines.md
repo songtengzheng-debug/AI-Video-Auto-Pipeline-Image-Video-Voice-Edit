@@ -1,6 +1,6 @@
 # Verified open-source engines (2026)
 
-Engineering reference for the v2.6 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
+Engineering reference for the v2.7 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
 
 Licenses below were checked against upstream LICENSE files and project docs in December 2026. Re-read the upstream license before shipping a derivative.
 
@@ -59,6 +59,22 @@ These free public skills informed the specialist modules. Distill techniques. Do
 | [reddit-shorts-automation](https://github.com/NewGamer62/reddit-shorts-automation) | turnkey-channel-pipelines |
 | [TinyParadoxTV](https://github.com/Ballistic99/TinyParadoxTV) | turnkey-channel-pipelines |
 | [faceless-creator-kit-free](https://github.com/afraimhossainruman/faceless-creator-kit-free) | turnkey-channel-pipelines |
+
+## v2.7 specialist upstreams (reference only)
+
+These free specialist skills informed the v2.7 modules. Distill techniques. Do not vendor their trees, license wrappers, or key-handling steps into this repository.
+
+| Slug | Used by |
+| --- | --- |
+| muse-youtube-shorts-faceless-channel-operating-system | shorts-hooks-and-muse-os |
+| 3-second-hook-check-free-9-16-shorts-hook-qa | shorts-hooks-and-muse-os |
+| youtube-documentary-video-maker-from-one-prompt | documentary-and-whatif-explainer |
+| what-if-explainer-shorts | documentary-and-whatif-explainer |
+| youtube-creator-intelligence-scripts-hooks-analytics | documentary-and-whatif-explainer |
+| video-fast | chinese-audio-first-narration |
+| anime-content-automation-skills | chinese-audio-first-narration |
+| ai-video-animator-stickman-director | stickman-and-2d-explainer |
+| stickman-outlier-video-pipeline-turn-viral-shorts-patterns | stickman-and-2d-explainer |
 
 ## Copying rules for this repository
 

@@ -1,14 +1,18 @@
-# Specialist — Stickman and 2D Explainer (v2.6)
+# Specialist — Stickman and 2D Explainer (v2.7)
 
 Load this module for **English stickman / science explainer** channels, and for any channel whose locked look is a reusable 2D character plus flat diagrams.
 
-Core Skills `01`–`08` still run in order. This specialist adds character reuse, beat-synced staging, and programmatic motion. It does **not** relax zero-jitter, single-line hard-subs, dual ZH/EN CC, or the four hard gates.
+Core Skills `01`–`08` still run in order. This specialist adds character reuse, beat-synced staging, programmatic motion, Stickman Director v3.2 framing and audio, and outlier breakout mining. It does **not** relax zero-jitter, single-line hard-subs, dual ZH/EN CC, or the four hard gates.
 
 Upstream methods distilled here:
 
 - [i-amraj/free_stick_man_video_skill](https://github.com/i-amraj/free_stick_man_video_skill)
 - [mdhassan91/explainer-director](https://github.com/mdhassan91/explainer-director)
 - [lucasnotfound59/html-explainer-video](https://github.com/lucasnotfound59/html-explainer-video)
+- Stickman Director v3.2 framing, prop continuity, mood audio, and contact-sheet QA from the v2.7 source pack
+- Small-channel outlier mining from the v2.7 source pack
+
+This repository does not vendor those trees.
 
 ## Quality-floor overrides (read first)
 
@@ -17,10 +21,13 @@ Third-party stickman kits often ask for continuous camera drift, karaoke gold ca
 | Incoming habit | Suite rule |
 | --- | --- |
 | Camera never sits still | Motion is allowed only when it stays smooth. Prefer a `static` / `hold` over jitter. Never use raw-resolution `zoompan` or integer `crop()`. |
-| Word-level karaoke / gold highlight captions | Tier B/C burn **single-line** primary-language hard-subs after picture lock. No stacked karaoke lines. |
-| Visual change every 0.5–1 s on a promo | Shorts stay Tier C: change every 2–4 s, single-shot minimum **1.5–2.0 s**. |
+| Word-level karaoke / gold highlight / 3–4 word dynamic captions | Tier B/C burn **single-line** primary-language hard-subs after picture lock. No stacked karaoke lines. |
+| Visual change every 0.5–1 s on a promo, or shots under 0.35 s | Shorts stay Tier C: change every 2–4 s, single-shot minimum **1.5–2.0 s**. |
 | Wait for a human to approve each gate | This suite self-QAs and self-publishes after the four hard gates PASS. |
 | Remotion as the default renderer | Remotion is optional and **not** unrestricted MIT. Prefer HTML/SVG + GSAP or the suite CLIs. See [`../../../docs/verified-open-source-engines.md`](../../../docs/verified-open-source-engines.md). |
+| Camera shake / snap-zoom that jitters | Prefer a `static` / `hold` over shake. Motion must stay smooth. |
+| Mix locked only to −14 LUFS | Suite window stays **−14 to −18 LUFS**. Stickman mixes may aim at −14 inside that window. |
+| Write a voice API key into a local key file or embed it in HTML | Forbidden. Use Skill 02 (`edge-tts` or `kokoro-tts`). Never store or ship a key in a deliverable. |
 
 Stylized stick figures do **not** require the YouTube Altered / Synthetic disclosure box. Record `not required` after the check. A realistic synthetic face still requires the box.
 
@@ -35,6 +42,69 @@ Lock one character sheet in the channel-local `IP_BIBLE.md` and reuse it:
 - Backgrounds may be procedural SVG or flat color fields. Keep one look per channel.
 
 A new character design is a Module 07 experiment: one variable, 30-second preview on the full pipeline, then 48–72h promote or rollback.
+
+## Outlier breakout mining (before the next script)
+
+Use this when the channel needs a new topic or a stuck series needs a structural reset. Extract patterns. Never copy a hit video.
+
+1. Lock one genre, one target viewer, and one series look in the local IP Bible before research.
+2. Collect candidate videos from public search. Record title, views, subscriber count, publish date, and channel. If a number cannot be read, write **unknown** and drop that candidate from ratio ranking. Never invent a missing count.
+3. Treat a video as an outlier candidate only when **all** of these hold, unless a recorded reason adjusts a threshold for a very small genre:
+   - channel subscribers ≤ 5,000
+   - views ≥ 50,000
+   - views / subscribers ≥ 3
+   - views / channel median views ≥ 3
+   - published within 30 days
+4. Re-open the top candidates on the video and channel pages and recompute both ratios. Watch for dropped digits. A table built from search snippets alone is not verified.
+5. Compare each outlier with a **weak video from the same channel**. Record what differs in the first seconds, structure, countable beats, and ending. Same-channel contrast isolates the pattern from channel fame.
+6. Trust a pattern only when it appears across several channels. Exclude one-time news spikes.
+7. Turn the pattern into original ideas by changing the topic, the question, the development, and the ending. Score ideas on viewer pain, title strength, stickman feasibility, and fit with the IP Bible. Produce the top one or two.
+
+A day with no candidate is a valid result. Do not force a weak outlier into the next script. Log patterns, never channel handles or URLs, in this repository.
+
+## Stickman Director v3.2
+
+Apply these staging rules on every stickman Short and on character-led explainer beats.
+
+### Centered shot-reverse-shot framing
+
+- Two-character scenes center the **active speaker**. Do not leave a character clipped on a screen edge.
+- Use a centered two-shot when both characters share the beat.
+- Reverse the shot when the speaker changes. Keep left/right continuity unless the cut is an intentional reverse.
+- Faces and key props sit inside the Shorts safe box when the export is 9:16. Load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md).
+
+### Prop continuity
+
+Every physical prop named in the narration must appear on screen in that beat and stay consistent afterward. A mentioned laptop, clock, coin, door, or note that never spawns is a failed shot. Recolor props to the IP palette. Do not invent a new mascot to hold the prop.
+
+### Mood BGM, diegetic SFX, and pre-punchline silence
+
+- Pick copyright-free BGM by mood (curious, tense, twist, or brief silence). Do not loop one static bed across every episode.
+- When a prop makes a sound the viewer should hear, duck BGM and fire a short diegetic SFX. Keep the mix inside **−14 to −18 LUFS**.
+- Leave a short beat of silence (**about 0.5–0.9 s**) immediately before the final punchline, then land the twist. The silence is a designed pause, not a missing tail. Narration tails still keep ≥ 0.3 s.
+
+### Contact-sheet preview gate
+
+Before the full render, export a frame-0 hero still and a contact sheet of cue-word stills. Inspect both:
+
+- Frame 0 reads without sound.
+- Active speaker is centered. No character or prop is clipped.
+- Every mentioned prop is visible on its beat.
+- Captions stay single-line, below faces, and inside the safe box.
+- Contrast stays crisp. No blown-out bloom on a bright set.
+
+Fix framing and re-preview. Do not start the full render on a failed contact sheet.
+
+### Frozen / black frame check
+
+After the full render, probe the file and scan for unintended freezes and black frames:
+
+```bash
+ffprobe -v quiet -print_format json -show_format -show_streams final.mp4
+ffmpeg -i final.mp4 -vf "freezedetect=n=-60dB:d=0.4,blackdetect=d=0.1" -an -f null -
+```
+
+A designed punchline silence may hold the picture. An accidental freeze, a black open longer than 0.25 s, or a black gap mid-video fails. Rebuild the defective shot. Do not patch it over in the edit.
 
 ## Beat-synced scene pacing
 
@@ -81,10 +151,10 @@ FK / SVG rig notes:
 1. Serve the scene locally. Expose a seek function such as `window.seekToTime(t)` or `window.render(t)`.
 2. Capture frames with Playwright / Chromium at the delivery size: `1920x1080` or `1080x1920`.
 3. Encode with FFmpeg to H.264, `yuv420p`, `+faststart`. Mux the mixed soundtrack after picture lock.
-4. Review a contact sheet of cue-word stills before the full render.
-5. Run the Core QA path: [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py).
+4. Review the contact-sheet preview gate above before the full render.
+5. Run the frozen / black frame check, then the Core QA path: [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py).
 
-For Shorts, also load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md) and raise hard-sub margins before burn-in.
+For Shorts, also load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md) and [`../shorts-hooks-and-muse-os/SKILL.md`](../shorts-hooks-and-muse-os/SKILL.md), and raise hard-sub margins before burn-in. What-If science Shorts also load [`../documentary-and-whatif-explainer/SKILL.md`](../documentary-and-whatif-explainer/SKILL.md) for the Claim Ledger.
 
 ## Flat explainer grammar (when the channel is diagram-first)
 
@@ -99,4 +169,4 @@ Use this when the video teaches a mechanism rather than a character gag:
 
 ## Handoff
 
-Deliver a picture-locked MP4 to Skill 04. Keep character, prop, and palette notes in the local IP Bible so the next episode reuses the same rig.
+Deliver a picture-locked MP4 to Skill 04. Keep character, prop, palette, and outlier-pattern notes in the local IP Bible so the next episode reuses the same rig.
