@@ -1,15 +1,15 @@
-# Delivery and publish checklist (v2.5)
+# Delivery and publish checklist (v2.6)
 
 Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
 
 ## Start
 
-- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video.
+- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching v2.6 specialists loaded from the Channel Archetype table in `SKILL.md`.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
 - [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone.
 - [ ] Pre-Script 3 Non-Generic Seeds written: (a) editorial stance / counter-intuitive insight, (b) concrete contrast / number / rare detail, (c) real-world takeaway or viewer-comment tie-in. No Wikipedia summary or straight plot retelling.
 - [ ] Narrative blueprint `A/B/C/D` chosen and rotated. Same blueprint, hook type, or opening visual rhythm was **not** used on the previous video.
-- [ ] After drafting, Line-Out Test (劃線測試) passed: at least **30%** of the script remains unique to this channel’s persona, angle, breakdown, or proprietary framework. Synonym-swapped generic text does not pass.
+- [ ] After drafting, the matching ZH or EN humanize specialist pass ran, then the Line-Out Test (劃線測試) passed: at least **30%** of the script remains unique to this channel’s persona, angle, breakdown, or proprietary framework. Synonym-swapped generic text does not pass.
 - [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, `blueprint`, `hook_type`, `opening_visual_rhythm`, `seeds`, `line_out_uniqueness_pct`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
 - [ ] Shorts single-shot duration is at least **1.5–2.0 seconds**. No 0.4–0.8s micro-cuts.
@@ -42,6 +42,7 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Subtitles burned **after** motion so text stays rock-steady.
 - [ ] CJK ≤ 16 characters per line; Latin ≤ 42 (or equivalent width). No stacked bursts. No dual-language stacked hard-subs.
 - [ ] Hard-burn via FFmpeg `ass=`. Bottom-center safe margins. Exact audio alignment. Zero missing lines.
+- [ ] Shorts / 9:16: ASS margins overridden before burn-in (`MarginV` 672, `MarginR` 192, `MarginL` 64 on 1080×1920). Hard-sub sits above the YouTube Shorts title/description bar, left of the action rail, and clear of the CC overlay band. See `skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`.
 - [ ] Primary-language `.srt` exported with `scripts/align_and_burn_subs.py --srt`.
 - [ ] Both `<slug>.zh-Hant.srt` and `<slug>.en.srt` exist, with natural idiomatic translation, exact 1:1 cue count, matching timestamps, zero empty cues, and zero missing lines.
 - [ ] `scripts/check_bilingual_srt.py` returned **PASS** (exit 0).
@@ -62,7 +63,8 @@ Every long-form video and every Short must pass every item before Public. One mi
 
 ## Packaging and schedule
 
-- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`. Thumbnail matches the IP Bible layout signature and locked palette.
+- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`. Thumbnail matches the IP Bible layout signature and locked palette. Knowledge channels may use the paper / editorial craft in `skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md` without copying another channel’s art.
+- [ ] If a turnkey pipeline was used, the v2.5 monetization wrapper still ran: unique IP Bible, 30% Line-Out Test, `full_video_qa.py`, and dual ZH/EN CC.
 - [ ] Top-20 YouTube results for the main keyword inspected. Title avoids cloned formulas/clichés and uses a differentiated angle (mistake / why-not / hidden-cost / contrast, not a generic “How to”).
 - [ ] Blueprint code `A/B/C/D`, hook type, and opening visual rhythm logged in the channel-local `IP_BIBLE.md` ledger.
 - [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
