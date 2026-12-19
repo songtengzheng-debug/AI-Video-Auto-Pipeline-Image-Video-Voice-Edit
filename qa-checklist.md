@@ -1,10 +1,10 @@
-# Delivery and publish checklist (v2.1)
+# Delivery and publish checklist (v2.2)
 
 Every long-form video and every Short must pass every item before review or publish. One miss blocks delivery.
 
 ## Start
 
-- [ ] Latest `main` pulled (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed.
+- [ ] Latest `main` pulled (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
 - [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
@@ -54,3 +54,11 @@ Every long-form video and every Short must pass every item before review or publ
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States)).
 - [ ] Cadence safety valve respected: unresolved QA or Content ID means no public publish.
 - [ ] Preview and publish links shared when ready.
+
+## Creative experiment (only if Module 07 was used)
+
+- [ ] Layer 1 held: skills `02`–`05` and `scripts/full_video_qa.py` unchanged in outcome (Content ID, jitter/flicker, single-line sync, no repeated footage, style lock, Private QA).
+- [ ] Inspiration cites a same-niche high-performing pattern and a 2-line rationale. No invented gimmick.
+- [ ] Exactly one new creative element versus the channel baseline.
+- [ ] New visual style, effect, transition, or format passed a 30-second preview on the exact full-video pipeline.
+- [ ] Experiment log started (hypothesis, source pattern, single change, 30s preview result). 48–72h CTR/AVD promote-or-rollback is scheduled after publish.

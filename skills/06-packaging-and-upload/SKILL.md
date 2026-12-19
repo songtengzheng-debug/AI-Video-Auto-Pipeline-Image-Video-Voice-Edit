@@ -1,4 +1,4 @@
-# 06 — Packaging and Upload (v2.1)
+# 06 — Packaging and Upload (v2.2)
 
 Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check.
 
@@ -60,3 +60,5 @@ Upload a caption track even when Tier B/C already burned subtitles. Tier A still
 ## Done
 
 The video is done only when stages 01–06 are complete, QA exited 0, Private copyright checks are clean, and packaging defaults are set.
+
+If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).

@@ -1,4 +1,4 @@
-# 04 — Subtitles and Alignment (v2.1)
+# 04 — Subtitles and Alignment (v2.2)
 
 Fourth stage. Align speech and, when the tier requires it, hard-burn single-line subtitles.
 

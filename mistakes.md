@@ -1,4 +1,4 @@
-# Failure modes (v2.1 — do not repeat)
+# Failure modes (v2.2 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -68,3 +68,8 @@ These are verified production failures. Long-form and Shorts both inherit every 
     - Render slow pan/zoom only through `scripts/render_visuals.py` (6x–8x supersampled `zoompan` or Pillow float-box `LANCZOS`). Prefer `static` / `hold` when stillness beats motion.
     - Burn subtitles after motion. Do not use 0.4–0.8s micro-cuts or sudden scale jumps on the same still. Shorts shots stay at least 1.5–2.0 seconds.
     - `scripts/full_video_qa.py` fails the master if jitter jumps exceed 3.0/sec, detrended amplitude exceeds 0.6 px, or a non-cut luminance jump exceeds 3.0.
+
+17. **Unguarded creative gimmicks**
+    - Do not add random effects, clutter, or a five-way restyle because a video “felt stale.”
+    - Follow [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md): cite a same-niche retention pattern, change one variable, pass a 30-second preview on the full-video pipeline, then promote or rollback from 48–72h CTR and AVD.
+    - Layer 1 stays locked: zero Content ID claims, zero jitter/flicker, single-line synced subtitles, zero unintentional repeated footage, preview-vs-full style lock, and the Private-upload QA gate.

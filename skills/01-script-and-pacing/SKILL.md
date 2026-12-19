@@ -1,4 +1,4 @@
-# 01 — Script and Pacing (v2.1)
+# 01 — Script and Pacing (v2.2)
 
 First production stage. Output a locked `script.json` before any voice or picture work.
 
@@ -32,6 +32,8 @@ The opening 30 seconds must earn the next minute:
 2. Show the matching visual immediately (thumbnail language, not a logo sting).
 3. Promise the payoff without dumping the whole conclusion.
 4. Avoid throat-clearing, channel intros, and “in this video I will…”.
+
+A new hook shape or opening structure is a Module 07 experiment. Cite a same-niche retention pattern, change only that one variable, and follow [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
 
 ## Standalone Shorts rule
 

@@ -1,6 +1,6 @@
 # Verified open-source engines (2026)
 
-Engineering reference for the v2.1 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
+Engineering reference for the v2.2 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
 
 Licenses below were checked against upstream LICENSE files and project docs in December 2026. Re-read the upstream license before shipping a derivative.
 
