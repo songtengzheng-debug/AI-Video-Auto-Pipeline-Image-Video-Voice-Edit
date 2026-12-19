@@ -1,4 +1,4 @@
-# 07 — Creative Evolution & Safe Experimentation (v2.2)
+# 07 — Creative Evolution & Safe Experimentation (v2.3)
 
 Cross-cutting skill. Use it whenever a producer wants to evolve craft, style, structure, or effects beyond the starter template in stages `01`–`06`.
 
@@ -27,7 +27,7 @@ A creative experiment is forbidden if it would cause any of the following:
 | --- | --- |
 | Copyright | Zero Content ID claims and zero copyright restrictions after the Private upload check. |
 | Motion | Zero background jitter and zero brightness flicker. Ken Burns stays on the supersampled / Pillow float-box path, or the shot is a static hold. |
-| Subtitles | Single-line, speech-synced cues. ASS `WrapStyle: 0`. Burn after picture motion is locked. Tier A still skips burned-in subtitles by default. |
+| Subtitles | Single-line, speech-synced primary-language hard-subs. ASS `WrapStyle: 0`. Burn after picture motion is locked. Dual `zh-Hant` + `en` `.srt` tracks stay 1:1 and both upload to YouTube Studio. Tier A still skips burned-in subtitles by default. |
 | Footage | Zero unintentional repeated footage. Copyrighted motion inserts stay 1–3 seconds. |
 | Style lock | The 30-second preview and the full video use the exact same rendering pipeline and visual style. |
 | QA gate | `scripts/full_video_qa.py` from `0:00` to the end, then a Private YouTube Studio upload with a clean copyright check, before publish. |

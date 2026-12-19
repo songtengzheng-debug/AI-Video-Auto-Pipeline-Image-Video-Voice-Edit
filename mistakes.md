@@ -1,4 +1,4 @@
-# Failure modes (v2.2 — do not repeat)
+# Failure modes (v2.3 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -26,9 +26,11 @@ These are verified production failures. Long-form and Shorts both inherit every 
    - A single alignment score, a file-exists check, or probing an unfinished render is not QA.
    - Run `scripts/full_video_qa.py` on the finished file from `0:00` to the end.
 
-7. **Missing YouTube CC track**
-   - After hard-burn (Tier B/C), also upload a CC track for search and accessibility.
-   - Tier A sleep/ambient skips burned-in subtitles by default; still upload a CC track when speech is present.
+7. **Missing or single-language YouTube CC track**
+   - After hard-burn (Tier B/C), upload **both** `<slug>.zh-Hant.srt` and `<slug>.en.srt` in YouTube Studio → Subtitles (字幕).
+   - Tier A sleep/ambient skips burned-in subtitles by default; still upload both CC tracks when speech is present.
+   - The same dual-track rule applies to Shorts.
+   - Primary language stays burned on screen. Dual CC lets viewers toggle the secondary language, indexes both languages, and prepares 1:1 files for Multi-Language Audio (多音軌).
 
 8. **Delivery without links**
    - When a preview or upload is ready, share the actual video link. Do not report completion without it.
@@ -72,4 +74,9 @@ These are verified production failures. Long-form and Shorts both inherit every 
 17. **Unguarded creative gimmicks**
     - Do not add random effects, clutter, or a five-way restyle because a video “felt stale.”
     - Follow [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md): cite a same-niche retention pattern, change one variable, pass a 30-second preview on the full-video pipeline, then promote or rollback from 48–72h CTR and AVD.
-    - Layer 1 stays locked: zero Content ID claims, zero jitter/flicker, single-line synced subtitles, zero unintentional repeated footage, preview-vs-full style lock, and the Private-upload QA gate.
+    - Layer 1 stays locked: zero Content ID claims, zero jitter/flicker, single-line synced primary-language subtitles, dual `zh-Hant` + `en` CC tracks, zero unintentional repeated footage, preview-vs-full style lock, and the Private-upload QA gate.
+
+18. **Broken bilingual SRT pair**
+    - Do not ship a video with only one `.srt`, mismatched cue counts, drifted timestamps, empty cues, placeholder text, or word-for-word untranslated lines.
+    - Keep `<slug>.zh-Hant.srt` and `<slug>.en.srt` on the same cue grid. Validate with `scripts/check_bilingual_srt.py` before upload.
+    - Do not hard-burn the secondary language or stack both languages on screen.

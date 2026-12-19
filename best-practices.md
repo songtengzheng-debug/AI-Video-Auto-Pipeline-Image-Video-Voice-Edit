@@ -1,4 +1,4 @@
-# Best practices (v2.2)
+# Best practices (v2.3)
 
 These standards apply to long-form videos and Shorts. Pull latest `main` first. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template.
 
@@ -42,8 +42,12 @@ Anti-Flicker & Anti-Jitter Standard:
 - Generate word-level times with `faster-whisper` or WhisperX from the final mix.
 - Write ASS with `PlayResX`/`PlayResY`, **`WrapStyle: 0`**, bottom-center safe margins, and explicit single-line splitting.
 - Never set `WrapStyle: 2` (that disables wrapping).
-- Hard-burn with the FFmpeg `ass=` filter via `scripts/align_and_burn_subs.py` **after** picture motion is locked.
-- Tier A skips burned-in subtitles by default.
+- Hard-burn the channel primary language with the FFmpeg `ass=` filter via `scripts/align_and_burn_subs.py` **after** picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels.
+- Export the aligned primary `.srt` with `--srt`. Translate cue-for-cue into the secondary language without changing timestamps.
+- Keep both `<slug>.zh-Hant.srt` and `<slug>.en.srt` for every long-form video and every Short with speech. Cue counts must match 1:1. Translations stay natural and idiomatic.
+- Validate the pair with `scripts/check_bilingual_srt.py` or `scripts/full_video_qa.py --zh-srt --en-srt`.
+- Tier A skips burned-in subtitles by default, and still keeps both CC tracks when speech is present.
+- Hard-burn one language only. Do not stack Chinese and English on screen.
 
 ## 6. Full-length QA
 
@@ -58,12 +62,13 @@ Run `scripts/full_video_qa.py` from `0:00` to the end:
   - fail if within-shot `>= 0.5 px` shifts occur `> 3.0` times/sec
   - fail if detrended cumulative amplitude exceeds `0.6 px`
   - fail if a non-cut luminance jump exceeds `3.0`
+- bilingual SRT gate (`--zh-srt` + `--en-srt`): 1:1 cue count, timestamp drift ≤ 0.05s, no empty/placeholder cues, CJK in `zh-Hant`, Latin letters in `en`
 
 Then upload **Private** in YouTube Studio and confirm zero Content ID claims before publishing.
 
 ## 7. Packaging
 
-Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States)). Keep a cadence safety valve: do not publish if QA or Content ID is unresolved.
+Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, indexes both languages in search, and prepares 1:1 files for future Multi-Language Audio (多音軌). Keep a cadence safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved.
 
 ## 8. Local TTS fallback
 
@@ -71,7 +76,7 @@ If online `edge-tts` fails (SSL/proxy/auth), switch to local `kokoro-tts`. The f
 
 ## 9. Creative evolution stays inside the quality floor
 
-Skills `02`–`05` and `scripts/full_video_qa.py` are Layer 1. No experiment may add Content ID risk, jitter/flicker, stacked subtitles, repeated footage, or a preview-vs-full style mismatch.
+Skills `02`–`05` and `scripts/full_video_qa.py` are Layer 1. No experiment may add Content ID risk, jitter/flicker, stacked subtitles, dropped bilingual CC tracks, repeated footage, or a preview-vs-full style mismatch.
 
 Layer 2 allows craft to improve:
 

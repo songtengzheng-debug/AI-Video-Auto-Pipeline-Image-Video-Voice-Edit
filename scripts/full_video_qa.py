@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full-length 0:00-to-end technical and visual QA gate.
 
-Original MIT-compatible implementation for the YT- v2.1 skill suite.
+Original MIT-compatible implementation for the YT- v2.3 skill suite.
 
 Checks:
   1. ffprobe stream/duration/audio/resolution + ebur128/loudnorm loudness
@@ -10,6 +10,7 @@ Checks:
   4. Missing subtitle gaps during ongoing speech and <0.6s flash subtitles
   5. Non-adjacent repeated clip detection (grayscale+color correlation + dHash)
   6. Background jitter and brightness flicker (phase correlation, native fps)
+  7. Optional bilingual SRT gate (--zh-srt/--en-srt or --bilingual-srt)
 
 Exit code 0 on pass, 1 on critical QA failures.
 """
@@ -30,6 +31,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from check_bilingual_srt import TIMESTAMP_TOLERANCE_SEC, check_bilingual_srt  # noqa: E402
 
 
 LUFS_MIN = -18.5
@@ -454,7 +460,12 @@ def whisper_speech_segments(media: Path, language: str, chunk_sec: float = 20.0)
         extract_wav(media, wav_path)
         duration = wav_duration(wav_path)
         n_chunks = max(1, math.ceil(duration / chunk_sec))
-        lang = None if language == "auto" else language
+        if language == "auto":
+            lang = None
+        elif str(language).lower().startswith("zh"):
+            lang = "zh"
+        else:
+            lang = language
         for index in range(n_chunks):
             start = index * chunk_sec
             length = min(chunk_sec, max(0.0, duration - start))
@@ -905,6 +916,7 @@ def analyze_background_jitter(
 def write_reports(out_dir: Path, report: dict) -> None:
     (out_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     jitter = report.get("jitter") or {}
+    bilingual = report.get("bilingual_srt") or {}
     lines = [
         f"# Full video QA report",
         "",
@@ -914,9 +926,23 @@ def write_reports(out_dir: Path, report: dict) -> None:
         f"- Resolution: {report.get('resolution')}",
         f"- Loudness I: {report.get('loudness', {}).get('ebur128_i')}",
         "",
-        "## Background jitter and brightness flicker",
+        "## Bilingual SRT (zh-Hant + en)",
         "",
     ]
+    if not bilingual or bilingual.get("enabled") is False:
+        lines.append("Bilingual SRT check skipped (pass --zh-srt and --en-srt to enable).")
+    else:
+        lines.extend(
+            [
+                f"- Result: **{bilingual.get('result')}**",
+                f"- zh-Hant: `{bilingual.get('zh_srt')}` ({bilingual.get('zh_cue_count')} cues)",
+                f"- en: `{bilingual.get('en_srt')}` ({bilingual.get('en_cue_count')} cues)",
+                f"- Max start drift: {bilingual.get('max_start_drift_sec')} s",
+                f"- Max end drift: {bilingual.get('max_end_drift_sec')} s",
+                f"- Tolerance: {bilingual.get('tolerance_sec')} s",
+            ]
+        )
+    lines.extend(["", "## Background jitter and brightness flicker", ""])
     if not jitter or jitter.get("enabled") is False:
         lines.append("Jitter/flicker check skipped.")
     else:
@@ -951,7 +977,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--video", required=True, help="Final video path")
     parser.add_argument("--out", required=True, help="Output directory for reports and proof frames")
-    parser.add_argument("--language", choices=["zh", "en", "auto"], default="auto")
+    parser.add_argument("--language", choices=["zh", "zh-Hant", "en", "auto"], default="auto")
     parser.add_argument(
         "--skip-subtitles",
         action="store_true",
@@ -977,7 +1003,31 @@ def build_parser() -> argparse.ArgumentParser:
         default="any",
         help="Optional aspect-ratio check",
     )
+    parser.add_argument("--zh-srt", help="Traditional Chinese YouTube CC .srt path")
+    parser.add_argument("--en-srt", help="English YouTube CC .srt path")
+    parser.add_argument(
+        "--bilingual-srt",
+        nargs=2,
+        metavar=("ZH_SRT", "EN_SRT"),
+        help="Bilingual SRT pair: zh-Hant path then en path",
+    )
+    parser.add_argument(
+        "--srt-tolerance",
+        type=float,
+        default=TIMESTAMP_TOLERANCE_SEC,
+        help="Max bilingual SRT timestamp drift in seconds (default: 0.05)",
+    )
     return parser
+
+
+def resolve_bilingual_paths(args: argparse.Namespace) -> tuple[str | None, str | None]:
+    if args.bilingual_srt and (args.zh_srt or args.en_srt):
+        die("use either --bilingual-srt or --zh-srt/--en-srt, not both")
+    if args.bilingual_srt:
+        return args.bilingual_srt[0], args.bilingual_srt[1]
+    if bool(args.zh_srt) != bool(args.en_srt):
+        die("bilingual SRT QA requires both --zh-srt and --en-srt")
+    return args.zh_srt, args.en_srt
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1077,6 +1127,26 @@ def main(argv: list[str] | None = None) -> int:
         )
         findings.extend(jitter_findings)
 
+    zh_srt, en_srt = resolve_bilingual_paths(args)
+    bilingual_metrics: dict = {"enabled": False}
+    if zh_srt and en_srt:
+        bilingual_metrics = check_bilingual_srt(zh_srt, en_srt, tolerance=args.srt_tolerance)
+        bilingual_metrics["enabled"] = True
+        for item in bilingual_metrics.get("findings") or []:
+            findings.append(
+                Finding(
+                    code=str(item.get("code") or "bilingual_srt"),
+                    severity=str(item.get("severity") or "critical"),
+                    message=str(item.get("message") or "bilingual SRT check failed"),
+                    time_sec=item.get("start"),
+                    extra={
+                        "cue_index": item.get("cue_index"),
+                        "end": item.get("end"),
+                        **(item.get("extra") or {}),
+                    },
+                )
+            )
+
     critical = [item for item in findings if item.severity == "critical"]
     report = {
         "video": str(video),
@@ -1093,6 +1163,7 @@ def main(argv: list[str] | None = None) -> int:
         "no_ocr": args.no_ocr,
         "skip_jitter": args.skip_jitter,
         "jitter": jitter_metrics,
+        "bilingual_srt": bilingual_metrics,
         "findings": [asdict(item) for item in findings],
         "critical_count": len(critical),
     }
