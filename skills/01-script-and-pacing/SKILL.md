@@ -1,4 +1,4 @@
-# 01 — Script and Pacing (v2.0)
+# 01 — Script and Pacing (v2.1)
 
 First production stage. Output a locked `script.json` before any voice or picture work.
 
@@ -19,7 +19,9 @@ Pacing is **not** one-size-fits-all. Set `channel_tier` from the channel type.
 
 ### Tier C — Fast / Commentary, Recaps & All Shorts
 - Visual change every **2–4 seconds**.
-- Tools: 1–3s freeze-frames with yellow highlight/zoom callout boxes, short 1–3s muted clips, side-by-side comparisons, progressive infographics.
+- Tools: freeze-frames with yellow highlight/zoom callout boxes, short muted clips, side-by-side comparisons, progressive infographics.
+- Shorts single-shot minimum duration is **1.5–2.0 seconds**. Do not plan 0.4–0.8s micro-cuts or sudden framing/zoom jumps on the same image.
+- Prefer `static` / `hold` over jittery Ken Burns when stillness reads cleaner.
 - **Every Short uses Tier C**, including Shorts from a Tier A or Tier B channel.
 
 ## First-30s retention hook
@@ -69,7 +71,7 @@ Required fields:
 | `aspect_ratio` | `"16:9"` long-form, `"9:16"` Shorts |
 | `language` | `"en"`, `"zh"`, or another BCP-47-like tag used downstream |
 | `segments[].narration` | Exact spoken text |
-| `segments[].visual_type` | `kenburns`, `callout`, `sidebyside`, `card`, `stock`, `clip`, `chapter` |
+| `segments[].visual_type` | `kenburns`, `static`, `hold`, `callout`, `sidebyside`, `card`, `stock`, `clip`, `chapter` |
 | `segments[].asset` | Relative asset path or stock query |
 | `segments[].callout` | On-screen highlight text, or empty |
 | `segments[].duration_hint` | Seconds; must respect the tier cadence |

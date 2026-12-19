@@ -1,4 +1,4 @@
-# 04 — Subtitles and Alignment (v2.0)
+# 04 — Subtitles and Alignment (v2.1)
 
 Fourth stage. Align speech and, when the tier requires it, hard-burn single-line subtitles.
 
@@ -7,6 +7,8 @@ Fourth stage. Align speech and, when the tier requires it, hard-burn single-line
 Tier A sleep/ambient videos **skip burned-in subtitles by default**. Still keep a sidecar caption file for the optional YouTube CC upload when speech is present.
 
 Tier B and Tier C (including all Shorts) burn single-line subtitles.
+
+Burn subtitles **after** Ken Burns or other motion. Picture must already be locked so the burned-in text stays rock-steady while the background moves. Never animate or crop a frame after the subtitle burn.
 
 ## Alignment
 

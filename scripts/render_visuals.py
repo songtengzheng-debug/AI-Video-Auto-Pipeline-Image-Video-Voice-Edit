@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""FFmpeg + Pillow/Matplotlib visual builder for the YT- v2.0 skill suite.
+"""FFmpeg + Pillow/Matplotlib visual builder for the YT- v2.1 skill suite.
 
 Original MIT-compatible implementation. Modes:
-  kenburns, callout, sidebyside, card, concat
+  kenburns, static/hold, callout, sidebyside, card, concat
+
+Ken Burns defaults to 8x lanczos-supersampled zoompan, then a lanczos
+downscale to the delivery raster. Optional --engine pillow uses float-box
+LANCZOS resize. Integer crop() is never used for pan/zoom frames.
 """
 
 from __future__ import annotations
@@ -76,14 +80,19 @@ def load_rgb(path: Path) -> Image.Image:
 
 
 def fit_cover(image: Image.Image, width: int, height: int) -> Image.Image:
+    """Cover-fit with float-box LANCZOS resize. Never integer-crop a motion source."""
     src_w, src_h = image.size
     scale = max(width / src_w, height / src_h)
     new_w = max(width, int(math.ceil(src_w * scale)))
     new_h = max(height, int(math.ceil(src_h * scale)))
     resized = image.resize((new_w, new_h), Image.Resampling.LANCZOS)
-    left = (new_w - width) // 2
-    top = (new_h - height) // 2
-    return resized.crop((left, top, left + width, top + height))
+    left = (new_w - width) / 2.0
+    top = (new_h - height) / 2.0
+    return resized.resize(
+        (width, height),
+        Image.Resampling.LANCZOS,
+        box=(left, top, left + width, top + height),
+    )
 
 
 def encode_still(image_path: Path, out: Path, duration: float, fps: int) -> None:
@@ -127,6 +136,115 @@ def extract_frame(video: Path, timestamp: float, dest: Path) -> None:
     )
 
 
+def kenburns_exprs(
+    *,
+    frames: int,
+    zoom_end: float,
+    direction: str,
+    pan: str,
+) -> tuple[str, str, str]:
+    z_expr = f"min(1.0+{(zoom_end - 1.0) / max(frames - 1, 1):.8f}*on,{zoom_end:.6f})"
+    if direction == "out":
+        z_expr = f"max({zoom_end:.6f}-{(zoom_end - 1.0) / max(frames - 1, 1):.8f}*on,1.0)"
+    x_expr = "iw/2-(iw/zoom/2)"
+    y_expr = "ih/2-(ih/zoom/2)"
+    if pan == "left":
+        x_expr = f"(iw-iw/zoom)*on/{max(frames - 1, 1)}"
+    elif pan == "right":
+        x_expr = f"(iw-iw/zoom)*(1-on/{max(frames - 1, 1)})"
+    return z_expr, x_expr, y_expr
+
+
+def encode_rgb_frames(
+    frames_iter,
+    out: Path,
+    width: int,
+    height: int,
+    fps: int,
+    frame_count: int,
+) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        f"{width}x{height}",
+        "-r",
+        str(fps),
+        "-i",
+        "-",
+        "-frames:v",
+        str(frame_count),
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        str(out),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    assert proc.stdin is not None
+    written = 0
+    try:
+        for frame in frames_iter:
+            if frame.size != (width, height):
+                proc.kill()
+                die(f"internal frame size {frame.size} != {(width, height)}")
+            proc.stdin.write(frame.tobytes())
+            written += 1
+        proc.stdin.close()
+    except BrokenPipeError:
+        proc.stdin.close()
+    stderr = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+    code = proc.wait()
+    if code != 0:
+        die(f"command failed ({code}): {' '.join(cmd)}\n{stderr.strip()}")
+    if written != frame_count:
+        die(f"wrote {written} frames, expected {frame_count}")
+
+
+def kenburns_pillow_frames(
+    image: Image.Image,
+    width: int,
+    height: int,
+    frames: int,
+    zoom_end: float,
+    direction: str,
+    pan: str,
+):
+    # Oversample the still so every output pixel is a float-box LANCZOS sample.
+    prep_w = max(width + 2, int(math.ceil(width * zoom_end * 2)))
+    prep_h = max(height + 2, int(math.ceil(height * zoom_end * 2)))
+    prepared = fit_cover(image, prep_w, prep_h)
+    for index in range(frames):
+        t = index / max(frames - 1, 1)
+        if direction == "out":
+            zoom = zoom_end - (zoom_end - 1.0) * t
+        else:
+            zoom = 1.0 + (zoom_end - 1.0) * t
+        win_w = prep_w / zoom
+        win_h = prep_h / zoom
+        max_left = max(0.0, prep_w - win_w)
+        max_top = max(0.0, prep_h - win_h)
+        if pan == "left":
+            left = max_left * t
+        elif pan == "right":
+            left = max_left * (1.0 - t)
+        else:
+            left = max_left / 2.0
+        top = max_top / 2.0
+        yield prepared.resize(
+            (width, height),
+            Image.Resampling.LANCZOS,
+            box=(left, top, left + win_w, top + win_h),
+        )
+
+
 def cmd_kenburns(args: argparse.Namespace) -> None:
     width, height = parse_resolution(args.aspect, args.width, args.height)
     fps = args.fps
@@ -136,34 +254,54 @@ def cmd_kenburns(args: argparse.Namespace) -> None:
     frames = max(1, int(round(duration * fps)))
     src = Path(args.image)
     image = load_rgb(src)
-
-    # Upscale first so integer zoompan steps land on sub-pixels after the
-    # final downscale. This is the standard way to keep Ken Burns motion
-    # from jittering at the frame edges.
-    work_w = even(width * 4)
-    work_h = even(height * 4)
-    prepared = fit_cover(image, work_w, work_h)
-
     zoom_end = max(1.01, float(args.zoom))
-    # zoompan with d=1 consumes one looped input frame per output frame.
-    z_expr = f"min(1.0+{(zoom_end - 1.0) / max(frames - 1, 1):.8f}*on,{zoom_end:.6f})"
-    if args.direction == "out":
-        z_expr = f"max({zoom_end:.6f}-{(zoom_end - 1.0) / max(frames - 1, 1):.8f}*on,1.0)"
-    x_expr = "iw/2-(iw/zoom/2)"
-    y_expr = "ih/2-(ih/zoom/2)"
-    if args.pan == "left":
-        x_expr = f"(iw-iw/zoom)*on/{max(frames - 1, 1)}"
-    elif args.pan == "right":
-        x_expr = f"(iw-iw/zoom)*(1-on/{max(frames - 1, 1)})"
+    engine = args.engine
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
 
+    if engine == "pillow":
+        encode_rgb_frames(
+            kenburns_pillow_frames(
+                image, width, height, frames, zoom_end, args.direction, args.pan
+            ),
+            out,
+            width,
+            height,
+            fps,
+            frames,
+        )
+        print(
+            json.dumps(
+                {
+                    "mode": "kenburns",
+                    "engine": "pillow",
+                    "out": str(out),
+                    "frames": frames,
+                    "size": [width, height],
+                }
+            )
+        )
+        return
+
+    supersample = int(args.supersample)
+    if supersample < 6 or supersample > 8:
+        die("--supersample must be 6, 7, or 8")
+    # Run zoompan on a 6x-8x raster so integer steps become subpixels after
+    # the lanczos downscale. Never emit zoompan at delivery resolution.
+    ss_w = even(width * supersample)
+    ss_h = even(height * supersample)
+    prepared = fit_cover(image, ss_w, ss_h)
+    z_expr, x_expr, y_expr = kenburns_exprs(
+        frames=frames, zoom_end=zoom_end, direction=args.direction, pan=args.pan
+    )
     vf = (
+        f"scale={ss_w}:{ss_h}:flags=lanczos,"
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':"
-        f"d=1:s={width}x{height}:fps={fps},"
+        f"d=1:s={ss_w}x{ss_h}:fps={fps},"
+        f"scale={width}:{height}:flags=lanczos,"
         f"trim=end_frame={frames},setpts=PTS-STARTPTS,format=yuv420p"
     )
 
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="kenburns_") as tmp:
         prepared_path = Path(tmp) / "prepared.png"
         prepared.save(prepared_path)
@@ -190,7 +328,39 @@ def cmd_kenburns(args: argparse.Namespace) -> None:
                 str(out),
             ]
         )
-    print(json.dumps({"mode": "kenburns", "out": str(out), "frames": frames, "size": [width, height]}))
+    print(
+        json.dumps(
+            {
+                "mode": "kenburns",
+                "engine": "ffmpeg",
+                "supersample": supersample,
+                "out": str(out),
+                "frames": frames,
+                "size": [width, height],
+            }
+        )
+    )
+
+
+def cmd_static(args: argparse.Namespace) -> None:
+    width, height = parse_resolution(args.aspect, args.width, args.height)
+    if args.duration <= 0 or args.fps <= 0:
+        die("duration and fps must be positive")
+    image = fit_cover(load_rgb(Path(args.image)), width, height)
+    with tempfile.TemporaryDirectory(prefix="static_") as tmp:
+        still = Path(tmp) / "hold.png"
+        image.save(still)
+        encode_still(still, Path(args.out), args.duration, args.fps)
+    print(
+        json.dumps(
+            {
+                "mode": "static",
+                "out": args.out,
+                "duration": args.duration,
+                "size": [width, height],
+            }
+        )
+    )
 
 
 def draw_callout_box(
@@ -258,11 +428,13 @@ def cmd_callout(args: argparse.Namespace) -> None:
             cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
             crop_w = width / args.zoom
             crop_h = height / args.zoom
-            left = int(max(0, min(width - crop_w, cx - crop_w / 2)))
-            top = int(max(0, min(height - crop_h, cy - crop_h / 2)))
-            annotated = annotated.crop(
-                (left, top, int(left + crop_w), int(top + crop_h))
-            ).resize((width, height), Image.Resampling.LANCZOS)
+            left = float(max(0.0, min(width - crop_w, cx - crop_w / 2)))
+            top = float(max(0.0, min(height - crop_h, cy - crop_h / 2)))
+            annotated = annotated.resize(
+                (width, height),
+                Image.Resampling.LANCZOS,
+                box=(left, top, left + crop_w, top + crop_h),
+            )
             annotated = draw_callout_box(
                 annotated,
                 parse_box("0.18,0.18,0.64,0.64", width, height),
@@ -494,13 +666,39 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    ken = sub.add_parser("kenburns", help="Ken Burns zoom/pan via FFmpeg zoompan")
+    ken = sub.add_parser(
+        "kenburns",
+        help="Zero-jitter Ken Burns zoom/pan (8x supersampled zoompan or Pillow float-box)",
+    )
     add_common_video_flags(ken)
     ken.add_argument("--image", required=True)
     ken.add_argument("--zoom", type=float, default=1.18, help="End zoom factor (default: 1.18)")
     ken.add_argument("--direction", choices=["in", "out"], default="in")
     ken.add_argument("--pan", choices=["center", "left", "right"], default="center")
+    ken.add_argument(
+        "--engine",
+        choices=["ffmpeg", "pillow"],
+        default="ffmpeg",
+        help="ffmpeg = 6x-8x supersampled zoompan (default); pillow = float-box LANCZOS",
+    )
+    ken.add_argument(
+        "--supersample",
+        type=int,
+        default=8,
+        choices=[6, 7, 8],
+        help="Supersample factor for --engine ffmpeg (default: 8)",
+    )
     ken.set_defaults(func=cmd_kenburns)
+
+    static = sub.add_parser("static", help="Rock-steady static hold clip (zero motion, zero jitter)")
+    add_common_video_flags(static)
+    static.add_argument("--image", required=True)
+    static.set_defaults(func=cmd_static)
+
+    hold = sub.add_parser("hold", help="Alias for static: rock-steady still clip")
+    add_common_video_flags(hold)
+    hold.add_argument("--image", required=True)
+    hold.set_defaults(func=cmd_static)
 
     call = sub.add_parser("callout", help="Freeze-frame with yellow highlight/callout box")
     add_common_video_flags(call)

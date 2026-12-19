@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full-length 0:00-to-end technical and visual QA gate.
 
-Original MIT-compatible implementation for the YT- v2.0 skill suite.
+Original MIT-compatible implementation for the YT- v2.1 skill suite.
 
 Checks:
   1. ffprobe stream/duration/audio/resolution + ebur128/loudnorm loudness
@@ -9,6 +9,7 @@ Checks:
   3. Whisper chunked speech vs burned-in OCR subtitle desync
   4. Missing subtitle gaps during ongoing speech and <0.6s flash subtitles
   5. Non-adjacent repeated clip detection (grayscale+color correlation + dHash)
+  6. Background jitter and brightness flicker (phase correlation, native fps)
 
 Exit code 0 on pass, 1 on critical QA failures.
 """
@@ -36,6 +37,14 @@ LUFS_MAX = -13.5
 FLASH_SUB_SEC = 0.60
 MIN_GAP_SEC = 0.80
 DESYNC_FAIL_SEC = 0.85
+JITTER_UPPER_FRAC = 0.60
+JITTER_CUT_MAD = 8.0
+JITTER_JUMP_PX = 0.5
+JITTER_JUMPS_PER_SEC = 3.0
+JITTER_DETREND_AMP_PX = 0.6
+JITTER_LUMA_JUMP = 3.0
+JITTER_DEFAULT_SECONDS = 30.0
+JITTER_BLUR_SIGMA = 1.5
 
 
 @dataclass
@@ -565,8 +574,337 @@ def check_flash_and_gaps(
     return findings
 
 
+def _parabolic_offset(left: float, center: float, right: float) -> float:
+    denom = left - 2.0 * center + right
+    if abs(denom) < 1e-12:
+        return 0.0
+    return 0.5 * (left - right) / denom
+
+
+def _hann2d(height: int, width: int) -> np.ndarray:
+    return np.outer(np.hanning(height), np.hanning(width)).astype(np.float32)
+
+
+def phase_correlate_subpixel(prev: np.ndarray, curr: np.ndarray) -> tuple[float, float, float]:
+    """Return (dx, dy, peak) from FFT phase correlation with parabolic refinement."""
+    window = _hann2d(*prev.shape)
+    a = (prev - float(prev.mean())) * window
+    b = (curr - float(curr.mean())) * window
+    fa = np.fft.rfft2(a)
+    fb = np.fft.rfft2(b)
+    cross = np.conj(fa) * fb
+    mag = np.abs(cross)
+    mag[mag < 1e-12] = 1e-12
+    corr = np.fft.fftshift(np.fft.irfft2(cross / mag, s=prev.shape))
+    peak_y, peak_x = np.unravel_index(int(np.argmax(corr)), corr.shape)
+    height, width = corr.shape
+
+    def at(y: int, x: int) -> float:
+        return float(corr[y % height, x % width])
+
+    delta_y = _parabolic_offset(at(peak_y - 1, peak_x), at(peak_y, peak_x), at(peak_y + 1, peak_x))
+    delta_x = _parabolic_offset(at(peak_y, peak_x - 1), at(peak_y, peak_x), at(peak_y, peak_x + 1))
+    shift_y = (peak_y + delta_y) - height / 2.0
+    shift_x = (peak_x + delta_x) - width / 2.0
+    if shift_x > width / 2.0:
+        shift_x -= width
+    if shift_y > height / 2.0:
+        shift_y -= height
+    if shift_x < -width / 2.0:
+        shift_x += width
+    if shift_y < -height / 2.0:
+        shift_y += height
+    return float(shift_x), float(shift_y), float(corr[peak_y, peak_x])
+
+
+def _box_blur(frame: np.ndarray, radius: int = 2) -> np.ndarray:
+    """Separable box blur used only for scene-cut MAD, not for shift estimates."""
+    if radius <= 0:
+        return frame
+    width = radius * 2 + 1
+    pad = np.pad(frame, ((0, 0), (radius, radius)), mode="edge")
+    integ = np.pad(np.cumsum(pad, axis=1, dtype=np.float32), ((0, 0), (1, 0)), mode="constant")
+    horiz = (integ[:, width:] - integ[:, :-width]) / width
+    pad_v = np.pad(horiz, ((radius, radius), (0, 0)), mode="edge")
+    integ_v = np.pad(np.cumsum(pad_v, axis=0, dtype=np.float32), ((1, 0), (0, 0)), mode="constant")
+    return (integ_v[width:, :] - integ_v[:-width, :]) / width
+
+
+def _p2p(values: np.ndarray) -> float:
+    if values.size == 0:
+        return 0.0
+    return float(values.max() - values.min())
+
+
+def _detrend_amplitude(xs: np.ndarray, ys: np.ndarray) -> dict[str, float]:
+    n = int(xs.size)
+    if n < 3:
+        return {
+            "linear_px": 0.0,
+            "moving_average_px": 0.0,
+            "amplitude_px": 0.0,
+        }
+    t = np.arange(n, dtype=np.float64)
+    lin_x = xs - np.polyval(np.polyfit(t, xs, 1), t)
+    lin_y = ys - np.polyval(np.polyfit(t, ys, 1), t)
+    linear = math.hypot(_p2p(lin_x), _p2p(lin_y))
+
+    window = min(15, n if n % 2 == 1 else n - 1)
+    window = max(3, window)
+    kernel = np.ones(window, dtype=np.float64) / window
+    pad = window // 2
+    ma_x = np.convolve(xs, kernel, mode="same")
+    ma_y = np.convolve(ys, kernel, mode="same")
+    res_x = (xs - ma_x)[pad : n - pad] if n > 2 * pad else (xs - ma_x)
+    res_y = (ys - ma_y)[pad : n - pad] if n > 2 * pad else (ys - ma_y)
+    moving = math.hypot(_p2p(res_x), _p2p(res_y))
+    # Linear detrend leaves slow zoom curvature; the moving-average residual
+    # is the wobble amplitude used for the 0.6 px gate. Both values are reported.
+    return {
+        "linear_px": float(linear),
+        "moving_average_px": float(moving),
+        "amplitude_px": float(moving),
+    }
+
+
+def _analysis_windows(duration: float, budget: float) -> list[tuple[float, float]]:
+    if duration <= 0:
+        return []
+    if budget <= 0 or duration <= budget + 1e-6:
+        return [(0.0, duration)]
+    count = 5
+    win = budget / count
+    starts = [
+        0.0,
+        max(0.0, duration * 0.25 - win / 2),
+        max(0.0, duration * 0.50 - win / 2),
+        max(0.0, duration * 0.75 - win / 2),
+        max(0.0, duration - win),
+    ]
+    windows: list[tuple[float, float]] = []
+    for start in starts:
+        start = min(start, max(0.0, duration - win))
+        end = min(duration, start + win)
+        if windows and start <= windows[-1][1] + 1e-3:
+            windows[-1] = (windows[-1][0], max(windows[-1][1], end))
+        else:
+            windows.append((start, end))
+    return windows
+
+
+def _in_windows(ts: float, windows: list[tuple[float, float]]) -> bool:
+    return any(start - 1e-6 <= ts <= end + 1e-6 for start, end in windows)
+
+
+def iter_upper_gray_frames(video: Path, width: int, height: int, crop_h: int):
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        str(video),
+        "-vf",
+        f"crop={width}:{crop_h}:0:0,format=gray",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "gray",
+        "-",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.stdout is not None
+    frame_size = width * crop_h
+    try:
+        while True:
+            buf = proc.stdout.read(frame_size)
+            if len(buf) < frame_size:
+                break
+            yield np.frombuffer(buf, dtype=np.uint8).reshape(crop_h, width).astype(np.float32)
+    finally:
+        proc.stdout.close()
+        proc.wait()
+
+
+def analyze_background_jitter(
+    video: Path,
+    *,
+    width: int,
+    height: int,
+    fps: float,
+    duration: float,
+    max_seconds: float,
+) -> tuple[list[Finding], dict]:
+    findings: list[Finding] = []
+    crop_h = max(8, int(height * JITTER_UPPER_FRAC))
+    if crop_h % 2:
+        crop_h -= 1
+    fps = fps if fps > 1e-3 else 30.0
+    windows = _analysis_windows(duration, max_seconds)
+    metrics: dict = {
+        "enabled": True,
+        "upper_fraction": JITTER_UPPER_FRAC,
+        "crop": [width, crop_h],
+        "fps": fps,
+        "analysis_windows": [{"start": s, "end": e} for s, e in windows],
+        "frames_decoded": 0,
+        "pairs_analyzed": 0,
+        "cut_pairs": 0,
+        "jump_count": 0,
+        "jumps_per_sec": 0.0,
+        "max_shift_px": 0.0,
+        "max_detrended_amp_px": 0.0,
+        "max_luma_jump": 0.0,
+        "thresholds": {
+            "cut_mad": JITTER_CUT_MAD,
+            "jump_px": JITTER_JUMP_PX,
+            "jumps_per_sec": JITTER_JUMPS_PER_SEC,
+            "detrended_amp_px": JITTER_DETREND_AMP_PX,
+            "luma_jump": JITTER_LUMA_JUMP,
+        },
+        "shots": [],
+    }
+
+    prev = None
+    prev_blur = None
+    prev_luma = None
+    frame_index = 0
+    shot_dx: list[float] = []
+    shot_dy: list[float] = []
+    shot_jumps = 0
+    shot_pairs = 0
+    shot_start = 0.0
+    max_shift = 0.0
+    max_luma_jump = 0.0
+    max_amp = 0.0
+    total_jumps = 0
+    total_pairs = 0
+    cut_pairs = 0
+    flicker_reports = 0
+
+    def close_shot(end_time: float) -> None:
+        nonlocal shot_dx, shot_dy, shot_jumps, shot_pairs, max_amp, total_jumps, total_pairs
+        if shot_pairs <= 0:
+            shot_dx, shot_dy = [], []
+            shot_jumps = 0
+            shot_pairs = 0
+            return
+        xs = np.cumsum(np.asarray([0.0] + shot_dx, dtype=np.float64))
+        ys = np.cumsum(np.asarray([0.0] + shot_dy, dtype=np.float64))
+        detrend = _detrend_amplitude(xs, ys)
+        shot_dur = shot_pairs / fps
+        jumps_per_sec = shot_jumps / shot_dur if shot_dur > 0 else 0.0
+        shot_info = {
+            "start_sec": shot_start,
+            "end_sec": end_time,
+            "pairs": shot_pairs,
+            "jumps": shot_jumps,
+            "jumps_per_sec": jumps_per_sec,
+            "detrended_amp_px": detrend["amplitude_px"],
+            "linear_amp_px": detrend["linear_px"],
+            "moving_average_amp_px": detrend["moving_average_px"],
+        }
+        metrics["shots"].append(shot_info)
+        max_amp = max(max_amp, detrend["amplitude_px"])
+        total_jumps += shot_jumps
+        total_pairs += shot_pairs
+        if jumps_per_sec > JITTER_JUMPS_PER_SEC:
+            findings.append(
+                Finding(
+                    code="background_jitter",
+                    severity="critical",
+                    message=(
+                        f"background shift >= {JITTER_JUMP_PX:.1f}px on {jumps_per_sec:.2f} "
+                        f"frames/sec in shot {shot_start:.2f}-{end_time:.2f}s "
+                        f"(limit {JITTER_JUMPS_PER_SEC:.1f}/s)"
+                    ),
+                    time_sec=shot_start,
+                    extra=shot_info,
+                )
+            )
+        if detrend["amplitude_px"] > JITTER_DETREND_AMP_PX:
+            findings.append(
+                Finding(
+                    code="background_jitter_amplitude",
+                    severity="critical",
+                    message=(
+                        f"detrended background amplitude {detrend['amplitude_px']:.3f}px "
+                        f"exceeds {JITTER_DETREND_AMP_PX:.1f}px in shot "
+                        f"{shot_start:.2f}-{end_time:.2f}s"
+                    ),
+                    time_sec=shot_start,
+                    extra=shot_info,
+                )
+            )
+        shot_dx, shot_dy = [], []
+        shot_jumps = 0
+        shot_pairs = 0
+
+    for frame in iter_upper_gray_frames(video, width, height, crop_h):
+        ts = frame_index / fps
+        metrics["frames_decoded"] += 1
+        luma = float(frame.mean())
+        blur = _box_blur(frame, radius=2)
+        analyze = _in_windows(ts, windows)
+        if prev is not None and analyze:
+            mad = float(np.mean(np.abs(blur - prev_blur)))
+            if mad > JITTER_CUT_MAD:
+                cut_pairs += 1
+                close_shot(ts)
+                shot_start = ts
+            else:
+                dx, dy, _peak = phase_correlate_subpixel(prev, frame)
+                shift = math.hypot(dx, dy)
+                max_shift = max(max_shift, shift)
+                if not shot_dx and shot_pairs == 0:
+                    shot_start = ts - 1.0 / fps
+                shot_dx.append(dx)
+                shot_dy.append(dy)
+                shot_pairs += 1
+                if shift >= JITTER_JUMP_PX:
+                    shot_jumps += 1
+                luma_jump = abs(luma - float(prev_luma))
+                max_luma_jump = max(max_luma_jump, luma_jump)
+                if luma_jump > JITTER_LUMA_JUMP and flicker_reports < 8:
+                    findings.append(
+                        Finding(
+                            code="brightness_flicker",
+                            severity="critical",
+                            message=(
+                                f"non-cut luminance jump {luma_jump:.2f} at {ts:.2f}s "
+                                f"(limit {JITTER_LUMA_JUMP:.1f})"
+                            ),
+                            time_sec=ts,
+                            extra={"luma_jump": luma_jump, "mad": mad},
+                        )
+                    )
+                    flicker_reports += 1
+        elif prev is not None and not analyze:
+            close_shot(ts)
+            shot_start = ts
+        prev = frame
+        prev_blur = blur
+        prev_luma = luma
+        frame_index += 1
+
+    close_shot(duration if duration > 0 else frame_index / fps)
+    within_sec = total_pairs / fps if fps else 0.0
+    metrics["pairs_analyzed"] = total_pairs
+    metrics["cut_pairs"] = cut_pairs
+    metrics["jump_count"] = total_jumps
+    metrics["jumps_per_sec"] = (total_jumps / within_sec) if within_sec > 0 else 0.0
+    metrics["max_shift_px"] = max_shift
+    metrics["max_detrended_amp_px"] = max_amp
+    metrics["max_luma_jump"] = max_luma_jump
+    metrics["blur_sigma_note"] = (
+        "Scene-cut MAD uses a light blur of the upper-60% crop so 1px rounding "
+        "jitter is not mistaken for a hard cut; threshold remains 8.0."
+    )
+    return findings, metrics
+
+
 def write_reports(out_dir: Path, report: dict) -> None:
     (out_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    jitter = report.get("jitter") or {}
     lines = [
         f"# Full video QA report",
         "",
@@ -576,9 +914,28 @@ def write_reports(out_dir: Path, report: dict) -> None:
         f"- Resolution: {report.get('resolution')}",
         f"- Loudness I: {report.get('loudness', {}).get('ebur128_i')}",
         "",
-        "## Findings",
+        "## Background jitter and brightness flicker",
         "",
     ]
+    if not jitter or jitter.get("enabled") is False:
+        lines.append("Jitter/flicker check skipped.")
+    else:
+        lines.extend(
+            [
+                f"- Frames decoded: {jitter.get('frames_decoded')}",
+                f"- Within-shot pairs: {jitter.get('pairs_analyzed')}",
+                f"- Scene-cut pairs excluded: {jitter.get('cut_pairs')}",
+                f"- Jitter jumps (>= 0.5 px): {jitter.get('jump_count')}",
+                f"- Jitter jumps/sec: {jitter.get('jumps_per_sec')}",
+                f"- Max frame shift: {jitter.get('max_shift_px')} px",
+                f"- Max detrended amplitude: {jitter.get('max_detrended_amp_px')} px",
+                f"- Max non-cut luminance jump: {jitter.get('max_luma_jump')}",
+                f"- Thresholds: jumps/sec <= {JITTER_JUMPS_PER_SEC}, "
+                f"detrended amp <= {JITTER_DETREND_AMP_PX} px, "
+                f"luma jump <= {JITTER_LUMA_JUMP}",
+            ]
+        )
+    lines.extend(["", "## Findings", ""])
     if not report["findings"]:
         lines.append("No findings.")
     else:
@@ -602,6 +959,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--no-whisper", action="store_true", help="Skip Whisper speech alignment")
     parser.add_argument("--no-ocr", action="store_true", help="Skip RapidOCR subtitle scan")
+    parser.add_argument(
+        "--skip-jitter",
+        action="store_true",
+        help="Skip background jitter and brightness flicker analysis",
+    )
+    parser.add_argument(
+        "--jitter-seconds",
+        type=float,
+        default=JITTER_DEFAULT_SECONDS,
+        help="Native-fps jitter analysis budget in seconds (0 = full video; default: 30)",
+    )
     parser.add_argument("--sample-interval", type=float, default=0.5, help="Frame sample interval seconds")
     parser.add_argument(
         "--expect-aspect",
@@ -630,6 +998,16 @@ def main(argv: list[str] | None = None) -> int:
     duration = float(info.get("format", {}).get("duration") or 0.0)
     width = int(video_streams[0]["width"]) if video_streams else 0
     height = int(video_streams[0]["height"]) if video_streams else 0
+    fps = 30.0
+    if video_streams:
+        rate = video_streams[0].get("avg_frame_rate") or video_streams[0].get("r_frame_rate") or "30/1"
+        try:
+            num, den = str(rate).split("/")
+            fps = float(num) / float(den or 1)
+        except (TypeError, ValueError, ZeroDivisionError):
+            fps = 30.0
+        if fps <= 1e-3:
+            fps = 30.0
 
     if not video_streams:
         findings.append(Finding("missing_video", "critical", "no video stream"))
@@ -687,12 +1065,25 @@ def main(argv: list[str] | None = None) -> int:
     )
     findings.extend(repeat_findings)
 
+    jitter_metrics: dict = {"enabled": False}
+    if not args.skip_jitter and video_streams and width >= 16 and height >= 16:
+        jitter_findings, jitter_metrics = analyze_background_jitter(
+            video,
+            width=width,
+            height=height,
+            fps=fps,
+            duration=duration,
+            max_seconds=args.jitter_seconds,
+        )
+        findings.extend(jitter_findings)
+
     critical = [item for item in findings if item.severity == "critical"]
     report = {
         "video": str(video),
         "result": "FAIL" if critical else "PASS",
         "duration_sec": duration,
         "resolution": f"{width}x{height}",
+        "fps": fps,
         "audio_streams": len(audio_streams),
         "video_streams": len(video_streams),
         "loudness": loudness,
@@ -700,6 +1091,8 @@ def main(argv: list[str] | None = None) -> int:
         "skip_subtitles": args.skip_subtitles,
         "no_whisper": args.no_whisper,
         "no_ocr": args.no_ocr,
+        "skip_jitter": args.skip_jitter,
+        "jitter": jitter_metrics,
         "findings": [asdict(item) for item in findings],
         "critical_count": len(critical),
     }

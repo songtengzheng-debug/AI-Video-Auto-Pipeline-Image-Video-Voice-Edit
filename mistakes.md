@@ -1,4 +1,4 @@
-# Failure modes (v2.0 — do not repeat)
+# Failure modes (v2.1 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -62,3 +62,9 @@ These are verified production failures. Long-form and Shorts both inherit every 
 15. **Legacy regression**
     - Always `git pull` latest `main` before a new video.
     - Do not revive hardcoded timings, retired scripts, or the v1.x one-size pacing rule.
+
+16. **Integer-pixel Ken Burns jitter / background flicker**
+    - Raw-resolution FFmpeg `zoompan` or integer `crop()` rounds subpixel camera motion every 2–3 frames and paints a ~0.85–1.0 px sawtooth wobble across the background.
+    - Render slow pan/zoom only through `scripts/render_visuals.py` (6x–8x supersampled `zoompan` or Pillow float-box `LANCZOS`). Prefer `static` / `hold` when stillness beats motion.
+    - Burn subtitles after motion. Do not use 0.4–0.8s micro-cuts or sudden scale jumps on the same still. Shorts shots stay at least 1.5–2.0 seconds.
+    - `scripts/full_video_qa.py` fails the master if jitter jumps exceed 3.0/sec, detrended amplitude exceeds 0.6 px, or a non-cut luminance jump exceeds 3.0.
