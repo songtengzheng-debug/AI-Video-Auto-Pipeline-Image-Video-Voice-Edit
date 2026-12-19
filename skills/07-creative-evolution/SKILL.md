@@ -1,4 +1,4 @@
-# 07 — Creative Evolution & Safe Experimentation (v2.3)
+# 07 — Creative Evolution & Safe Experimentation (v2.4)
 
 Cross-cutting skill. Use it whenever a producer wants to evolve craft, style, structure, or effects beyond the starter template in stages `01`–`06`.
 
@@ -25,12 +25,12 @@ A creative experiment is forbidden if it would cause any of the following:
 
 | Floor | Locked requirement |
 | --- | --- |
-| Copyright | Zero Content ID claims and zero copyright restrictions after the Private upload check. |
+| Copyright | Zero Content ID claims and zero copyright restrictions after the Unlisted/Private upload check. |
 | Motion | Zero background jitter and zero brightness flicker. Ken Burns stays on the supersampled / Pillow float-box path, or the shot is a static hold. |
 | Subtitles | Single-line, speech-synced primary-language hard-subs. ASS `WrapStyle: 0`. Burn after picture motion is locked. Dual `zh-Hant` + `en` `.srt` tracks stay 1:1 and both upload to YouTube Studio. Tier A still skips burned-in subtitles by default. |
 | Footage | Zero unintentional repeated footage. Copyrighted motion inserts stay 1–3 seconds. |
 | Style lock | The 30-second preview and the full video use the exact same rendering pipeline and visual style. |
-| QA gate | `scripts/full_video_qa.py` from `0:00` to the end, then a Private YouTube Studio upload with a clean copyright check, before publish. |
+| QA gate | All 4 hard gates PASS before Public: `scripts/full_video_qa.py` from `0:00` to the end, `scripts/check_bilingual_srt.py`, YouTube Studio Checks (Copyright) at 0 issues, and both `zh-Hant` + `en` CC tracks uploaded. Upload stays Unlisted or Private until those gates pass. |
 
 Also keep the rest of the production floor: copyright-free BGM, original clip audio muted by default, loudness −14 to −18 LUFS, tier pacing, and Shorts single-shot minimum 1.5–2.0 seconds.
 
@@ -132,7 +132,7 @@ Single Change:
   (exactly one creative element; list what stays at baseline)
 
 Layer 1 check:
-  Content ID / jitter-flicker / single-line sync / no repeated footage / style lock / Private QA: pass | fail
+  Content ID / jitter-flicker / single-line sync / no repeated footage / style lock / Unlisted-Private QA: pass | fail
 
 30s Preview Result:
   Pipeline matched full video: yes | no
@@ -191,11 +191,28 @@ Do not start a second experiment until the current log has a preview decision. D
 
 ---
 
+## Self-audit loop and underperformance safety valve
+
+Each agent runs this module on its own schedule. Do not wait for an external manager or supervisor bot.
+
+- At the start of every scheduled run, `git pull --ff-only origin main`.
+- After every Public upload, track own YouTube Studio Analytics for 48–72h CTR and retention.
+- If 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention), the Skill 06 safety valve pauses long-video uploads for 1 day or slows to recovery cadence. Then run this audit before the next long-form upload:
+
+1. Compare the two underperforming thumbnails, titles, and first-30-second hooks to the channel’s recent baseline.
+2. Cite a same-niche high-retention packaging or hook pattern. Keep this repository free of channel names, handles, and video URLs.
+3. Change **one** packaging or hook variable. Do not restyle the whole channel in one upload.
+4. If the fix is a new visual, pass the 30-second preview gate. If the fix is thumbnail/title/hook only, still keep Layer 1 locked.
+5. Resume long-form only after packaging is fixed and the next master can still pass all 4 hard gates.
+
+Record the audit in the experiment log. Mark the hypothesis as a recovery test, not a random restyle.
+
 ## When to run this module
 
 1. **Before stage 01**, if the script or hook would depart from the starter template.
 2. **During stage 03**, if picture, motion, graphics, or transitions would depart from the locked style.
 3. **After stage 06**, when an approved experiment has been public for 48–72 hours: fill the log, then promote or rollback.
+4. **On the safety valve**, when 2 consecutive long videos underperform: audit thumbnails, titles, and hooks, fix packaging, then resume.
 
 A video that stays entirely on the current playbook does not need a new experiment log. It still runs stages `01`–`06` and the Layer 1 QA gate.
 
@@ -204,3 +221,4 @@ A video that stays entirely on the current playbook does not need a new experime
 - Rejected or preview-failed ideas return to the current baseline. Continue `01`–`06` with no creative delta.
 - Approved experiments still pass through [`../01-script-and-pacing/SKILL.md`](../01-script-and-pacing/SKILL.md) → [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md).
 - After publish, the 48–72h decision is the last step of this module. A promoted technique becomes the new baseline for the next video. A rollback restores the previous baseline with no leftover assets from the failed look.
+- After a safety-valve audit, resume the channel cadence only when packaging is fixed and the next video can still pass all 4 hard gates.

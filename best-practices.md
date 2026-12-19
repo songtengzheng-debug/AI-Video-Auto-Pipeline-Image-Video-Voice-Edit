@@ -1,6 +1,6 @@
-# Best practices (v2.3)
+# Best practices (v2.4)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` first. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template.
+These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Each agent is its own QA gatekeeper and publisher.
 
 ## 1. Pacing follows channel tier
 
@@ -45,11 +45,11 @@ Anti-Flicker & Anti-Jitter Standard:
 - Hard-burn the channel primary language with the FFmpeg `ass=` filter via `scripts/align_and_burn_subs.py` **after** picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels.
 - Export the aligned primary `.srt` with `--srt`. Translate cue-for-cue into the secondary language without changing timestamps.
 - Keep both `<slug>.zh-Hant.srt` and `<slug>.en.srt` for every long-form video and every Short with speech. Cue counts must match 1:1. Translations stay natural and idiomatic.
-- Validate the pair with `scripts/check_bilingual_srt.py` or `scripts/full_video_qa.py --zh-srt --en-srt`.
+- Validate the pair with `scripts/check_bilingual_srt.py` and also pass `--zh-srt --en-srt` to `scripts/full_video_qa.py`. Both must return PASS.
 - Tier A skips burned-in subtitles by default, and still keeps both CC tracks when speech is present.
 - Hard-burn one language only. Do not stack Chinese and English on screen.
 
-## 6. Full-length QA
+## 6. Full-length QA and the four hard gates
 
 Run `scripts/full_video_qa.py` from `0:00` to the end:
 
@@ -64,11 +64,15 @@ Run `scripts/full_video_qa.py` from `0:00` to the end:
   - fail if a non-cut luminance jump exceeds `3.0`
 - bilingual SRT gate (`--zh-srt` + `--en-srt`): 1:1 cue count, timestamp drift ≤ 0.05s, no empty/placeholder cues, CJK in `zh-Hant`, Latin letters in `en`
 
-Then upload **Private** in YouTube Studio and confirm zero Content ID claims before publishing.
+Then run `scripts/check_bilingual_srt.py` as its own PASS gate. Upload **Unlisted** or **Private** in YouTube Studio. Confirm Checks (Copyright) shows 0 issues / no Content ID claims, and upload both `zh-Hant` and `en` CC tracks. If any of the 4 gates fails, diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run until all 4 PASS. Then switch to Public immediately.
 
-## 7. Packaging
+## 7. Packaging, self-publish, and cadence
 
-Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, indexes both languages in search, and prepares 1:1 files for future Multi-Language Audio (多音軌). Keep a cadence safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved.
+Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, indexes both languages in search, and prepares 1:1 files for future Multi-Language Audio (多音軌).
+
+Keep visibility Unlisted or Private until all 4 hard gates PASS. Then switch to Public yourself and post one line: public YouTube URL + Long/Short + `QA PASS (Copyright 0, ZH+EN CC)`.
+
+Keep a sustainable cadence by tier, track 48–72h CTR and retention, and honor the safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved. If 2 consecutive long videos underperform, pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 packaging audit, fix thumbnails/titles/hooks, then resume.
 
 ## 8. Local TTS fallback
 

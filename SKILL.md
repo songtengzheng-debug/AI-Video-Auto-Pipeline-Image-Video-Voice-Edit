@@ -1,4 +1,4 @@
-# Master Orchestrator Skill (v2.3)
+# Master Orchestrator Skill (v2.4)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, and apply Module 07 whenever craft would move beyond the starter template:
 
@@ -12,9 +12,11 @@ Single entry point for every YouTube production. Route **every** video — long-
 
 Do not skip a production stage. Do not invent a parallel workflow. Module 07 never replaces stages `01`–`06`.
 
+Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass.
+
 ## Iron Rule (No Regression)
 
-Always `git pull` the latest `main` of this repository **before starting any video**.
+Always `git pull` the latest `main` of this repository **at the start of every scheduled run and before starting any video**.
 
 Never revert to legacy workflows, ad-hoc hardcoded timings, or unverified scripts.
 
@@ -26,9 +28,48 @@ git pull --ff-only origin main
 
 Read this file, then execute stages `01` → `06` in order. Consult Module 07 before any creative experiment. Cross-check [`mistakes.md`](./mistakes.md), [`best-practices.md`](./best-practices.md), and [`qa-checklist.md`](./qa-checklist.md) before delivery.
 
+## Autonomous Self-QA → Self-Publish Gate
+
+Each agent acts as its own QA gatekeeper before publishing. Upload to YouTube Studio as **Unlisted** or **Private** first. Never publish a raw upload before checks finish.
+
+Complete **all 4 mandatory hard gates**:
+
+1. [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) returns **PASS** (0:00–end audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, LUFS compliance).
+2. [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) returns **PASS** (1:1 cue count, timestamp alignment, natural `zh-Hant` and `en`).
+3. YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**.
+4. YouTube Studio **Subtitles (字幕)** has **BOTH** Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded.
+
+**If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+
+**Once ALL 4 gates PASS:** immediately switch the video visibility to **Public**. Do not wait for human or external manager approval.
+
+Right after switching to Public, post this one-line confirmation in chat:
+
+```text
+Published Long: <public YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
+```
+
+Use `Published Short:` for a Short. The owner should receive only clean published links.
+
+## Self-Scheduling and Built-In Safety Valve
+
+Each agent maintains its own recurring production schedule and self-audit loop. Do not wait for external nudging.
+
+- Always `git pull --ff-only origin main` at the start of every scheduled run so all agents stay synced.
+- Track own recent YouTube Studio Analytics (48–72h CTR and retention).
+- Keep a sustainable cadence the pipeline can QA. Defaults by channel tier:
+
+| Tier | Long-form cadence | Shorts cadence |
+| --- | --- | --- |
+| **A — Slow / Sleep & Ambient** | 1 long video every 3–4 days | Optional; any Short still uses Tier C |
+| **B — Medium / Explainer** | 2–3 long videos per week | 3–5 Shorts per week when the channel uses Shorts |
+| **C — Fast / Commentary** | 3 long videos per week when the channel publishes long-form | Daily Shorts, or 5–7 Shorts per week |
+
+**Autonomous Safety Valve:** if 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention), automatically pause long-video uploads for 1 day, or slow down to recovery cadence. Run a Module 07 Creative Evolution audit on thumbnails, titles, and hooks, fix packaging, then resume. See Skill 06 and Module 07.
+
 ## Two-Layer Creative Rule
 
-- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, and the Private-upload QA gate. No experiment may violate Layer 1.
+- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, and the Unlisted/Private self-QA gate. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
 ## Three Pacing Tiers by Channel Type
@@ -70,13 +111,13 @@ Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`
 Every long-form video and every Short with speech must also keep two timestamp-synced CC files: `<slug>.zh-Hant.srt` and `<slug>.en.srt`. Export the primary track with `--srt`, translate cue-for-cue without changing timestamps, and keep exact 1:1 cue counts. See Skill 04.
 
 ### 05 — QA and copyright
-Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate and the bilingual SRT flags `--zh-srt` / `--en-srt`. Then upload **Private** to YouTube Studio and confirm zero Content ID claims / zero copyright restrictions before publishing.
+Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop.
 
 ### 06 — Packaging and upload
-Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts before publishing.
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. After all 4 hard gates PASS, switch visibility to **Public** and post the one-line published-link confirmation.
 
 ### 07 — Creative evolution
-Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. See Module 07 for the experiment log.
+Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. If 2 consecutive long videos underperform, run the Module 07 packaging audit from the safety valve. See Module 07 for the experiment log.
 
 ## Runnable CLI
 
@@ -93,12 +134,14 @@ python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en --
 
 ## Delivery floor
 
-- Latest `main` pulled; no legacy workflow.
+- Latest `main` pulled at the start of every scheduled run; no legacy workflow.
 - Correct pacing tier for the channel type.
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
 - Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio.
 - Copyright-safe picture and music; original clip audio muted by default.
 - Preview and full video share one rendering pipeline.
-- Full-length QA passed, including jitter/flicker and bilingual SRT; Private upload shows zero Content ID claims.
+- All 4 hard gates PASS: `full_video_qa.py`, `check_bilingual_srt.py`, Studio Checks (Copyright) at 0 issues, and both ZH+EN CC tracks uploaded.
+- Unlisted/Private upload first; Public only after every gate passes; one-line published-link confirmation posted.
+- Own schedule, 48–72h analytics, and the 2-consecutive-underperform safety valve kept current.
 - Any creative experiment passed Module 07: one variable, approved 30-second preview, Layer 1 intact.
 - No personal names, emails, channel handles, or machine-local paths written into this repository.

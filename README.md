@@ -1,12 +1,12 @@
-# YouTube Production Skill Suite (v2.3)
+# YouTube Production Skill Suite (v2.4)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.3)
+> Last updated: 2026-12-19 (v2.4)
 
 ## Iron Rule (No Regression)
 
-Always `git pull` the latest `main` **before starting any video**. Never revert to legacy workflows, ad-hoc hardcoded timings, or unverified scripts. This applies to **both Long-Form and Shorts**.
+Always `git pull` the latest `main` **at the start of every scheduled run and before starting any video**. Never revert to legacy workflows, ad-hoc hardcoded timings, or unverified scripts. This applies to **both Long-Form and Shorts**.
 
 ```bash
 git pull --ff-only origin main
@@ -14,7 +14,18 @@ git pull --ff-only origin main
 
 Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, and through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template.
 
-The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**.
+The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**. Each agent runs end-to-end as its own QA gatekeeper and publisher.
+
+## What changed in v2.4
+
+- Autonomous Self-QA & Self-Publish Mode: every video-production agent runs 100% independently from script through Public publish.
+- Upload to YouTube Studio as **Unlisted** or **Private** first. Never publish a raw file before checks finish.
+- Four mandatory hard gates before Public: `scripts/full_video_qa.py` PASS, `scripts/check_bilingual_srt.py` PASS, YouTube Studio Checks (Copyright) at 0 issues / no Content ID claims, and both Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded.
+- If any gate fails: do not publish; diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until all 4 gates pass.
+- Once all 4 gates PASS, the agent immediately switches visibility to **Public** with no wait for human or external manager approval.
+- After Public, post a one-line chat confirmation with the public YouTube URL, video type (Long / Short), and `QA PASS (Copyright 0, ZH+EN CC)`.
+- Each agent keeps its own recurring schedule (cadence per channel tier), pulls this repo at the start of every scheduled run, and tracks 48–72h CTR and retention.
+- Autonomous safety valve: if 2 consecutive long videos underperform, pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 audit on thumbnails/titles/hooks, fix packaging, then resume.
 
 ## What changed in v2.3
 
@@ -51,14 +62,14 @@ The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**.
 
 | Path | Role |
 | --- | --- |
-| [`SKILL.md`](./SKILL.md) | Master orchestrator and iron rule |
+| [`SKILL.md`](./SKILL.md) | Master orchestrator, iron rule, self-QA / self-publish gate |
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
-| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, jitter/flicker gate, bilingual SRT gate, Content ID |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, cadence |
-| [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log |
+| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, self-publish, cadence, safety valve |
+| [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
