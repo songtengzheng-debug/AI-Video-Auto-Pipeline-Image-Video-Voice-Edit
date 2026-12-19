@@ -1,18 +1,22 @@
-# Delivery and publish checklist (v2.4)
+# Delivery and publish checklist (v2.5)
 
 Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
 
 ## Start
 
-- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template.
+- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
-- [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, and `segments[]`.
+- [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone.
+- [ ] Pre-Script 3 Non-Generic Seeds written: (a) editorial stance / counter-intuitive insight, (b) concrete contrast / number / rare detail, (c) real-world takeaway or viewer-comment tie-in. No Wikipedia summary or straight plot retelling.
+- [ ] Narrative blueprint `A/B/C/D` chosen and rotated. Same blueprint, hook type, or opening visual rhythm was **not** used on the previous video.
+- [ ] After drafting, Line-Out Test (劃線測試) passed: at least **30%** of the script remains unique to this channel’s persona, angle, breakdown, or proprietary framework. Synonym-swapped generic text does not pass.
+- [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, `blueprint`, `hook_type`, `opening_visual_rhythm`, `seeds`, `line_out_uniqueness_pct`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
 - [ ] Shorts single-shot duration is at least **1.5–2.0 seconds**. No 0.4–0.8s micro-cuts.
 
 ## Audio
 
-- [ ] Narrative voiceover has natural emotion; not a flat read.
+- [ ] Narrative voiceover has natural emotion; not a flat read. Host persona and opening tone match the local IP Bible. No generic “AI assistant” read.
 - [ ] Mix produced with `scripts/mix_audio.py` (ducking + two-pass loudnorm).
 - [ ] Integrated loudness is between **−14 and −18 LUFS**.
 - [ ] BGM is copyright-free. No original movie/trailer music.
@@ -58,10 +62,13 @@ Every long-form video and every Short must pass every item before Public. One mi
 
 ## Packaging and schedule
 
-- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`.
+- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`. Thumbnail matches the IP Bible layout signature and locked palette.
+- [ ] Top-20 YouTube results for the main keyword inspected. Title avoids cloned formulas/clichés and uses a differentiated angle (mistake / why-not / hidden-cost / contrast, not a generic “How to”).
+- [ ] Blueprint code `A/B/C/D`, hook type, and opening visual rhythm logged in the channel-local `IP_BIBLE.md` ledger.
+- [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
 - [ ] Channel-tier cadence kept. Own 48–72h CTR and retention tracked in YouTube Studio Analytics.
-- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, or Content ID means no Public publish.
+- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, missing blueprint log, or unchecked required disclosure means no Public publish.
 - [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 
 ## Creative experiment (only if Module 07 was used)

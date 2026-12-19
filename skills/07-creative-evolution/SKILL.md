@@ -1,8 +1,10 @@
-# 07 — Creative Evolution & Safe Experimentation (v2.4)
+# 07 — Creative Evolution & Safe Experimentation (v2.5)
 
 Cross-cutting skill. Use it whenever a producer wants to evolve craft, style, structure, or effects beyond the starter template in stages `01`–`06`.
 
 Stages `01`–`06` still run in order on every video. This module never replaces them. It decides **whether** a creative change is allowed, **how** to test it, and **whether** to keep it.
+
+Rotating the four Module 08 narrative blueprints is the default playbook, not an experiment. A Layer 2 change may not erase the 20% IP fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
 
 ## Two-Layer Architecture
 

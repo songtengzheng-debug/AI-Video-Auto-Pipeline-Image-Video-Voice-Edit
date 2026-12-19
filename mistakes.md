@@ -1,4 +1,4 @@
-# Failure modes (v2.4 — do not repeat)
+# Failure modes (v2.5 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -91,3 +91,15 @@ These are verified production failures. Long-form and Shorts both inherit every 
 21. **Ignoring the underperformance safety valve**
     - Do not keep uploading long videos after 2 consecutive underperformers with near-zero impressions or very low CTR/retention.
     - Pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 audit on thumbnails/titles/hooks, fix packaging, then resume.
+
+22. **Generic / template-mass-produced scripts**
+    - Do not ship Wikipedia summaries, straight plot retellings, or a reusable outline that any competitor in the niche could narrate unchanged.
+    - Before drafting, write the Pre-Script 3 Non-Generic Seeds. After drafting, pass the Line-Out Test (劃線測試 ≥ 30% uniqueness). Synonym-swapping generic sentences does not pass. See [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md).
+
+23. **Repeating the same blueprint, hook, or opening visual rhythm**
+    - Do not rebuild every video from one frozen template, and do not randomize the channel fingerprint to fake variety.
+    - Keep the 20% IP core locked. Rotate the four narrative blueprints. Never use the same `A/B/C/D` code, hook type, or opening visual rhythm on two consecutive videos. Log the code in the channel-local ledger.
+
+24. **Cloned competitor titles and skipped synthetic-content disclosure**
+    - Do not lock a title that copies the Top-20 formulas for the main keyword, including generic “How to” clones.
+    - On upload, complete the YouTube Studio Altered / Synthetic content disclosure check. Check the box when realistic AI visuals or realistic synthetic voices depict real people, events, or scenes that could be mistaken for real footage. Do not over-check stylized animation, stick figures, text/data cards, or clearly stylized illustrations.

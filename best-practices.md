@@ -1,6 +1,6 @@
-# Best practices (v2.4)
+# Best practices (v2.5)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Each agent is its own QA gatekeeper and publisher.
+These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Each agent is its own QA gatekeeper and publisher.
 
 ## 1. Pacing follows channel tier
 
@@ -90,3 +90,14 @@ Layer 2 allows craft to improve:
 - After publish, compare 48–72h CTR and AVD/retention to the channel baseline. Promote a clear win; roll back a drop.
 
 Keep an experiment log (hypothesis, source pattern, single change, 30s preview result, 48–72h outcome, promote/rollback). Record patterns, never channel names, handles, or URLs.
+
+## 10. Personal IP, anti-template rotation, and monetization guardrails
+
+Instantiate [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) once per channel as local `IP_BIBLE.md`. Keep **20% Fixed IP Core + 80% Modular Lego Rotation**.
+
+- Lock the fingerprint: distinct host persona and stance, signature opening tone and catchphrases, 2 primary + 1 accent palette, thumbnail layout signature, character/mascot consistency where used, 1-second sonic signature, one proprietary signature segment, and a living comment loop that answers 1 real viewer comment from previous videos. Ban generic neutral “AI assistant” tone.
+- Pre-define four narrative blueprints (`A` Cold-Open Mystery / Reverse Chronology, `B` Head-to-Head Contrast / Versus, `C` Turning-Point Timeline Anatomy, `D` Myth-Busting / Hidden Mistake Breakdown) and reuse visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration). Never repeat the same blueprint, hook type, or opening visual rhythm on two consecutive videos. Log `A/B/C/D` in the local ledger.
+- Before drafting, write 3 non-generic seeds: stance, concrete contrast/number/rare detail, and a real-world takeaway or comment tie-in. Ban Wikipedia summaries and straight plot retellings.
+- After drafting, run the Line-Out Test (劃線測試). At least 30% of the script must remain unique to this channel. Synonym-swapping generic sentences does not pass.
+- Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle.
+- On upload, complete the YouTube Studio Altered / Synthetic content disclosure check for realistic AI visuals or realistic synthetic voices of real people/events/scenes. Stylized animation, stick figures, text/data cards, and clearly stylized illustrations do not require over-checking.

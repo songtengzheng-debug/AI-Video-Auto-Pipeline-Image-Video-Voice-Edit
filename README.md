@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.4)
+# YouTube Production Skill Suite (v2.5)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.4)
+> Last updated: 2026-12-19 (v2.5)
 
 ## Iron Rule (No Regression)
 
@@ -12,9 +12,17 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, and through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template.
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video.
 
-The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**. Each agent runs end-to-end as its own QA gatekeeper and publisher.
+The suite is **1 Master Skill + 8 Modular Sub-Skills + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
+
+## What changed in v2.5
+
+- Added Module 08: Personal IP Bible, Modular Anti-Template Rotation, and YouTube Monetization Guardrails.
+- Core architecture: **20% Fixed IP Core + 80% Modular Lego Rotation**. The fingerprint (persona, stance, palette, thumbnail signature, sonic signature, proprietary segment, comment loop) stays locked. Four narrative blueprints (`A/B/C/D`) rotate so consecutive videos never share the same blueprint, hook type, or opening visual rhythm.
+- Four hard monetization guardrails against Generic / Repetitive / Template-Mass-Produced Content: Pre-Script 3 Non-Generic Seeds, Script Line-Out Test (劃線測試 ≥ 30% uniqueness), Top-20 competitor title differentiation, and the YouTube Studio Altered / Synthetic content disclosure check.
+- New copy-ready [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md). Each channel fills a local `IP_BIBLE.md` and keeps the per-video blueprint ledger there. Filled bibles stay out of this public repository.
+- Skill 01 now blocks voice generation until the seeds, line-out test, and blueprint rotation pass. Skill 06 and `qa-checklist.md` now require Top-20 title differentiation, blueprint logging, and the disclosure check.
 
 ## What changed in v2.4
 
@@ -63,13 +71,15 @@ The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**. Each age
 | Path | Role |
 | --- | --- |
 | [`SKILL.md`](./SKILL.md) | Master orchestrator, iron rule, self-QA / self-publish gate |
-| [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers |
+| [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers, seeds, line-out test, blueprint rotation |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
 | [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, self-publish, cadence, safety valve |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, self-publish, cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
+| [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
+| [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible and local production ledger |
 | [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
@@ -88,6 +98,8 @@ python3 scripts/check_bilingual_srt.py --help
 ```
 
 FFmpeg and ffprobe must be on `PATH`.
+
+Copy [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) into the channel workspace as `IP_BIBLE.md` before the next script.
 
 ## Privacy
 

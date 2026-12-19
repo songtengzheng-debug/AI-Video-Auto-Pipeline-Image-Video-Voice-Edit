@@ -1,6 +1,6 @@
-# Master Orchestrator Skill (v2.4)
+# Master Orchestrator Skill (v2.5)
 
-Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, and apply Module 07 whenever craft would move beyond the starter template:
+Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap:
 
 1. [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md)
 2. [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md)
@@ -9,10 +9,13 @@ Single entry point for every YouTube production. Route **every** video — long-
 5. [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md)
 6. [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md)
 7. [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) — guarded creative evolution (cross-cutting)
+8. [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) — personal IP bible, modular anti-template rotation, monetization guardrails (cross-cutting)
 
-Do not skip a production stage. Do not invent a parallel workflow. Module 07 never replaces stages `01`–`06`.
+Do not skip a production stage. Do not invent a parallel workflow. Modules 07 and 08 never replace stages `01`–`06`.
 
 Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass.
+
+The suite is **1 Master Skill + 8 modular sub-skills + 5 Python CLI scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each channel instantiates that template once in its own local workspace as `IP_BIBLE.md`.
 
 ## Iron Rule (No Regression)
 
@@ -26,7 +29,7 @@ This rule applies to **both Long-Form and Shorts**.
 git pull --ff-only origin main
 ```
 
-Read this file, then execute stages `01` → `06` in order. Consult Module 07 before any creative experiment. Cross-check [`mistakes.md`](./mistakes.md), [`best-practices.md`](./best-practices.md), and [`qa-checklist.md`](./qa-checklist.md) before delivery.
+Read this file, then execute stages `01` → `06` in order. Consult Module 08 before stage `01` and again at packaging. Consult Module 07 before any creative experiment. Cross-check [`mistakes.md`](./mistakes.md), [`best-practices.md`](./best-practices.md), and [`qa-checklist.md`](./qa-checklist.md) before delivery.
 
 ## Autonomous Self-QA → Self-Publish Gate
 
@@ -42,6 +45,8 @@ Complete **all 4 mandatory hard gates**:
 **If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
 
 **Once ALL 4 gates PASS:** immediately switch the video visibility to **Public**. Do not wait for human or external manager approval.
+
+v2.5 editorial and monetization gates in Module 08 must also be complete before Public: rotated blueprint logged, Top-20 title differentiation done, and the YouTube Studio Altered / Synthetic content disclosure check recorded.
 
 Right after switching to Public, post this one-line confirmation in chat:
 
@@ -72,6 +77,16 @@ Each agent maintains its own recurring production schedule and self-audit loop. 
 - **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, and the Unlisted/Private self-QA gate. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
+Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, and the four monetization guardrails stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint.
+
+## Personal IP and Anti-Template Rule
+
+Every channel keeps a local `IP_BIBLE.md` copied from [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md).
+
+- **20% Fixed IP Fingerprint:** distinct host persona, stance, opening tone, and catchphrases; locked 2-primary + 1-accent palette; thumbnail layout signature; character/mascot consistency where used; 1-second sonic signature; one proprietary signature segment; and a living audience comment loop. Ban generic neutral “AI assistant” tone.
+- **80% Modular Lego Rotation:** four interchangeable narrative blueprints (`A` Cold-Open Mystery / Reverse Chronology, `B` Head-to-Head Contrast / Versus, `C` Turning-Point Timeline Anatomy, `D` Myth-Busting / Hidden Mistake Breakdown) plus reusable visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration).
+- **No-Repeat Rotation Rule:** never use the same narrative blueprint, hook type, or opening visual rhythm on two consecutive videos. Log the blueprint code in the channel’s local ledger.
+
 ## Three Pacing Tiers by Channel Type
 
 Pacing is **not** one-size-fits-all. Choose the tier from the channel type and lock it in `script.json` as `channel_tier`.
@@ -97,13 +112,13 @@ A Module 07 experiment may refine craft inside the locked tier. It may not impor
 ## Mandatory pipeline
 
 ### 01 — Script and pacing
-Write a standalone script. Shorts are never lazily clipped from a long video. Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, and `segments[]`. If the hook or structure is an experiment, open a Module 07 log first.
+Write a standalone script. Shorts are never lazily clipped from a long video. Before drafting, confirm the local `IP_BIBLE.md`, pick a rotated blueprint `A/B/C/D`, and write the Pre-Script 3 Non-Generic Seeds. After drafting, pass the Line-Out Test (劃線測試 ≥ 30% uniqueness). Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, `blueprint`, and `segments[]`. If the hook or structure is an experiment, open a Module 07 log first. Do not start voice generation until Module 08 script gates pass.
 
 ### 02 — Voice and audio
-Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`). Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default.
+Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the locked host persona, never a generic AI-assistant read. Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default. Keep the channel’s 1-second sonic signature copyright-free.
 
 ### 03 — Visuals and editing
-Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py). Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render.
+Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py). Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render.
 
 ### 04 — Subtitles and alignment
 Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. For Tier B and Tier C, including all Shorts, hard-burn the channel **primary language** after picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Tier A skips burned-in subtitles by default.
@@ -114,10 +129,13 @@ Every long-form video and every Short with speech must also keep two timestamp-s
 Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop.
 
 ### 06 — Packaging and upload
-Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. After all 4 hard gates PASS, switch visibility to **Public** and post the one-line published-link confirmation.
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle. Log the blueprint code in the local ledger. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. After all 4 hard gates PASS, switch visibility to **Public** and post the one-line published-link confirmation.
 
 ### 07 — Creative evolution
 Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. If 2 consecutive long videos underperform, run the Module 07 packaging audit from the safety valve. See Module 07 for the experiment log.
+
+### 08 — Personal IP and anti-template
+Consult Module 08 on every video. Keep the 20% fingerprint locked, rotate the 80% blueprint, write the 3 seeds, pass the 30% Line-Out Test, differentiate the title against the Top-20 results, log `A/B/C/D` locally, and complete the Altered / Synthetic disclosure check. See Module 08 and [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md).
 
 ## Runnable CLI
 
@@ -135,12 +153,14 @@ python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en --
 ## Delivery floor
 
 - Latest `main` pulled at the start of every scheduled run; no legacy workflow.
+- Local `IP_BIBLE.md` instantiated; 20% fingerprint locked; blueprint `A/B/C/D` rotated and logged; Pre-Script 3 Seeds written; Line-Out Test ≥ 30%.
 - Correct pacing tier for the channel type.
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
 - Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio.
 - Copyright-safe picture and music; original clip audio muted by default.
 - Preview and full video share one rendering pipeline.
 - All 4 hard gates PASS: `full_video_qa.py`, `check_bilingual_srt.py`, Studio Checks (Copyright) at 0 issues, and both ZH+EN CC tracks uploaded.
+- Top-20 title differentiation done; YouTube Studio Altered / Synthetic content disclosure check recorded.
 - Unlisted/Private upload first; Public only after every gate passes; one-line published-link confirmation posted.
 - Own schedule, 48–72h analytics, and the 2-consecutive-underperform safety valve kept current.
 - Any creative experiment passed Module 07: one variable, approved 30-second preview, Layer 1 intact.
