@@ -1,4 +1,4 @@
-# 02 — Voice and Audio (v2.3)
+# 02 — Voice and Audio (v2.4)
 
 Second stage. Turn `script.json` narration into a mixed soundtrack.
 

@@ -1,8 +1,8 @@
-# 05 — QA and Copyright (v2.3)
+# 05 — QA and Copyright (v2.4)
 
-Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** a Private YouTube Studio copyright check.
+Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** an Unlisted/Private YouTube Studio copyright check. This agent is its own QA gatekeeper. Do not wait for an external manager or supervisor bot.
 
-This stage is part of the Module 07 Layer 1 quality floor. A creative experiment still needs a full-length `scripts/full_video_qa.py` pass, a passing bilingual `.srt` pair, and a clean Private copyright check. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
+This stage is part of the Module 07 Layer 1 quality floor. A creative experiment still needs a full-length `scripts/full_video_qa.py` pass, a passing bilingual `.srt` pair, and a clean Unlisted/Private copyright check. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
 
 ## Full-length automated QA
 
@@ -29,7 +29,7 @@ python3 scripts/full_video_qa.py \
   --bilingual-srt my-video.zh-Hant.srt my-video.en.srt
 ```
 
-Standalone bilingual check (no video required):
+Standalone bilingual check (no video required). This is hard gate 2 and must return **PASS** on its own:
 
 ```bash
 python3 scripts/check_bilingual_srt.py \
@@ -88,25 +88,40 @@ Useful flags:
 
 Jitter, flicker, and bilingual SRT metrics are written into `report.json` and `report.md`.
 
-The script writes `report.json`, `report.md`, and `proof_*.jpg` into `--out`. Exit code **1** means critical failure. Exit code **0** means pass.
+The script writes `report.json`, `report.md`, and `proof_*.jpg` into `--out`. Exit code **1** means critical failure. Exit code **0** means pass. Hard gate 1 is **PASS** only when `scripts/full_video_qa.py` exits 0 on the finished file from `0:00` to the end.
 
 Also spot-check the proof frames at start, midpoint, and end. Confirm the last spoken line is intact.
 
 If QA fails, fix the root cause across the whole timeline and re-run. Do not patch only the opening. Jitter failures are repaired by re-rendering with supersampled Ken Burns or a static hold, then burning subtitles again. Bilingual SRT failures are repaired by restoring 1:1 cue timing, then re-running the checker.
 
-## Mandatory Private upload
+## Mandatory Unlisted / Private upload
 
 After local QA passes:
 
-1. Upload the master as **Private** in YouTube Studio.
-2. Open the copyright / checks page.
-3. Confirm **zero Content ID claims** and **zero copyright restrictions**.
-4. Only then schedule or publish.
+1. Upload the master as **Unlisted** or **Private** in YouTube Studio. Never publish a raw upload before checks finish.
+2. Open **Checks (Copyright)**.
+3. Confirm **0 issues / no Content ID claims** and **zero copyright restrictions**.
+4. Hand the cleared master to Skill 06 for dual CC upload. Keep visibility Unlisted or Private until all 4 hard gates PASS.
 
-Muted official trailers can still trigger visual Content ID. If a claim appears, replace the offending picture or music and repeat the Private check.
+Muted official trailers can still trigger visual Content ID. If a claim appears, replace the offending picture or music, re-upload as Unlisted or Private, and repeat the copyright check.
 
-YouTube CC upload of both language tracks happens in Skill 06, before publish. Do not treat a missing secondary `.srt` as optional.
+YouTube CC upload of both language tracks happens in Skill 06, before Public. Do not treat a missing secondary `.srt` as optional.
+
+## Four mandatory hard gates
+
+Complete **all 4** before any Public switch:
+
+| Gate | Pass condition |
+| --- | --- |
+| 1 | `scripts/full_video_qa.py` returns **PASS** (0:00–end audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, LUFS compliance). |
+| 2 | `scripts/check_bilingual_srt.py` returns **PASS** (1:1 cue count, timestamp alignment, natural `zh-Hant` and `en`). |
+| 3 | YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**. |
+| 4 | YouTube Studio **Subtitles (字幕)** has **BOTH** Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded. |
+
+**If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+
+**Once ALL 4 gates PASS:** Skill 06 immediately switches visibility to **Public**. Do not wait for human or external manager approval.
 
 ## Handoff
 
-Pass the cleared master, QA report, `<slug>.zh-Hant.srt`, and `<slug>.en.srt` to [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md).
+Pass the Unlisted/Private master, QA report, `<slug>.zh-Hant.srt`, and `<slug>.en.srt` to [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md). Keep the video Unlisted or Private until gates 3 and 4 also PASS.

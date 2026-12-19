@@ -1,10 +1,10 @@
-# Delivery and publish checklist (v2.3)
+# Delivery and publish checklist (v2.4)
 
-Every long-form video and every Short must pass every item before review or publish. One miss blocks delivery.
+Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
 
 ## Start
 
-- [ ] Latest `main` pulled (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template.
+- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
 - [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
@@ -40,28 +40,33 @@ Every long-form video and every Short must pass every item before review or publ
 - [ ] Hard-burn via FFmpeg `ass=`. Bottom-center safe margins. Exact audio alignment. Zero missing lines.
 - [ ] Primary-language `.srt` exported with `scripts/align_and_burn_subs.py --srt`.
 - [ ] Both `<slug>.zh-Hant.srt` and `<slug>.en.srt` exist, with natural idiomatic translation, exact 1:1 cue count, matching timestamps, zero empty cues, and zero missing lines.
-- [ ] `scripts/check_bilingual_srt.py` or `scripts/full_video_qa.py --zh-srt --en-srt` exited 0.
+- [ ] `scripts/check_bilingual_srt.py` returned **PASS** (exit 0).
 
-## QA and copyright
+## Four hard gates (all required)
 
-- [ ] `scripts/full_video_qa.py` ran on the finished file from `0:00` to the end and exited 0, including `--zh-srt` and `--en-srt` when speech is present.
+- [ ] Gate 1: `scripts/full_video_qa.py` ran on the finished file from `0:00` to the end and returned **PASS** (exit 0), including `--zh-srt` and `--en-srt` when speech is present. Covers audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, and LUFS compliance.
 - [ ] Jitter/flicker gate ran (default on): jumps/sec ≤ 3.0, detrended amplitude ≤ 0.6 px, non-cut luminance jump ≤ 3.0. Scene-cut MAD threshold 8.0.
 - [ ] `report.json` / `report.md` include jitter, flicker, and bilingual SRT metrics.
 - [ ] Start / mid / end proof frames inspected.
-- [ ] Any review fix was applied to the full timeline, then QA was re-run.
-- [ ] Video uploaded **Private** to YouTube Studio; copyright checks show **zero Content ID claims** and **zero copyright restrictions**.
+- [ ] Gate 2: `scripts/check_bilingual_srt.py` returned **PASS**.
+- [ ] Video uploaded **Unlisted** or **Private** to YouTube Studio. Raw file was never published before checks finished.
+- [ ] Gate 3: YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims** and zero copyright restrictions.
+- [ ] Gate 4: YouTube Studio → Subtitles (字幕) has **BOTH** Chinese (Traditional) `zh-Hant`/`zh-TW` and English `en` `.srt` tracks uploaded, for long-form and Shorts.
+- [ ] Any failed gate was diagnosed with the exact failure/timestamp, root-caused, re-rendered or re-uploaded, and re-run until all 4 gates PASS.
+- [ ] After all 4 gates PASS, visibility switched to **Public** immediately, with no wait for human or external manager approval.
+- [ ] One-line chat confirmation posted: public YouTube URL + Long/Short + `QA PASS (Copyright 0, ZH+EN CC)`.
 
-## Packaging
+## Packaging and schedule
 
 - [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
-- [ ] YouTube Studio → Subtitles (字幕): uploaded **both** Chinese (Traditional) `zh-Hant`/`zh-TW` and English `en` `.srt` tracks before publishing, for long-form and Shorts.
-- [ ] Cadence safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, or Content ID means no public publish.
-- [ ] Preview and publish links shared when ready.
+- [ ] Channel-tier cadence kept. Own 48–72h CTR and retention tracked in YouTube Studio Analytics.
+- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, or Content ID means no Public publish.
+- [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 
 ## Creative experiment (only if Module 07 was used)
 
-- [ ] Layer 1 held: skills `02`–`05` and `scripts/full_video_qa.py` unchanged in outcome (Content ID, jitter/flicker, single-line primary-language sync, dual ZH/EN CC tracks, no repeated footage, style lock, Private QA).
+- [ ] Layer 1 held: skills `02`–`05` and `scripts/full_video_qa.py` unchanged in outcome (Content ID, jitter/flicker, single-line primary-language sync, dual ZH/EN CC tracks, no repeated footage, style lock, Unlisted/Private QA).
 - [ ] Inspiration cites a same-niche high-performing pattern and a 2-line rationale. No invented gimmick.
 - [ ] Exactly one new creative element versus the channel baseline.
 - [ ] New visual style, effect, transition, or format passed a 30-second preview on the exact full-video pipeline.

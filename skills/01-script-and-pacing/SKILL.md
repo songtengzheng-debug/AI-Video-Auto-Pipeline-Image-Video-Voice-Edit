@@ -1,4 +1,4 @@
-# 01 — Script and Pacing (v2.3)
+# 01 — Script and Pacing (v2.4)
 
 First production stage. Output a locked `script.json` before any voice or picture work.
 

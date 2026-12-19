@@ -1,4 +1,4 @@
-# Failure modes (v2.3 — do not repeat)
+# Failure modes (v2.4 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -33,7 +33,7 @@ These are verified production failures. Long-form and Shorts both inherit every 
    - Primary language stays burned on screen. Dual CC lets viewers toggle the secondary language, indexes both languages, and prepares 1:1 files for Multi-Language Audio (多音軌).
 
 8. **Delivery without links**
-   - When a preview or upload is ready, share the actual video link. Do not report completion without it.
+   - After switching to Public, post the one-line confirmation with the public YouTube URL, Long/Short, and `QA PASS (Copyright 0, ZH+EN CC)`. Do not report completion without the public link.
 
 9. **Long playback of official trailers or copyrighted footage**
    - Even muted, looping studio trailers can trigger visual Content ID across the runtime and limit monetization.
@@ -62,7 +62,7 @@ These are verified production failures. Long-form and Shorts both inherit every 
     - Original clip audio stays muted unless a 2–3 second punchline/meme exception applies.
 
 15. **Legacy regression**
-    - Always `git pull` latest `main` before a new video.
+    - Always `git pull` latest `main` at the start of every scheduled run and before a new video.
     - Do not revive hardcoded timings, retired scripts, or the v1.x one-size pacing rule.
 
 16. **Integer-pixel Ken Burns jitter / background flicker**
@@ -74,9 +74,20 @@ These are verified production failures. Long-form and Shorts both inherit every 
 17. **Unguarded creative gimmicks**
     - Do not add random effects, clutter, or a five-way restyle because a video “felt stale.”
     - Follow [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md): cite a same-niche retention pattern, change one variable, pass a 30-second preview on the full-video pipeline, then promote or rollback from 48–72h CTR and AVD.
-    - Layer 1 stays locked: zero Content ID claims, zero jitter/flicker, single-line synced primary-language subtitles, dual `zh-Hant` + `en` CC tracks, zero unintentional repeated footage, preview-vs-full style lock, and the Private-upload QA gate.
+    - Layer 1 stays locked: zero Content ID claims, zero jitter/flicker, single-line synced primary-language subtitles, dual `zh-Hant` + `en` CC tracks, zero unintentional repeated footage, preview-vs-full style lock, and the Unlisted/Private self-QA gate.
 
 18. **Broken bilingual SRT pair**
     - Do not ship a video with only one `.srt`, mismatched cue counts, drifted timestamps, empty cues, placeholder text, or word-for-word untranslated lines.
     - Keep `<slug>.zh-Hant.srt` and `<slug>.en.srt` on the same cue grid. Validate with `scripts/check_bilingual_srt.py` before upload.
     - Do not hard-burn the secondary language or stack both languages on screen.
+
+19. **Publishing before the four hard gates PASS**
+    - Do not set visibility to Public while the upload is still raw, while `full_video_qa.py` or `check_bilingual_srt.py` failed, while Checks (Copyright) shows any issue, or while either CC track is missing.
+    - Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run until all 4 gates PASS.
+
+20. **Waiting for an external manager after gates PASS**
+    - Once all 4 hard gates PASS, switch visibility to Public immediately. Do not park a cleared video Unlisted or Private waiting for human or supervisor-bot approval.
+
+21. **Ignoring the underperformance safety valve**
+    - Do not keep uploading long videos after 2 consecutive underperformers with near-zero impressions or very low CTR/retention.
+    - Pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 audit on thumbnails/titles/hooks, fix packaging, then resume.

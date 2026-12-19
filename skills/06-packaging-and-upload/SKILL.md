@@ -1,6 +1,6 @@
-# 06 — Packaging and Upload (v2.3)
+# 06 — Packaging and Upload (v2.4)
 
-Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check or a missing bilingual CC track.
+Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check or a missing bilingual CC track. This agent publishes itself after all 4 hard gates PASS. Do not wait for an external manager, supervisor bot, or human approval.
 
 ## Thumbnail (high CTR)
 
@@ -48,11 +48,54 @@ Set studio defaults to match the channel language.
 
 Apply the channel primary language to title, description, and default audio language. Captions still include **both** `zh-Hant` and `en`.
 
-## Upload cadence and safety valve
+## Unlisted / Private first, then self-publish
 
+1. Keep the upload **Unlisted** or **Private** while packaging, copyright checks, and CC upload finish.
+2. Complete all 4 hard gates from [`../05-qa-and-copyright/SKILL.md`](../05-qa-and-copyright/SKILL.md):
+   1. `scripts/full_video_qa.py` returns **PASS**.
+   2. `scripts/check_bilingual_srt.py` returns **PASS**.
+   3. YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**.
+   4. YouTube Studio **Subtitles (字幕)** has **BOTH** `zh-Hant` and `en` `.srt` tracks uploaded.
+3. **If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+4. **Once ALL 4 gates PASS:** immediately switch visibility to **Public**. Do not wait for human or external manager approval.
+
+## One-line post-publish notification
+
+Right after switching to Public, post a concise one-line confirmation in chat with the public YouTube URL, video type (Long / Short), and `QA PASS (Copyright 0, ZH+EN CC)`:
+
+```text
+Published Long: <public YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
+```
+
+```text
+Published Short: <public YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
+```
+
+The owner should receive only clean published links. A status sentence without the public URL is incomplete delivery.
+
+## Self-scheduling, cadence, and safety valve
+
+Each agent maintains its own recurring production schedule. Do not wait for external nudging.
+
+- Always `git pull --ff-only origin main` at the start of every scheduled run.
+- Track own recent YouTube Studio Analytics (48–72h CTR and retention).
 - Keep a sustainable cadence the pipeline can QA. Do not batch-publish unfinished files.
-- Safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Private Content ID is not clean, if either CC track is missing, or if the thumbnail/title overclaims, **do not publish**.
-- After a public or scheduled upload, share the watch link. A status sentence without a link is incomplete delivery.
+
+| Tier | Long-form cadence | Shorts cadence |
+| --- | --- | --- |
+| **A — Slow / Sleep & Ambient** | 1 long video every 3–4 days | Optional; any Short still uses Tier C |
+| **B — Medium / Explainer** | 2–3 long videos per week | 3–5 Shorts per week when the channel uses Shorts |
+| **C — Fast / Commentary** | 3 long videos per week when the channel publishes long-form | Daily Shorts, or 5–7 Shorts per week |
+
+Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, or if the thumbnail/title overclaims, **do not publish**.
+
+**Autonomous Safety Valve:** if 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention):
+
+1. Automatically pause long-video uploads for 1 day, or slow down to recovery cadence (about half the tier’s long-form rate).
+2. Run a Module 07 Creative Evolution audit on thumbnails, titles, and hooks. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
+3. Fix packaging, then resume the normal cadence.
+
+Shorts may continue during a long-video pause when they still pass all 4 hard gates.
 
 ## Dual YouTube CC tracks (long-form and Shorts)
 
@@ -63,7 +106,7 @@ In YouTube Studio, open the video (or Short) → **Subtitles** (字幕):
 1. Confirm `<slug>.zh-Hant.srt` and `<slug>.en.srt` already passed bilingual QA.
 2. Add language **Chinese (Traditional)** (`zh-Hant` / `zh-TW`) and upload `<slug>.zh-Hant.srt`.
 3. Add language **English** (`en`) and upload `<slug>.en.srt`.
-4. Publish or schedule only after both tracks show as uploaded.
+4. Switch to Public only after both tracks show as uploaded **and** the other 3 hard gates PASS.
 
 Why both tracks are mandatory:
 
@@ -76,6 +119,6 @@ Do not upload only the primary-language track. Do not upload a secondary track w
 
 ## Done
 
-The video is done only when stages 01–06 are complete, QA exited 0, bilingual SRT QA passed, both YouTube CC tracks are uploaded, Private copyright checks are clean, and packaging defaults are set.
+The video is done only when stages 01–06 are complete, all 4 hard gates PASS, packaging defaults are set, visibility is **Public**, and the one-line published-link confirmation is posted.
 
 If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
