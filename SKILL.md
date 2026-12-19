@@ -1,59 +1,78 @@
-# AI 影片製作 Skill（v1.2）
+# Master Orchestrator Skill (v2.0)
 
-> 給任何 AI 影片創作者的精簡入口。開工前先讀本檔，再依序對照 [`mistakes.md`](./mistakes.md)、[`best-practices.md`](./best-practices.md)、[`qa-checklist.md`](./qa-checklist.md)。
+Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six modular sub-skills:
 
-## 鐵律：嚴禁回退舊流程
+1. [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md)
+2. [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md)
+3. [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md)
+4. [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md)
+5. [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md)
+6. [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md)
 
-本倉庫裡每一條已學會的修正與新流程，都必須套用到之後的**所有**影片，長片與 Shorts 一律適用。禁止回退或改回舊腳本／舊做法，也禁止重犯已記錄的踩雷。
+Do not skip a stage. Do not invent a parallel workflow.
 
-## 適用範圍
+## Iron Rule (No Regression)
 
-畫面、聲音、版權、敘事配音、字幕與全片自檢規則，同時適用長片與 Shorts。Shorts 可用 1–3 秒精華片段或迷因（含極短原聲）當開場鉤子，隨即切到定格畫面＋有情緒的旁白。
+Always `git pull` the latest `main` of this repository **before starting any video**.
 
-## 每次開工
+Never revert to legacy workflows, ad-hoc hardcoded timings, or unverified scripts.
 
-1. 對本共用倉庫執行 `git pull`，讀取最新踩雷、最佳實務與檢查表。
-2. 本倉庫由維護者在驗收後統一更新；創作者只讀取、不把個人資料寫進倉庫。
-3. 確認本支影片（長片或 Shorts）會沿用最新流程，不使用已被取代的舊腳本。
+This rule applies to **both Long-Form and Shorts**.
 
-## 標準工作流程
+```bash
+git pull --ff-only origin main
+```
 
-1. **同步經驗庫**：每支影片開工前先 `git pull`，確認已讀到最新版。
-2. **版權安全取材與剪輯**：畫面與音樂必須可商用。每 2–3 秒換一次畫面，靜止不變的畫面不得超過 5 秒。混合使用高品質 AI 插畫＋Ken Burns、免版權 4K B-roll、1–3 秒定格加標註、自製資訊圖，以及最多一張 2–3 秒迷因卡。動態原片只准 1–3 秒插入，禁止循環超過 6 秒。細節見 [`best-practices.md`](./best-practices.md)。
-3. **敘事感配音與安全聲音**：使用有情緒、有節奏的敘事旁白，禁止平淡機器人朗讀。電影／預告／訪談原聲與原曲 BGM 預設靜音；改用已驗證免版權／可商用 BGM，響度維持 −14 到 −18 LUFS。只有當該句台詞或迷因本身就是笑點時，才可保留 2–3 秒原聲，每支最多 1–2 次，然後立刻回到旁白。
-4. **乾淨字幕**：由最終無字幕成片的單一完整音軌產出時間碼後再燒錄。預設單行白字＋深色描邊、置底置中；強調可用黃字，最多 2 行。禁止「一下跳很多行」。
-5. **全片自檢**：從 `0:00` 檢查到最後一秒。自動化對齊檢查加上畫面抽查；長片涵蓋從 `1:30` 起每 60 秒一個時間點。30 秒預覽與完整片必須使用同一套出圖流程與頻道視覺風格。
-6. **交完整片審核**：自檢通過後，提交完整影片供審核，並依 [`qa-checklist.md`](./qa-checklist.md) 全部打勾才准交付。上架前先以私人影片上傳，確認 YouTube Studio 的著作權／檢查頁為零 Content ID 聲明，才可排程或公開。
+Read this file, then execute stages `01` → `06` in order. Cross-check [`mistakes.md`](./mistakes.md), [`best-practices.md`](./best-practices.md), and [`qa-checklist.md`](./qa-checklist.md) before delivery.
 
-## 必讀檔案
+## Three Pacing Tiers by Channel Type
 
-| 檔案 | 用途 |
-| --- | --- |
-| [`mistakes.md`](./mistakes.md) | 已驗證失敗模式，嚴禁再犯 |
-| [`best-practices.md`](./best-practices.md) | 現行製作標準：畫面、音樂、配音、字幕、驗收 |
-| [`qa-checklist.md`](./qa-checklist.md) | 交片前硬性門檻，缺一不可 |
+Pacing is **not** one-size-fits-all. Choose the tier from the channel type and lock it in `script.json` as `channel_tier`.
 
-## 回饋如何匯入本 Skill
+| Tier | Channel type | Typical length | Visual cadence | Defaults |
+| --- | --- | --- | --- | --- |
+| **A — Slow / Sleep & Ambient** | Sleep, ambient, long calm narration | 2–3h+ continuous | Low-brightness calm visuals; slow subtle motion or crossfades every tens of seconds / at chapter boundaries | **No** 2–3s rapid cuts. **No** distracting burned-in subtitles by default. |
+| **B — Medium / Business, Finance & Educational Explainer** | Explainers, finance, education | 8–20 min | Meaningful visual progression every **4–8 seconds** | Timelines, charts, brand/data comparisons, official/news screenshots, key callouts. Clarity and logic first. |
+| **C — Fast / Commentary, Recaps & All Shorts** | Commentary, recaps, **every Short** | Shorts ≤ 60s; recaps vary | Visual change every **2–4 seconds** | 1–3s freeze-frames with yellow highlight/zoom callout boxes, short 1–3s muted clips, side-by-side comparisons, progressive infographics. |
 
-任何頻道提出的內容，都會在驗證後收斂進本共用 Skill，供全隊下一支影片直接沿用：
+Shorts always use **Tier C**, even if the parent channel is Tier A or Tier B.
 
-- 負責人回饋（語氣、節奏、畫面、字幕、交付方式）
-- 新想法與改進建議
-- 影片審核中抓到的問題與修正要求
+## Mandatory pipeline
 
-匯入規則：
+### 01 — Script and pacing
+Write a standalone script. Shorts are never lazily clipped from a long video. Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, and `segments[]`.
 
-1. 只收錄已驗證、可跨頻道重用的規則，不收錄單次閒聊。
-2. 失敗模式寫入 `mistakes.md`；可重複執行的做法寫入 `best-practices.md`；交片硬門檻寫入 `qa-checklist.md`。
-3. 本檔只保留流程入口與索引，細節以三份專檔為準。
-4. 寫入內容必須去除個人資訊、電子郵件、帳號名稱、頻道代號與真實姓名。
-5. 審核若只看了開頭，修正仍須套用到 `0:00` 至片尾的根因，禁止只補前 1–2 分鐘。
-6. 一旦寫入本庫，後續所有長片與 Shorts 都必須沿用，禁止回退舊流程。
+### 02 — Voice and audio
+Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`). Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default.
 
-## 交件底線
+### 03 — Visuals and editing
+Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py). Any 30-second test clip must use the exact same pipeline and visual style as the full video.
 
-- 長片與 Shorts 都遵守同一套畫面、聲音、版權、配音、字幕與全片自檢規則。
-- 畫面每 2–3 秒更換；動態原片只作 1–3 秒插入；原聲預設靜音。
-- 配音有敘事情緒；字幕預設單行，強調最多 2 行且無爆版。
-- 預覽與完整片使用同一套出圖流程。
-- 全片 `0:00` 到結尾完成自檢後，再提交完整影片；上架前先私人上傳並確認零 Content ID。
+### 04 — Subtitles and alignment
+For Tier B and Tier C, align words with `faster-whisper` (or WhisperX) and burn single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. Tier A skips burned-in subtitles by default.
+
+### 05 — QA and copyright
+Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end. Then upload **Private** to YouTube Studio and confirm zero Content ID claims / zero copyright restrictions before publishing.
+
+### 06 — Packaging and upload
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill.
+
+## Runnable CLI
+
+```bash
+pip install -r scripts/requirements.txt
+
+python3 scripts/mix_audio.py --narration narration.wav --bgm bgm.wav --out mix.wav --lufs -16
+python3 scripts/render_visuals.py kenburns --image still.jpg --out kb.mp4 --duration 4 --aspect 16:9
+python3 scripts/align_and_burn_subs.py --from-cues cues.json --video silent.mp4 --ass subs.ass --out burned.mp4
+python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en
+```
+
+## Delivery floor
+
+- Latest `main` pulled; no legacy workflow.
+- Correct pacing tier for the channel type.
+- Copyright-safe picture and music; original clip audio muted by default.
+- Preview and full video share one rendering pipeline.
+- Full-length QA passed; Private upload shows zero Content ID claims.
+- No personal names, emails, channel handles, or machine-local paths written into this repository.
