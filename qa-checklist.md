@@ -1,28 +1,49 @@
-# 交片與上架前必過檢查表（v1.2）
+# Delivery and publish checklist (v2.0)
 
-每支長片與每一支 Shorts 在交件或上架前，必須全部打勾才准交付。下列規則同時適用長片與 Shorts。任一項未過，整支片不得送審。已學會的流程必須沿用，禁止回退舊做法。
+Every long-form video and every Short must pass every item before review or publish. One miss blocks delivery.
 
-## 開工與既有門檻
+## Start
 
-- [ ] **已同步最新經驗庫且未回退舊流程**：開工前已執行 `git pull`，並讀取本倉庫最新版 `SKILL.md`、`mistakes.md` 與 `best-practices.md`。本支長片或 Shorts 使用最新流程，沒有改回舊腳本，也沒有重犯已記錄踩雷。
-- [ ] **素材無重複循環**：已檢查素材清單，沒有同一個畫面片段重複用好幾遍。
-- [ ] **最終單一音軌對齊**：字幕是由「最終無字幕 `.mp4` 單一完整音軌」跑 `faster-whisper` 產生，非分段估算拼接。
-- [ ] **尾音完整無截斷**：每段旁白尾端留 0.3 秒空白，未使用 `-shortest` 或尾端 fade-out 吃掉字尾。
-- [ ] **排版無遮擋**：無原片來源標註蓋掉旁白字幕，無底部字幕壓到圖表／年份數字，無 0.5 秒以上黑屏。
-- [ ] **真．三點實圖驗收**：已在聊天室貼出開頭（15s）／中段（50%）／結尾（倒數 20s）三張實際畫面截圖＋該秒音軌辨識文字，三點全吻合。
-- [ ] **規格與字幕軌到位**：長片達頻道目標時長、Shorts 為 9:16 且 ≤ 60 秒；已上傳 YouTube CC 字幕軌。
-- [ ] **主動交付連結**：30 秒試看片已主動貼出；YouTube 上傳／排程完成後已主動貼出完整連結。
+- [ ] Latest `main` pulled (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed.
+- [ ] No legacy workflow, hardcoded timings, or unverified scripts.
+- [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, and `segments[]`.
+- [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
 
-## v1.2 硬性交片門檻
+## Audio
 
-- [ ] **長片與 Shorts 同一套規則**：畫面、聲音、版權、敘事配音、字幕與全片自檢都已套用。若是 Shorts，開場如使用 1–3 秒精華片段或迷因（含極短原聲），已立刻切到定格畫面＋有情緒旁白。
-- [ ] **畫面節奏合格**：畫面約每 2–3 秒更換一次；沒有任何靜止不變畫面停留超過 5 秒。
-- [ ] **混合畫面且原片只作短插入**：已混合 AI 插畫 Ken Burns、免版權 4K B-roll、1–3 秒定格標註、自製資訊圖／對照／截圖；全片最多 1 張 2–3 秒迷因卡。動態原片僅 1–3 秒插入，沒有連續播放官方預告，也沒有循環超過 6 秒。
-- [ ] **零官方預告／原片連續播放**：全片沒有連續或循環播放官方預告、電影／影集原片或其他版權影片。
-- [ ] **原聲預設靜音、BGM 可商用**：電影／預告／訪談原聲與原曲 BGM 已靜音；旁白＋已驗證免版權／可商用 BGM，響度在 −14 到 −18 LUFS。原聲若保留，僅限笑點本身需要的 2–3 秒、每支最多 1–2 次（Shorts 開場鉤子可另用 1–3 秒極短原聲），隨即回到旁白。
-- [ ] **配音有敘事情緒**：已抽聽全片旁白，確認節奏有敘事感、情緒自然，沒有平淡機器人朗讀。
-- [ ] **字幕樣式與行數合格**：燒錄字幕為白字＋深色描邊、置底置中；預設單行，強調可用黃字且最多 2 行。中文每行 ≤ 16–18 字（其他語言取同等視覺寬度）；全片零「一下跳很多行」爆版。
-- [ ] **預覽與完整片同一出圖流程**：30 秒預覽與完整片使用完全相同的出圖流程與頻道一致視覺風格；沒有預覽用高品質 AI 圖、成片改成本地程式火柴人。
-- [ ] **全片 0:00 到結尾自檢**：已完成自動化對齊檢查，並從 `0:00` 看到最後一秒。長片包含從 `1:30` 起每 60 秒一個畫面抽查點；Shorts 同樣看完整支。只看前 90 秒不算通過。
-- [ ] **修正覆蓋全片根因**：若曾依審核意見修改，已重跑字幕／渲染腳本並確認 `0:00` 到片尾都修好，沒有只補前 1–2 分鐘。
-- [ ] **上架前私人上傳且零 Content ID**：已先以私人影片上傳，並在 YouTube Studio 的著作權／檢查頁確認零 Content ID 聲明後，才排程或公開。
+- [ ] Narrative voiceover has natural emotion; not a flat read.
+- [ ] Mix produced with `scripts/mix_audio.py` (ducking + two-pass loudnorm).
+- [ ] Integrated loudness is between **−14 and −18 LUFS**.
+- [ ] BGM is copyright-free. No original movie/trailer music.
+- [ ] Original clip audio muted, except at most 1–2 punchline/meme moments of 2–3 seconds.
+- [ ] Narration tails keep ≥ 0.3s; last line is not cut by `-shortest` or a fade-out.
+
+## Picture
+
+- [ ] Hybrid stack follows the 90/10 rule and the tier cadence.
+- [ ] Visuals rendered with the locked pipeline (`scripts/render_visuals.py` or the same equivalent path used for the 30s test).
+- [ ] 30-second test clip and full video share the exact same rendering pipeline and visual style.
+- [ ] No unintentional repeated clips. No official trailer loops. Copyrighted motion inserts stay 1–3 seconds.
+- [ ] Callouts and source labels do not cover narration subtitles or chart numbers.
+
+## Subtitles
+
+- [ ] Tier A: burned-in subtitles skipped by default (`--skip-subtitles` on QA).
+- [ ] Tier B/C: single-line ASS from `scripts/align_and_burn_subs.py`, `WrapStyle: 0`, never `WrapStyle: 2`.
+- [ ] CJK ≤ 16 characters per line; Latin ≤ 42 (or equivalent width). No stacked bursts.
+- [ ] Hard-burn via FFmpeg `ass=`. Bottom-center safe margins.
+- [ ] YouTube CC track uploaded when speech is present.
+
+## QA and copyright
+
+- [ ] `scripts/full_video_qa.py` ran on the finished file from `0:00` to the end and exited 0.
+- [ ] Start / mid / end proof frames inspected.
+- [ ] Any review fix was applied to the full timeline, then QA was re-run.
+- [ ] Video uploaded **Private** to YouTube Studio; copyright checks show **zero Content ID claims** and **zero copyright restrictions**.
+
+## Packaging
+
+- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`.
+- [ ] Channel region and upload language defaults set (English channels: United States + English (United States)).
+- [ ] Cadence safety valve respected: unresolved QA or Content ID means no public publish.
+- [ ] Preview and publish links shared when ready.

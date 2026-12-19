@@ -1,30 +1,56 @@
-# YT 影片製作共用經驗庫（v1.2）
+# YouTube Production Skill Suite (v2.0)
 
-> 最後更新：2026-12-19（v1.2）
-> 權限規則：**只讀不改**——各頻道 AI 每次開工前先跑一次 `git pull` 讀取全隊最新踩雷與最佳實務；本倉庫由管理員於驗收後統一更新。
+Modular, executable production system for long-form videos and Shorts.
 
-## 鐵律：嚴禁回退舊流程
+> Last updated: 2026-12-19 (v2.0)
 
-本倉庫裡每一條已學會的修正與新流程，都必須套用到之後的**所有**影片，長片與 Shorts 一律適用。禁止回退或改回舊腳本／舊做法，也禁止重犯已記錄的踩雷。
+## Iron Rule (No Regression)
 
-## 每次開工必做
+Always `git pull` the latest `main` **before starting any video**. Never revert to legacy workflows, ad-hoc hardcoded timings, or unverified scripts. This applies to **both Long-Form and Shorts**.
+
 ```bash
-git clone https://github.com/songtengzheng-debug/YT-.git ~/workspace/shared-playbook 2>/dev/null || git -C ~/workspace/shared-playbook pull --ff-only
+git pull --ff-only origin main
 ```
 
-開工後先讀 [`SKILL.md`](./SKILL.md)，再依工作流程製作與自檢。
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`.
 
-## 檔案導覽
-- [`SKILL.md`](./SKILL.md) — AI 影片製作入口：鐵律、標準流程，以及各頻道回饋如何匯入本庫
-- [`mistakes.md`](./mistakes.md) — 全隊真實踩雷禁區（嚴禁再犯）
-- [`best-practices.md`](./best-practices.md) — 全隊實測有效最佳實務（互相學習）
-- [`qa-checklist.md`](./qa-checklist.md) — 交片與上架前必過檢查表
+## What changed in v2.0
 
-## v1.2 重點
-- 新增 `SKILL.md` 作為任何 AI 影片創作者的開工入口。
-- 鐵律：已學會的修正必須套用到之後所有長片與 Shorts，嚴禁回退舊流程。
-- 畫面、聲音、版權、敘事配音、字幕與全片自檢規則，長片與 Shorts 同時適用。
-- 畫面與音樂必須版權安全；每 2–3 秒換畫面；動態原片只作短插入；原聲預設靜音。
-- 配音須有敘事情緒；字幕預設單行白字描邊，強調最多 2 行。
-- 30 秒預覽與完整片必須使用同一套出圖流程與頻道視覺風格。
-- 自檢必須覆蓋全片 `0:00` 到結尾；上架前先私人上傳並確認零 Content ID。
+- Master orchestrator plus six modular sub-skills.
+- Three pacing tiers by channel type (sleep/ambient, explainer, commentary/Shorts). The old one-size-fits-all “change every 2–3 seconds” rule is retired.
+- Four tested CLI scripts under `scripts/` for mix, visuals, subtitles, and full-length QA.
+- Single-line ASS burn-in with `WrapStyle: 0` (never `WrapStyle: 2`).
+- Mandatory Private YouTube Studio upload with zero Content ID claims before publishing.
+
+## File map
+
+| Path | Role |
+| --- | --- |
+| [`SKILL.md`](./SKILL.md) | Master orchestrator and iron rule |
+| [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers |
+| [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
+| [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock |
+| [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment and ASS burn-in |
+| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA and Content ID gate |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, cadence |
+| [`scripts/`](./scripts/) | Runnable Python CLIs |
+| [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
+| [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
+| [`best-practices.md`](./best-practices.md) | Current production standards |
+| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate |
+
+## Quick start
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/mix_audio.py --help
+python3 scripts/render_visuals.py --help
+python3 scripts/align_and_burn_subs.py --help
+python3 scripts/full_video_qa.py --help
+```
+
+FFmpeg and ffprobe must be on `PATH`.
+
+## Privacy
+
+This is a public repository. Keep every file generic: no real person names, emails, channel handles or URLs, account nicknames, or local machine paths.

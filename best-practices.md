@@ -1,60 +1,59 @@
-# 全隊實測有效最佳實務（v1.2｜互相學習）
+# Best practices (v2.0)
 
-> 下列畫面、聲音、版權、敘事配音、字幕與全片自檢規則，同時適用長片與 Shorts。已學會的做法必須沿用，禁止回退舊流程。
+These standards apply to long-form videos and Shorts. Pull latest `main` first. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`.
 
-1. **【唯一正確的字幕對齊流程】**
-   - 先將所有旁白（每段尾端留 0.3 秒自然停頓、不加尾端 fade-out）與安全 BGM 合併成「最終無字幕 `.mp4`」。原聲預設靜音，不併入主音軌。
-   - 直接抽「最終無字幕 `.mp4`」的單一完整音軌，跑一次 `faster-whisper`（或強制對齊工具）產出真實時間碼 `.srt`，再燒進畫面，徹底杜絕累積飄移。
-   - 燒錄字幕預設單行白字＋深色描邊、置底置中；強調可用黃字，最多 2 行。中文每行 ≤ 16–18 字（其他語言取同等視覺寬度）；超出就拆則，禁止多行爆版。
+## 1. Pacing follows channel tier
 
-2. **【真．三點實圖驗收（取代假自檢）】**
-   - 最終有字幕 `.mp4` 壓完後，用 `ffmpeg` 在「開頭（約 15 秒）」、「中段（約 50% 處）」、「結尾（倒數 20 秒）」各截一張畫面圖。
-   - 同時印出這 3 個時間點最終音軌實際辨識出的語音文字，與三張截圖一起貼到聊天室核對，肉眼確認「畫面字幕＝當秒語音」、無遮字、無重複素材、尾音完整留白才准交件。
-   - 三點截圖是最低抽樣，不能取代全片 `0:00` 到結尾的自檢。長片從 `1:30` 起每 60 秒仍須再抽查；Shorts 同樣要看完整支，不可只看開頭。
+Pacing is not one-size-fits-all.
 
-3. **【本地高穩定配音備援】**
-   - 當免費線上 TTS（如 edge-tts SSL/proxy 錯誤或線上 TTS 驗證卡住）失效時，優先改用本地離線方案（如 `kokoro-tts`，實測 2 小時長片穩定輸出且結尾自然淡出）。
-   - 備援聲線仍須通過敘事感檢查：有情緒、有停頓，禁止平淡機器人朗讀。
+- **Tier A — Slow / Sleep & Ambient** (2–3h+): low-brightness calm visuals; slow subtle motion or crossfades every tens of seconds or at chapter boundaries. No 2–3s rapid cuts. No burned-in subtitles by default.
+- **Tier B — Medium / Business, Finance & Educational Explainer** (8–20 min): meaningful visual progression every **4–8 seconds** — timelines, charts, brand/data comparisons, official/news screenshots, key callouts.
+- **Tier C — Fast / Commentary, Recaps & All Shorts**: visual change every **2–4 seconds** — 1–3s freeze-frames with yellow highlight/zoom callouts, short 1–3s muted clips, side-by-side comparisons, progressive infographics.
 
-4. **【Shorts 高品質包裝標準】**
-   - 9:16 直式（1080×1920 或 720×1280）、嚴格 ≤ 60 秒、獨立短腳本不硬剪長片。
-   - Shorts 可用 1–3 秒精華片段或迷因（含極短原聲）當開場鉤子，隨即切到定格畫面＋有情緒的旁白。
-   - 上傳時補上手動英文 CC 字幕軌＋留言區置頂互動留言，提升完播與互動。
-   - Shorts 同樣遵守畫面節奏、混合畫面、原聲靜音、字幕樣式、預覽／成片同一出圖流程，以及全片自檢。
+Shorts always use Tier C and a standalone script. Do not lazily clip a Short out of a long video.
 
-5. **【開源 Skill 真正落地】**
-   - `git clone` 開源 Skill 後必須實際執行腳本驗證（例如 `probe-mp4.sh`、`title.py`、`hookscore.py`）並回報實測輸出，不可只讀文件不跑程式。
+## 2. First 30 seconds
 
-6. **【主動交付節奏】**
-   - 30 秒試看片一做好，立刻主動貼到聊天室先給老闆看。
-   - 長片與 Shorts 一上傳或排程完成，立刻主動把完整 YouTube 連結貼到聊天室。
-   - 試看片與完整片必須使用同一套出圖流程與頻道視覺風格，禁止預覽精美、成片降級。
+Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Spend AI image budget on the thumbnail and the first 15 seconds (90/10 rule).
 
-7. **【畫面：版權安全、高品質、快節奏混合剪輯】**
-   - 在版權安全的前提下維持最高畫面完成度。長片與 Shorts 都適用。
-   - **節奏**：每 2–3 秒更換一次畫面；禁止讓靜止不變的畫面停留超過 5 秒。高品質評論頻道平均約 1.8–2.4 秒換一次畫面。
-   - **混合畫面組合**：
-     - (a) 高品質 AI 插畫，加上平滑 Ken Burns 運鏡
-     - (b) 免版權 4K 素材 B-roll（Pexels／Pixabay／Mixkit）
-     - (c) 1–3 秒定格靜幀，加上黃色標註框、放大 inset 或重點標籤
-     - (d) 自製資訊圖、時間軸、左右對照，以及新聞／社群截圖
-     - (e) 全片最多 1 張 2–3 秒迷因卡，只用在笑點或吐槽節拍
-     - (f) 動態原片只作 1–3 秒插入，禁止循環超過 6 秒，也禁止連續播放官方預告
-   - 30 秒預覽與完整片必須使用完全相同的出圖流程與頻道一致視覺風格。
+## 3. Voice and mix
 
-8. **【音樂與原聲：預設靜音，BGM 必須可商用】**
-   - 電影／預告／訪談原聲與原曲 BGM 預設全部靜音。
-   - 主聲音為穩定、有情緒的敘事旁白，加上已驗證免版權／可商用 BGM，響度維持 −14 到 −18 LUFS。
-   - 只使用已驗證可商用的免版權音樂（例如需署名的 CC-BY、YouTube 音效庫、已驗證的免費商用曲庫）。各創作者自行尋找並核對安全 BGM。
-   - 只有當該句台詞或迷因本身就是笑點時，才可保留 2–3 秒原聲，每支最多 1–2 次，然後立刻切回旁白。Shorts 開場鉤子可用 1–3 秒極短原聲，之後同樣立刻回到旁白。
+- Use expressive narrative TTS (`edge-tts` or `kokoro-tts`). Avoid flat robotic reading.
+- Mix with `scripts/mix_audio.py`: `sidechaincompress` ducking + two-pass `loudnorm`.
+- Target **−14 to −18 LUFS** (script default **−16**).
+- BGM must be copyright-free / commercially usable. Never use original movie or trailer music.
+- Mute original clip audio by default. Exception: 2–3 seconds of punchline/meme audio, at most 1–2 times, then return to narration.
 
-9. **【配音：敘事感語氣】**
-   - 使用強烈敘事聲線，帶自然情緒與節奏，禁止平淡機器人朗讀。長片與 Shorts 都適用。
-   - 鼓勵各創作者上網搜尋並挑選最適合自己頻道的高表現力 TTS／聲線風格。
+## 4. Hybrid visuals and style lock
 
-10. **【全片修正，不只修開頭】**
-    - 審核回饋若只點出前段問題，仍須檢查並修正 `0:00` 到片尾的同一根因（字幕腳本、渲染參數、素材規則）。
-    - 修完後重跑全片自檢，確認中後段沒有殘留同樣錯誤。後續每一支長片與 Shorts 都必須沿用已修正流程。
+Combine copyright-safe stock, graphics, freeze-frame callouts, short muted clips, side-by-side comparisons, and infographics from `scripts/render_visuals.py` (`kenburns`, `callout`, `sidebyside`, `card`, `concat`).
 
-11. **【上架前先私人上傳查 Content ID】**
-    - 成片先以私人影片上傳 YouTube，打開 Studio 的著作權／檢查頁，確認零 Content ID 聲明後，才可排程或公開。
+A 30-second test clip must use the **exact same** rendering pipeline and visual style as the full video.
+
+## 5. Subtitles
+
+- Generate word-level times with `faster-whisper` or WhisperX from the final mix.
+- Write ASS with `PlayResX`/`PlayResY`, **`WrapStyle: 0`**, bottom-center safe margins, and explicit single-line splitting.
+- Never set `WrapStyle: 2` (that disables wrapping).
+- Hard-burn with the FFmpeg `ass=` filter via `scripts/align_and_burn_subs.py`.
+- Tier A skips burned-in subtitles by default.
+
+## 6. Full-length QA
+
+Run `scripts/full_video_qa.py` from `0:00` to the end:
+
+- stream / duration / resolution / loudness
+- stacked subtitle lines
+- speech vs burned-in subtitle sync
+- missing gaps and flash cues
+- non-adjacent repeated clips
+
+Then upload **Private** in YouTube Studio and confirm zero Content ID claims before publishing.
+
+## 7. Packaging
+
+Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States)). Keep a cadence safety valve: do not publish if QA or Content ID is unresolved.
+
+## 8. Local TTS fallback
+
+If online `edge-tts` fails (SSL/proxy/auth), switch to local `kokoro-tts`. The fallback voice must still pass the narrative-emotion check.

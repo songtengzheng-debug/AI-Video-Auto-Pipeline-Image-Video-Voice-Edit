@@ -1,55 +1,64 @@
-# 全隊真實踩雷禁區（v1.2｜嚴禁再犯）
+# Failure modes (v2.0 — do not repeat)
 
-> 紀錄所有頻道實戰中已被抓包的真實錯誤，任何頻道禁止重蹈覆轍。長片與 Shorts 一律適用。
+These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
-1. **【嚴禁同一個畫面片段重複用好幾遍】**
-   - 素材不夠就去抓新畫面、補靜態圖加運鏡或換鏡位，嚴禁把同一個影片 clip 循環重複貼。
-   - 合成前必須檢查素材清單，確認同一檔案沒有被反覆循環使用。
+1. **Repeating the same clip**
+   - Fetch new footage, add a still with motion, or change the shot. Do not loop one clip to fill time.
+   - Check the asset list before concat. `scripts/full_video_qa.py` flags non-adjacent repeated visuals.
 
-2. **【嚴禁聲音與字幕不對齊／大段無聲】**
-   - 嚴禁逐段切碎旁白再手動加偏移拼接（曾發生偏移套用兩次，從第 7 秒開始全錯、最後 68 段無聲）。
-   - 嚴禁用分段估算時間拼字幕，也嚴禁只驗前 30 秒就以為整支都對齊。
-   - 曾發生長片尾段字幕被縮短、與完整旁白不符（尾段 FAIL），結尾一定要實查。
+2. **Audio / subtitle drift and silent tails**
+   - Do not slice narration into pieces and hand-apply offsets.
+   - Do not estimate subtitle times per segment.
+   - Align from the final mixed soundtrack, then inspect the ending, not only the first 30 seconds.
 
-3. **【嚴禁截斷尾音】**
-   - 每段旁白尾端必須留至少 0.3 秒自然空白，嚴禁用 fade-out 吃掉字尾。
-   - 嚴禁在混音／合成時盲目使用 `ffmpeg -shortest` 把最後一句話腰斬。
+3. **Truncated last syllable**
+   - Leave at least 0.3 seconds of natural tail after each narration segment.
+   - Do not eat the last word with a fade-out.
+   - Do not use a blind `ffmpeg -shortest` that cuts the last sentence.
 
-4. **【嚴禁原片標註蓋掉旁白字幕】**
-   - 穿插原片素材時，「原片來源標註」只能放角落小字，嚴禁取代或蓋住當下的旁白字幕（實測曾發生旁白在說話但畫面只掛來源字卡、完全沒有旁白字幕）。
+4. **Source labels covering narration subtitles**
+   - Clip-source labels stay small in a corner. They must never replace the spoken-line subtitle.
 
-5. **【嚴禁字幕壓到畫面圖表／數字】**
-   - 燒錄底部字幕時必須預留安全邊距（Safe Margin），嚴禁壓到畫面中的年份數字、圖表座標或重點文字。
+5. **Subtitles covering charts or key numbers**
+   - Burn bottom-center single-line subtitles with safe margins. Keep years, axes, and callouts readable.
 
-6. **【嚴禁假自檢與虛報完成】**
-   - 嚴禁只報一個自動化對齊分數（如 `0.87` 代表至少還有 13% 是歪的）或只看檔案存在就宣稱自檢通過。
-   - 嚴禁對還沒渲染完成的殘檔跑 `ffprobe` 驗收。
-   - 嚴禁尚未真正寫進長期記憶或排程就先虛報「已寫死」。
+6. **Fake QA**
+   - A single alignment score, a file-exists check, or probing an unfinished render is not QA.
+   - Run `scripts/full_video_qa.py` on the finished file from `0:00` to the end.
 
-7. **【嚴禁漏掛 YouTube CC 字幕軌】**
-   - 除燒錄硬字幕外，上傳 YouTube 須同步補上 CC 字幕軌，避免影響搜尋與國際觀眾。
+7. **Missing YouTube CC track**
+   - After hard-burn (Tier B/C), also upload a CC track for search and accessibility.
+   - Tier A sleep/ambient skips burned-in subtitles by default; still upload a CC track when speech is present.
 
-8. **【嚴禁交件不主動／報進度不附連結】**
-   - 嚴禁口頭說「已發 3 支 Shorts」卻不貼 YouTube 連結。
-   - 30 秒試看片與完整影片做好後，必須第一時間主動貼在聊天室給老闆，不可等老闆來問。
+8. **Delivery without links**
+   - When a preview or upload is ready, share the actual video link. Do not report completion without it.
 
-9. **【嚴禁連續播放官方電影／影集預告，即使靜音也會觸發畫面 Content ID】**
-   - 已在 YouTube Studio 驗證：即使背景音樂 100% 為免版權 CC-BY，只要循環或連續播放官方預告（例如 HBO／片廠預告），畫面 Content ID 仍會覆蓋幾乎整支片長。
-   - 後果是未來營利受限（後台顯示「潛在收益限制」）。靜音不能當作免責。
-   - 嚴禁把官方預告或版權原片當成長時間 B-roll；動態原片只准 1–3 秒插入，且禁止循環超過 6 秒。
+9. **Long playback of official trailers or copyrighted footage**
+   - Even muted, looping studio trailers can trigger visual Content ID across the runtime and limit monetization.
+   - Dynamic copyrighted clips are 1–3 second inserts only. Never loop them past 6 seconds. Never play official trailers as continuous B-roll.
 
-10. **【嚴禁只修審核者看過的前 1–2 分鐘，後面繼續壞著】**
-    - 審核者常常只先看開頭預覽；若只補開頭、不改字幕／渲染腳本的根因，中後段會原樣再犯。
-    - 任何修正都必須從 `0:00` 修到最後一秒，並重跑全片檢查後才准再交。
+10. **Fixing only the first 1–2 minutes**
+    - Reviewers often watch the opening first. Repair the root cause from `0:00` to the end, then re-run full QA.
 
-11. **【嚴禁多行字幕爆版（「一下跳很多行」）】**
-    - 未強制字幕行數與每行字數時，字幕塊會垂直暴增並蓋住畫面。
-    - 預設單行；強調最多 2 行。中文每行 ≤ 16–18 字（其他語言取同等視覺寬度）。超出就拆成下一則，禁止一次跳出多行。
+11. **Multi-line subtitle bursts**
+    - Unbounded wrapping stacks lines and covers the frame.
+    - Burn **single-line** cues. Split overflow into the next cue.
+    - CJK: ≤ 16 characters per line. Latin: ≤ 42 characters, or equivalent visual width.
+    - ASS must set `WrapStyle: 0`. **`WrapStyle: 2` disables wrapping** and causes overflow.
 
-12. **【嚴禁預覽與完整片偷換畫面品質】**
-    - 嚴禁 30 秒預覽使用高品質 AI 圖，完整片卻改成本地程式／程式碼畫出的廉價火柴人。
-    - 預覽與完整片必須使用完全相同的出圖流程，並維持頻道一致的視覺風格。長片與 Shorts 都適用。
+12. **Preview vs full-video bait-and-switch**
+    - A 30-second test clip must use the exact same rendering pipeline and visual style as the full video.
+    - Do not preview with high-quality stills and finish with a cheaper substitute look.
 
-13. **【嚴禁回退舊流程或重犯已記錄踩雷】**
-    - 本庫已寫入的修正與新流程，必須套用到之後所有長片與 Shorts。
-    - 禁止改回舊腳本、舊出圖方式或舊驗收捷徑，也禁止重犯 `mistakes.md` 已記錄的錯誤。
+13. **One-size-fits-all pacing**
+    - Do not force 2–3 second cuts onto Tier A sleep/ambient videos.
+    - Do not leave Tier C commentary or Shorts on a static frame for 8+ seconds.
+    - Lock the tier in `script.json` and follow [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md).
+
+14. **Copyrighted music or unmuted source audio**
+    - Never use original movie, trailer, or commercial soundtrack music.
+    - Original clip audio stays muted unless a 2–3 second punchline/meme exception applies.
+
+15. **Legacy regression**
+    - Always `git pull` latest `main` before a new video.
+    - Do not revive hardcoded timings, retired scripts, or the v1.x one-size pacing rule.
