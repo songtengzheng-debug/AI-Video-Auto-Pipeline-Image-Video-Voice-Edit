@@ -1,6 +1,8 @@
-# 03 — Visuals and Editing (v2.4)
+# 03 — Visuals and Editing (v2.5)
 
 Third stage. Build picture to the locked `channel_tier` and the mixed soundtrack length.
+
+Follow the channel’s local `IP_BIBLE.md`: locked palette (2 primary + 1 accent), thumbnail layout signature, character/mascot consistency where used, and the modular visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration) assembled inside the rotated blueprint. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
 
 ## Hybrid visual stack
 

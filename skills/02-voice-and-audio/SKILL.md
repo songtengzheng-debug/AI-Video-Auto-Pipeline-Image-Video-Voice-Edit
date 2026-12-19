@@ -1,10 +1,12 @@
-# 02 — Voice and Audio (v2.4)
+# 02 — Voice and Audio (v2.5)
 
 Second stage. Turn `script.json` narration into a mixed soundtrack.
 
+Do not start this stage until Skill 01 has passed the Pre-Script 3 Seeds, the Line-Out Test (≥ 30%), and Blueprint Rotation. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
+
 ## Expressive narrative voiceover
 
-Use a voice that sounds like a person telling a story: natural emotion, emphasis, and pauses.
+Use a voice that sounds like a person telling a story: natural emotion, emphasis, and pauses. Match the locked host persona, stance, and opening tone in the channel’s local `IP_BIBLE.md`. Reject a generic neutral “AI assistant” read.
 
 Supported engines:
 
@@ -29,6 +31,7 @@ Target integrated loudness **−14 to −18 LUFS**. Default mix target is **−1
 - Original clip audio is **muted by default**.
 - Exception: a 2–3 second punchline or meme sting, at most 1–2 times per video, then immediately return to narration.
 - Shorts may use a 1–3 second hook sting, then the same mute rule.
+- Keep the channel’s 1-second sonic signature copyright-free and inside the loudness window.
 
 ## `scripts/mix_audio.py`
 

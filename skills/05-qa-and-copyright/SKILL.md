@@ -1,6 +1,8 @@
-# 05 — QA and Copyright (v2.4)
+# 05 — QA and Copyright (v2.5)
 
 Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** an Unlisted/Private YouTube Studio copyright check. This agent is its own QA gatekeeper. Do not wait for an external manager or supervisor bot.
+
+Module 08 monetization gates (seeds, line-out, blueprint rotation, Top-20 title differentiation, Altered / Synthetic disclosure) sit beside these technical gates. A technically clean generic video still fails v2.5. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
 
 This stage is part of the Module 07 Layer 1 quality floor. A creative experiment still needs a full-length `scripts/full_video_qa.py` pass, a passing bilingual `.srt` pair, and a clean Unlisted/Private copyright check. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
 

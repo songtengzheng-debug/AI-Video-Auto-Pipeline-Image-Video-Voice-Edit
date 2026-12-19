@@ -1,18 +1,25 @@
-# 06 — Packaging and Upload (v2.4)
+# 06 — Packaging and Upload (v2.5)
 
 Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check or a missing bilingual CC track. This agent publishes itself after all 4 hard gates PASS. Do not wait for an external manager, supervisor bot, or human approval.
+
+Consult [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md) before locking the title and again on upload.
 
 ## Thumbnail (high CTR)
 
 - One dominant subject, readable at mobile size.
 - High contrast; limited text (about 3–5 words) if text is used at all.
 - Thumbnail language matches the first-15-seconds look (90/10 rule).
+- Follow the channel IP Bible thumbnail layout signature and locked palette (2 primary + 1 accent).
 - No fake play buttons, no misleading faces or numbers, no copied competitor art.
 - Export 1280×720 for long-form; Shorts use a clear first frame plus optional custom cover where the studio allows it.
 
 ## Title, description, chapters
 
 **Title:** specific outcome or contrast, no ALL-CAPS spam, no false urgency.
+
+**Top-20 Competitor Title Differentiation:** before locking a title, inspect the top ~20 YouTube results for the main keyword. Deliberately avoid cloned title formulas and clichés. Differentiate the angle — mistake / why-not / hidden-cost / contrast — instead of a generic “How to.” Record the keyword, the cloned formulas avoided, and the chosen angle in the channel’s local `IP_BIBLE.md` ledger. Keep this public repository free of competitor channel names, handles, and video URLs.
+
+**Blueprint logging:** write this video’s narrative blueprint code (`A` / `B` / `C` / `D`), hook type, and opening visual rhythm into the local ledger before Public. Confirm none of those three repeated the previous video.
 
 **Description template:**
 
@@ -56,8 +63,9 @@ Apply the channel primary language to title, description, and default audio lang
    2. `scripts/check_bilingual_srt.py` returns **PASS**.
    3. YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**.
    4. YouTube Studio **Subtitles (字幕)** has **BOTH** `zh-Hant` and `en` `.srt` tracks uploaded.
-3. **If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
-4. **Once ALL 4 gates PASS:** immediately switch visibility to **Public**. Do not wait for human or external manager approval.
+3. Complete the Module 08 packaging gates: Top-20 title differentiation, blueprint `A/B/C/D` logged, and the Altered / Synthetic content disclosure check below.
+4. **If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+5. **Once ALL 4 gates PASS** and the Module 08 packaging gates are recorded: immediately switch visibility to **Public**. Do not wait for human or external manager approval.
 
 ## One-line post-publish notification
 
@@ -87,7 +95,7 @@ Each agent maintains its own recurring production schedule. Do not wait for exte
 | **B — Medium / Explainer** | 2–3 long videos per week | 3–5 Shorts per week when the channel uses Shorts |
 | **C — Fast / Commentary** | 3 long videos per week when the channel publishes long-form | Daily Shorts, or 5–7 Shorts per week |
 
-Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, or if the thumbnail/title overclaims, **do not publish**.
+Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, if the thumbnail/title overclaims, if Top-20 title differentiation was skipped, if the blueprint code was not logged, or if a required Altered / Synthetic disclosure box is unchecked, **do not publish**.
 
 **Autonomous Safety Valve:** if 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention):
 
@@ -117,8 +125,18 @@ Why both tracks are mandatory:
 
 Do not upload only the primary-language track. Do not upload a secondary track whose cue count or timestamps drifted from the primary file.
 
+## YouTube Studio Altered / Synthetic content disclosure check
+
+Mandatory on every upload, long-form and Shorts.
+
+If a video contains **realistic** AI-generated visuals or realistic synthetic voices depicting real people, events, or scenes that could be mistaken for real footage, check YouTube’s **“Altered or synthetic content”** disclosure box on upload. Studio may label the same control **AI use**.
+
+Stylized animations such as stick figures, pure text / data cards, or clearly stylized illustrations do **not** require over-checking.
+
+Record `required-and-checked` or `not required` in the local ledger. Do not skip the check. Do not switch to Public while a required disclosure is still unchecked.
+
 ## Done
 
-The video is done only when stages 01–06 are complete, all 4 hard gates PASS, packaging defaults are set, visibility is **Public**, and the one-line published-link confirmation is posted.
+The video is done only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the blueprint code is logged, the Altered / Synthetic disclosure check is recorded, packaging defaults are set, visibility is **Public**, and the one-line published-link confirmation is posted.
 
 If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).

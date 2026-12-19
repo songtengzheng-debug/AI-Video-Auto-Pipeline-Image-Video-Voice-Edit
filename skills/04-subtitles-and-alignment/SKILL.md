@@ -1,4 +1,4 @@
-# 04 — Subtitles and Alignment (v2.4)
+# 04 — Subtitles and Alignment (v2.5)
 
 Fourth stage. Align speech, hard-burn the channel primary language when the tier requires it, and emit timestamp-synced Traditional Chinese plus English YouTube CC tracks.
 
