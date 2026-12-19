@@ -1,6 +1,8 @@
-# 05 — QA and Copyright (v2.1)
+# 05 — QA and Copyright (v2.2)
 
 Fifth stage. Nothing ships without a full-length automated gate **and** a Private YouTube Studio copyright check.
+
+This stage is part of the Module 07 Layer 1 quality floor. A creative experiment still needs a full-length `scripts/full_video_qa.py` pass and a clean Private copyright check. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
 
 ## Full-length automated QA
 

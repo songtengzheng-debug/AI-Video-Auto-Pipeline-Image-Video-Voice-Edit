@@ -1,4 +1,4 @@
-# 03 — Visuals and Editing (v2.1)
+# 03 — Visuals and Editing (v2.2)
 
 Third stage. Build picture to the locked `channel_tier` and the mixed soundtrack length.
 
@@ -49,6 +49,8 @@ Rules:
 Zero preview-vs-full bait-and-switch.
 
 Any 30-second test clip **must** use the exact same rendering pipeline and visual style as the full video. If the preview uses Ken Burns stills, yellow callouts, and card graphics, the full video uses that same stack — not a cheaper substitute look.
+
+A **new** visual style, effect, transition, or format must also pass the Module 07 30-second preview gate in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md) before a full-length render. Layer 1 of that module still forbids jitter, flicker, repeated footage, and style-lock breaks.
 
 ## `scripts/render_visuals.py`
 

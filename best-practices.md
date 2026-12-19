@@ -1,6 +1,6 @@
-# Best practices (v2.1)
+# Best practices (v2.2)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` first. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`.
+These standards apply to long-form videos and Shorts. Pull latest `main` first. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template.
 
 ## 1. Pacing follows channel tier
 
@@ -14,7 +14,7 @@ Shorts always use Tier C and a standalone script. Do not lazily clip a Short out
 
 ## 2. First 30 seconds
 
-Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Spend AI image budget on the thumbnail and the first 15 seconds (90/10 rule).
+Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Spend AI image budget on the thumbnail and the first 15 seconds (90/10 rule). A new hook shape is a Module 07 experiment: one variable, cited niche pattern, 2-line rationale.
 
 ## 3. Voice and mix
 
@@ -68,3 +68,16 @@ Use a high-contrast thumbnail, a specific title, a description with chapters, an
 ## 8. Local TTS fallback
 
 If online `edge-tts` fails (SSL/proxy/auth), switch to local `kokoro-tts`. The fallback voice must still pass the narrative-emotion check.
+
+## 9. Creative evolution stays inside the quality floor
+
+Skills `02`–`05` and `scripts/full_video_qa.py` are Layer 1. No experiment may add Content ID risk, jitter/flicker, stacked subtitles, repeated footage, or a preview-vs-full style mismatch.
+
+Layer 2 allows craft to improve:
+
+- Cite a concrete pattern from recent high-performing videos in the same niche. Write a 2-line rationale for the viewer pain point or retention drop.
+- Change **one** creative element per video.
+- Render any new visual style, effect, transition, or format as a 30-second test clip on the full-video pipeline. Reject awkward, noisy, or off-tone previews.
+- After publish, compare 48–72h CTR and AVD/retention to the channel baseline. Promote a clear win; roll back a drop.
+
+Keep an experiment log (hypothesis, source pattern, single change, 30s preview result, 48–72h outcome, promote/rollback). Record patterns, never channel names, handles, or URLs.
