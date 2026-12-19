@@ -1,4 +1,4 @@
-# 01 — Script and Pacing (v2.2)
+# 01 — Script and Pacing (v2.3)
 
 First production stage. Output a locked `script.json` before any voice or picture work.
 
@@ -71,7 +71,7 @@ Required fields:
 | --- | --- |
 | `channel_tier` | `"A"`, `"B"`, or `"C"` |
 | `aspect_ratio` | `"16:9"` long-form, `"9:16"` Shorts |
-| `language` | `"en"`, `"zh"`, or another BCP-47-like tag used downstream |
+| `language` | Channel primary language: `"en"` or `"zh-Hant"` (`"zh"` is treated as Traditional Chinese). Skill 04 still emits both `zh-Hant` and `en` CC tracks. |
 | `segments[].narration` | Exact spoken text |
 | `segments[].visual_type` | `kenburns`, `static`, `hold`, `callout`, `sidebyside`, `card`, `stock`, `clip`, `chapter` |
 | `segments[].asset` | Relative asset path or stock query |

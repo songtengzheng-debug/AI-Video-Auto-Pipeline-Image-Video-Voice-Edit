@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.2)
+# YouTube Production Skill Suite (v2.3)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.2)
+> Last updated: 2026-12-19 (v2.3)
 
 ## Iron Rule (No Regression)
 
@@ -14,7 +14,16 @@ git pull --ff-only origin main
 
 Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, and through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template.
 
-The suite is **1 Master Skill + 7 Modular Sub-Skills + 4 CLI Scripts**.
+The suite is **1 Master Skill + 7 Modular Sub-Skills + 5 CLI Scripts**.
+
+## What changed in v2.3
+
+- Bilingual Chinese + English subtitle standard for every channel, long-form video, and Short.
+- Hard-burn only the channel primary language: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Existing single-line hard-sub rules stay in force. Tier A still skips burned-in subtitles by default.
+- Every video with speech keeps two timestamp-synced CC files: `<slug>.zh-Hant.srt` and `<slug>.en.srt`, with exact 1:1 cue counts, matching timestamps, and natural idiomatic translation.
+- `scripts/align_and_burn_subs.py --srt` exports the aligned primary-language SubRip file alongside ASS burn-in.
+- Zero-extra-dependency bilingual SRT QA in `scripts/check_bilingual_srt.py`, also invoked by `scripts/full_video_qa.py --zh-srt` / `--en-srt` or `--bilingual-srt`.
+- YouTube Studio → Subtitles (字幕) must receive **both** Chinese (Traditional) and English tracks before publishing long-form videos or Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, improves bilingual search indexing, and prepares 1:1 files for future Multi-Language Audio (多音軌).
 
 ## What changed in v2.2
 
@@ -46,11 +55,11 @@ The suite is **1 Master Skill + 7 Modular Sub-Skills + 4 CLI Scripts**.
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion |
-| [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment and ASS burn-in |
-| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, jitter/flicker gate, Content ID |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, cadence |
+| [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
+| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, jitter/flicker gate, bilingual SRT gate, Content ID |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, cadence |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log |
-| [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`) |
+| [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
 | [`best-practices.md`](./best-practices.md) | Current production standards |
@@ -64,6 +73,7 @@ python3 scripts/mix_audio.py --help
 python3 scripts/render_visuals.py --help
 python3 scripts/align_and_burn_subs.py --help
 python3 scripts/full_video_qa.py --help
+python3 scripts/check_bilingual_srt.py --help
 ```
 
 FFmpeg and ffprobe must be on `PATH`.

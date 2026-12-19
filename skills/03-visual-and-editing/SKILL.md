@@ -1,4 +1,4 @@
-# 03 — Visuals and Editing (v2.2)
+# 03 — Visuals and Editing (v2.3)
 
 Third stage. Build picture to the locked `channel_tier` and the mixed soundtrack length.
 

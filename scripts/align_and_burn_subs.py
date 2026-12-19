@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate single-line ASS subtitles and hard-burn them with FFmpeg.
 
-Original MIT-compatible implementation for the YT- v2.1 skill suite.
+Original MIT-compatible implementation for the YT- v2.3 skill suite.
 
 Alignment sources:
   * faster-whisper word timestamps from 20-second WAV chunks (vad_filter=False)
@@ -12,6 +12,10 @@ ASS rules:
   * WrapStyle: 0  (smart wrapping enabled)
   * NEVER WrapStyle: 2 — that value disables wrapping and causes overflow
   * explicit single-line max-character splitting for CJK and Latin text
+
+Pass --srt to export the aligned primary-language SubRip file used as the
+YouTube CC source. Translate that file cue-for-cue into the secondary language
+without changing timestamps.
 """
 
 from __future__ import annotations
@@ -351,7 +355,7 @@ def transcribe_whisper_chunks(
             write_wav_chunk(wav_path, chunk_path, start, length)
             segments, _info = model.transcribe(
                 str(chunk_path),
-                language=None if language in {None, "auto"} else language,
+                language=whisper_language(language),
                 word_timestamps=True,
                 vad_filter=False,
                 condition_on_previous_text=False,
@@ -393,6 +397,31 @@ def transcribe_whisper_chunks(
     return cues
 
 
+def normalize_language_tag(language: str | None) -> str | None:
+    if not language or language == "auto":
+        return None
+    return language.strip()
+
+
+def whisper_language(language: str | None) -> str | None:
+    tag = normalize_language_tag(language)
+    if tag is None:
+        return None
+    lowered = tag.lower().replace("_", "-")
+    if lowered in {"zh", "zh-hant", "zh-tw", "zh-hk", "zh-hans", "zh-cn"} or lowered.startswith("zh-"):
+        return "zh"
+    if lowered.startswith("en"):
+        return "en"
+    return lowered.split("-")[0]
+
+
+def is_cjk_language(language: str | None) -> bool:
+    if not language:
+        return False
+    tag = language.strip().lower().replace("_", "-")
+    return tag in {"zh", "zh-hant", "zh-tw", "zh-hk", "zh-hans", "zh-cn", "ja", "ko"} or tag.startswith("zh-")
+
+
 def pick_font(language: str | None) -> str:
     cjk_candidates = [
         Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
@@ -403,10 +432,10 @@ def pick_font(language: str | None) -> str:
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
         Path("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"),
     ]
-    if language in {"zh", "ja", "ko"}:
+    if is_cjk_language(language):
         for path in cjk_candidates:
             if path.is_file():
-                return "Noto Sans CJK SC" if "CJK" in path.name else "WenQuanYi Micro Hei"
+                return "Noto Sans CJK TC" if "CJK" in path.name else "WenQuanYi Micro Hei"
     for path in latin_candidates:
         if path.is_file():
             return "DejaVu Sans" if "DejaVu" in path.name else "Noto Sans"
@@ -472,6 +501,29 @@ def write_ass(
         )
 
 
+def format_srt_timestamp(seconds: float) -> str:
+    millis_total = int(round(max(0.0, seconds) * 1000.0))
+    hours, rem = divmod(millis_total, 3_600_000)
+    minutes, rem = divmod(rem, 60_000)
+    secs, millis = divmod(rem, 1000)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
+
+
+def write_srt(cues: list[Cue], dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    blocks: list[str] = []
+    for index, cue in enumerate(cues, start=1):
+        text = cue.text.replace("\n", " ").replace("\\N", " ").strip()
+        if not text:
+            die(f"refusing to write an empty SRT cue at index {index}")
+        blocks.append(
+            f"{index}\n"
+            f"{format_srt_timestamp(cue.start)} --> {format_srt_timestamp(cue.end)}\n"
+            f"{text}\n"
+        )
+    dest.write_text("\n".join(blocks), encoding="utf-8")
+
+
 def escape_ass_filter_path(path: Path) -> str:
     text = path.resolve().as_posix()
     return text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
@@ -504,16 +556,21 @@ def burn_ass(video: Path, ass_path: Path, out: Path) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Build single-line ASS subtitles (WrapStyle 0, never WrapStyle 2) "
-            "and optionally hard-burn them with the FFmpeg ass= filter."
+            "Build single-line ASS subtitles (WrapStyle 0, never WrapStyle 2), "
+            "optionally export the aligned primary-language .srt, and optionally "
+            "hard-burn them with the FFmpeg ass= filter."
         )
     )
     parser.add_argument("--video", help="Input video for burn-in and PlayRes detection")
     parser.add_argument("--audio", help="Narration/audio path for Whisper alignment")
     parser.add_argument("--from-cues", help="Existing JSON/SRT/ASS cue file (skips Whisper)")
     parser.add_argument("--ass", help="Output ASS path")
+    parser.add_argument(
+        "--srt",
+        help="Output primary-language .srt path (aligned cues; YouTube CC source)",
+    )
     parser.add_argument("--out", help="Burned-in output video path")
-    parser.add_argument("--language", default="auto", help="zh, en, or auto")
+    parser.add_argument("--language", default="auto", help="zh, zh-Hant, en, or auto")
     parser.add_argument("--model", default="small", help="faster-whisper model name")
     parser.add_argument("--chunk-sec", type=float, default=20.0, help="WAV chunk size (default: 20)")
     parser.add_argument("--max-cjk", type=int, default=DEFAULT_MAX_CJK)
@@ -589,7 +646,12 @@ def main(argv: list[str] | None = None) -> int:
         "cue_count": len(cues),
         "wrap_style": WRAP_STYLE_SMART,
         "play_res": [play_x, play_y],
+        "language": args.language,
     }
+    if args.srt:
+        srt_path = Path(args.srt)
+        write_srt(cues, srt_path)
+        result["srt"] = str(srt_path)
     if args.out:
         if not args.video:
             die("--out requires --video for burn-in")
