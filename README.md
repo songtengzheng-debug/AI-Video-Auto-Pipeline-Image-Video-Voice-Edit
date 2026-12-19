@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.6)
+# YouTube Production Skill Suite (v2.7)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.6)
+> Last updated: 2026-12-19 (v2.7)
 
 ## Iron Rule (No Regression)
 
@@ -12,9 +12,9 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.6 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.7 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
 
-The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 5 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
+The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
 
 ## Channel routing (read this first)
 
@@ -22,13 +22,23 @@ Always load Core `01`–`08`. Then pick specialists by archetype:
 
 | Channel archetype | Specialists |
 | --- | --- |
-| Chinese Commentary / Current Affairs / Anime | `humanize-writing-zh-en` (ZH) + `knowledge-motion-and-paper-thumb` + `shorts-safe-zone-and-export-qa` |
-| Chinese or English Business / Brand Case Studies | `humanize-writing-zh-en` + `knowledge-motion-and-paper-thumb` + `shorts-safe-zone-and-export-qa` |
-| English Stickman / Science Explainer | `humanize-writing-zh-en` (EN) + `stickman-and-2d-explainer` + `shorts-safe-zone-and-export-qa` |
-| English Sleep / Storytelling (Tier A) | `humanize-writing-zh-en` (EN) + `shorts-safe-zone-and-export-qa` (Shorts only) |
-| New Hands-Free / Turnkey Traffic Channel | `turnkey-channel-pipelines` + Core `01`–`08` monetization wrapper |
+| 2D Stickman / Science Explainer (EN) | `stickman-and-2d-explainer` + `humanize-writing-zh-en` (EN) + `documentary-and-whatif-explainer` (What-If + Claim Ledger); Shorts also load `shorts-safe-zone-and-export-qa` + `shorts-hooks-and-muse-os` |
+| Business / Brand Documentary (ZH/EN) | `documentary-and-whatif-explainer` (7-Act Doc) + `knowledge-motion-and-paper-thumb` + `humanize-writing-zh-en`; ZH also loads `chinese-audio-first-narration`; Shorts also load both Shorts specialists |
+| Chinese Current Affairs / Knowledge & Anime/Movie Commentary | `chinese-audio-first-narration` + `knowledge-motion-and-paper-thumb` + `humanize-writing-zh-en` (ZH); Shorts also load both Shorts specialists |
+| Sleep / Ambient Long-Form | Core `01`–`08` + `humanize-writing-zh-en` (EN); skip fast-cut / Shorts specialists unless making bedtime Shorts |
+| New Turnkey Channel Setup | `turnkey-channel-pipelines` + the matching niche specialists |
 
 The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v2.7
+
+- Expanded the specialist library from 5 modules to **8**. New modules: [`shorts-hooks-and-muse-os`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md), [`documentary-and-whatif-explainer`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md), and [`chinese-audio-first-narration`](./skills/specialists/chinese-audio-first-narration/SKILL.md).
+- Shorts now classify Reach Mode vs Monetization Mode, write a 3-layer hook, score five candidates on a 10-point rubric (lock at **≥ 6/10**; if all five score under 6, fix the topic angle), design one of four loop types, and diagnose post-publish VVSA plus retention-curve shape.
+- Business / Brand / Finance long-form can run a 9-stage documentary pipeline and a 7-act outline with timestamped shot lists and chapter metadata. What-If science explainers keep one fact per scene and a **2-independent-source Claim Ledger**. Invented analytics and stats are forbidden.
+- Chinese narrated channels lock scene timings to measured voiceover, drive TTS and captions from one script, split captions by natural clause, and run a pronunciation/duration preflight. Commentary and anime theory can use a 9-beat retention arc.
+- Stickman channels gain Director v3.2 craft: centered shot-reverse-shot framing, prop continuity, mood BGM + diegetic SFX + a pre-punchline beat of silence, a contact-sheet preview gate, and a frozen/black frame check. Outlier mining compares small-channel hits with flops on the same channel and extracts structure without copying.
+- Master `SKILL.md` routing now maps all 8 specialists. Core `01`–`08`, the five CLIs, and the IP Bible template stay unchanged. v2.5 quality floors remain mandatory.
+- Insecure API-key-in-file or API-key-in-HTML workflows are omitted. Voice stays on Skill 02 (`edge-tts` or `kokoro-tts`).
 
 ## What changed in v2.6
 
@@ -104,9 +114,12 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
 | [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |
-| [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) | FK/SVG stickman reuse, beat-synced 2D explainers, smooth programmatic motion |
+| [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) | FK/SVG stickman reuse, Director v3.2 framing/audio, outlier mining, smooth programmatic motion |
 | [`skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) | Storyboard shot lists, density checks, data cards, paper/editorial thumbnails |
 | [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) | 9:16 safe-zone margins, Shorts hard-sub placement, export preflight |
+| [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md) | Reach vs Monetization, 3-layer hook, 10-point score, loops, VVSA diagnosis, Related Video bridge |
+| [`skills/specialists/documentary-and-whatif-explainer/SKILL.md`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md) | 9-stage / 7-act documentary pipeline, What-If 60s workflow, 2-source Claim Ledger |
+| [`skills/specialists/chinese-audio-first-narration/SKILL.md`](./skills/specialists/chinese-audio-first-narration/SKILL.md) | Audio-first ZH timeline, clause captions, pronunciation preflight, 9-beat commentary arc |
 | [`skills/specialists/turnkey-channel-pipelines/SKILL.md`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) | Turnkey pipeline comparison plus the mandatory monetization wrapper |
 | [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible and local production ledger |
 | [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
@@ -137,6 +150,21 @@ v2.6 distills techniques from these free public repositories. This suite does no
 - https://github.com/afraimhossainruman/faceless-creator-kit-free
 - https://github.com/Shk2005/motion-preflight-qa
 - https://github.com/jiazehe0818/director-skills
+
+v2.7 distills craft from these free specialist skills (slugs only; no source trees or key-handling steps copied):
+
+- muse-youtube-shorts-faceless-channel-operating-system
+- 3-second-hook-check-free-9-16-shorts-hook-qa
+- youtube-documentary-video-maker-from-one-prompt
+- what-if-explainer-shorts
+- youtube-creator-intelligence-scripts-hooks-analytics
+- video-fast
+- anime-content-automation-skills
+- ai-video-animator-stickman-director
+- stickman-outlier-video-pipeline-turn-viral-shorts-patterns
+- stickman-shorts-3d-ai-video-maker (craft notes only; API-key workflow omitted)
+- ai-shorts-reels-starter-engine-free
+- faceless-youtube-channel-automation
 
 ## Quick start
 

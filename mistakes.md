@@ -1,4 +1,4 @@
-# Failure modes (v2.6 — do not repeat)
+# Failure modes (v2.7 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -115,3 +115,15 @@ These are verified production failures. Long-form and Shorts both inherit every 
 27. **Specialist craft that breaks the quality floor**
     - Do not import karaoke captions, stacked bilingual hard-subs, looping gameplay plates, or integer-pixel camera snaps from an upstream skill.
     - Core `01`–`08` win on every conflict. Load specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md).
+
+28. **Weak Shorts hook locked because the wording was polished**
+    - Do not ship a 3-second hook that scores under **6/10**. If all five candidates score under 6, rewrite the topic angle. See [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md).
+
+29. **Invented or one-source load-bearing numbers**
+    - Do not put a headline number, chart value, or analytics figure on screen without two independent sources checked this session. Unknown stays unknown. See [`skills/specialists/documentary-and-whatif-explainer/SKILL.md`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md).
+
+30. **Chinese captions split mid-word or timed from guessed offsets**
+    - Do not chop `zh-Hant` cues at a fixed character count or estimate scene times from the script. Measure the voiceover first and split by natural clause. See [`skills/specialists/chinese-audio-first-narration/SKILL.md`](./skills/specialists/chinese-audio-first-narration/SKILL.md).
+
+31. **Stickman props named but never shown, or a key written into a deliverable**
+    - Every mentioned prop must appear on screen. Do not store or embed a voice API key in a file or HTML page. Use Skill 02. See [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md).
