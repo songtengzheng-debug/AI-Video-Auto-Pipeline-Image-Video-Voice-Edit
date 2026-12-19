@@ -1,6 +1,6 @@
-# Best practices (v2.5)
+# Best practices (v2.6)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Each agent is its own QA gatekeeper and publisher.
+These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching v2.6 specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
 
 ## 1. Pacing follows channel tier
 
@@ -48,6 +48,7 @@ Anti-Flicker & Anti-Jitter Standard:
 - Validate the pair with `scripts/check_bilingual_srt.py` and also pass `--zh-srt --en-srt` to `scripts/full_video_qa.py`. Both must return PASS.
 - Tier A skips burned-in subtitles by default, and still keeps both CC tracks when speech is present.
 - Hard-burn one language only. Do not stack Chinese and English on screen.
+- Shorts / 9:16: override ASS margins before burn-in so the single-line hard-sub clears the YouTube Shorts title/description bar, right-side action rail, and CC overlay. See [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md).
 
 ## 6. Full-length QA and the four hard gates
 
@@ -98,6 +99,6 @@ Instantiate [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)
 - Lock the fingerprint: distinct host persona and stance, signature opening tone and catchphrases, 2 primary + 1 accent palette, thumbnail layout signature, character/mascot consistency where used, 1-second sonic signature, one proprietary signature segment, and a living comment loop that answers 1 real viewer comment from previous videos. Ban generic neutral “AI assistant” tone.
 - Pre-define four narrative blueprints (`A` Cold-Open Mystery / Reverse Chronology, `B` Head-to-Head Contrast / Versus, `C` Turning-Point Timeline Anatomy, `D` Myth-Busting / Hidden Mistake Breakdown) and reuse visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration). Never repeat the same blueprint, hook type, or opening visual rhythm on two consecutive videos. Log `A/B/C/D` in the local ledger.
 - Before drafting, write 3 non-generic seeds: stance, concrete contrast/number/rare detail, and a real-world takeaway or comment tie-in. Ban Wikipedia summaries and straight plot retellings.
-- After drafting, run the Line-Out Test (劃線測試). At least 30% of the script must remain unique to this channel. Synonym-swapping generic sentences does not pass.
+- After drafting, run the matching ZH/EN humanize specialist, then the Line-Out Test (劃線測試). At least 30% of the script must remain unique to this channel. Synonym-swapping generic sentences does not pass.
 - Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle.
 - On upload, complete the YouTube Studio Altered / Synthetic content disclosure check for realistic AI visuals or realistic synthetic voices of real people/events/scenes. Stylized animation, stick figures, text/data cards, and clearly stylized illustrations do not require over-checking.

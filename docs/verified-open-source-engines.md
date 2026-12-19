@@ -1,6 +1,6 @@
 # Verified open-source engines (2026)
 
-Engineering reference for the v2.5 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
+Engineering reference for the v2.6 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
 
 Licenses below were checked against upstream LICENSE files and project docs in December 2026. Re-read the upstream license before shipping a derivative.
 
@@ -34,6 +34,31 @@ Also used at runtime: FFmpeg/ffprobe (LGPL/GPL depending on build), Pillow (HPND
 | editly | Stale (last pushes in 2025). Prefer FFmpeg + the CLIs in this repo. |
 | Any **CC BY-NC-SA** repository | Non-commercial / share-alike terms are incompatible with copying code into this suite. |
 | Repositories with **no LICENSE** | All rights reserved by default. Do not copy code. |
+
+## v2.6 specialist upstreams (reference only)
+
+These free public skills informed the specialist modules. Distill techniques. Do not vendor their trees into `scripts/`.
+
+| Upstream | Used by |
+| --- | --- |
+| [free_stick_man_video_skill](https://github.com/i-amraj/free_stick_man_video_skill) | stickman-and-2d-explainer |
+| [explainer-director](https://github.com/mdhassan91/explainer-director) | stickman-and-2d-explainer |
+| [html-explainer-video](https://github.com/lucasnotfound59/html-explainer-video) | stickman-and-2d-explainer |
+| [vibe-knowledge-video](https://github.com/xiazhuo123456789/vibe-knowledge-video) | knowledge-motion-and-paper-thumb |
+| [ctrl-h](https://github.com/heshamadel1/ctrl-h) | knowledge-motion-and-paper-thumb |
+| [motion-film](https://github.com/Praduan-1510/motion-film) | knowledge-motion-and-paper-thumb |
+| [video-director](https://github.com/aakashH242/video-director) | knowledge-motion-and-paper-thumb |
+| [director-skills](https://github.com/jiazehe0818/director-skills) | knowledge-motion-and-paper-thumb |
+| [humanizer-zh-next](https://github.com/Hyacehila/humanizer-zh-next) | humanize-writing-zh-en |
+| [humanize](https://github.com/nudarofficial/humanize) | humanize-writing-zh-en |
+| [motion-preflight-qa](https://github.com/Shk2005/motion-preflight-qa) | shorts-safe-zone-and-export-qa |
+| [reel-studio-skill](https://github.com/tofuurem/reel-studio-skill) | shorts-safe-zone-and-export-qa |
+| [Roshi-Skills](https://github.com/ShadowByteEG/Roshi-Skills) | turnkey-channel-pipelines |
+| [youtube-long-video-automation](https://github.com/asjadfar/youtube-long-video-automation) | turnkey-channel-pipelines |
+| [youtube-shorts-automation](https://github.com/asjadfar/youtube-shorts-automation) | turnkey-channel-pipelines |
+| [reddit-shorts-automation](https://github.com/NewGamer62/reddit-shorts-automation) | turnkey-channel-pipelines |
+| [TinyParadoxTV](https://github.com/Ballistic99/TinyParadoxTV) | turnkey-channel-pipelines |
+| [faceless-creator-kit-free](https://github.com/afraimhossainruman/faceless-creator-kit-free) | turnkey-channel-pipelines |
 
 ## Copying rules for this repository
 

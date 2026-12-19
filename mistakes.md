@@ -1,4 +1,4 @@
-# Failure modes (v2.5 — do not repeat)
+# Failure modes (v2.6 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -103,3 +103,15 @@ These are verified production failures. Long-form and Shorts both inherit every 
 24. **Cloned competitor titles and skipped synthetic-content disclosure**
     - Do not lock a title that copies the Top-20 formulas for the main keyword, including generic “How to” clones.
     - On upload, complete the YouTube Studio Altered / Synthetic content disclosure check. Check the box when realistic AI visuals or realistic synthetic voices depict real people, events, or scenes that could be mistaken for real footage. Do not over-check stylized animation, stick figures, text/data cards, or clearly stylized illustrations.
+
+25. **Shorts hard-subs under the YouTube UI**
+    - Do not leave 9:16 ASS at the default `MarginV = 72`. That band collides with the Shorts title/description bar, and the right rail can cover the line.
+    - Override margins before burn-in and keep the spoken line inside the cautious safe box. See [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md).
+
+26. **Turnkey automation without the monetization wrapper**
+    - Do not publish a kit-generated Short or long-form master just because the assembler finished.
+    - Inject a unique IP Bible, the 30% Line-Out Test, `full_video_qa.py`, and dual ZH/EN CC. See [`skills/specialists/turnkey-channel-pipelines/SKILL.md`](./skills/specialists/turnkey-channel-pipelines/SKILL.md).
+
+27. **Specialist craft that breaks the quality floor**
+    - Do not import karaoke captions, stacked bilingual hard-subs, looping gameplay plates, or integer-pixel camera snaps from an upstream skill.
+    - Core `01`–`08` win on every conflict. Load specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md).

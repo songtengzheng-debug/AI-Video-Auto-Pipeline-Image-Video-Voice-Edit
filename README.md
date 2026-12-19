@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.5)
+# YouTube Production Skill Suite (v2.6)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.5)
+> Last updated: 2026-12-19 (v2.6)
 
 ## Iron Rule (No Regression)
 
@@ -12,9 +12,33 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video.
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.6 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
 
-The suite is **1 Master Skill + 8 Modular Sub-Skills + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
+The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 5 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
+
+## Channel routing (read this first)
+
+Always load Core `01`–`08`. Then pick specialists by archetype:
+
+| Channel archetype | Specialists |
+| --- | --- |
+| Chinese Commentary / Current Affairs / Anime | `humanize-writing-zh-en` (ZH) + `knowledge-motion-and-paper-thumb` + `shorts-safe-zone-and-export-qa` |
+| Chinese or English Business / Brand Case Studies | `humanize-writing-zh-en` + `knowledge-motion-and-paper-thumb` + `shorts-safe-zone-and-export-qa` |
+| English Stickman / Science Explainer | `humanize-writing-zh-en` (EN) + `stickman-and-2d-explainer` + `shorts-safe-zone-and-export-qa` |
+| English Sleep / Storytelling (Tier A) | `humanize-writing-zh-en` (EN) + `shorts-safe-zone-and-export-qa` (Shorts only) |
+| New Hands-Free / Turnkey Traffic Channel | `turnkey-channel-pipelines` + Core `01`–`08` monetization wrapper |
+
+The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v2.6
+
+- Added a categorized specialist library under `skills/specialists/` so agents can extract craft without mixing channel types.
+- Five focused modules: ZH/EN humanize writing, stickman and 2D explainer, knowledge motion and paper thumbnail, Shorts safe-zone and export QA, and turnkey channel pipelines.
+- Master `SKILL.md` now opens with a Channel Archetype → Exact Skill Extraction Table. Core `01`–`08` stay mandatory and unchanged in order.
+- Distilled 18 free upstream skills into non-conflicting checklists. Third-party karaoke captions, stacked bilingual hard-subs, looping gameplay plates, integer-pixel motion, and approval-wait upload flows lose to the v2.5 quality floor.
+- Shorts hard-subs must clear YouTube’s title/description bar, right-side action rail, and CC overlay. On `1080x1920` the cautious box is top 288 px, bottom 672 px, left 48 px, right 192 px. Agents override the default 9:16 `MarginV = 72` before burn-in.
+- Turnkey pipelines may speed assembly only when they still inject a unique IP Bible, the 30% Line-Out Test, `full_video_qa.py`, and dual ZH/EN CC.
+- Upstream attribution lists the exact public GitHub URLs of all 18 integrated free skills.
 
 ## What changed in v2.5
 
@@ -70,7 +94,7 @@ The suite is **1 Master Skill + 8 Modular Sub-Skills + 5 CLI Scripts + 1 [`templ
 
 | Path | Role |
 | --- | --- |
-| [`SKILL.md`](./SKILL.md) | Master orchestrator, iron rule, self-QA / self-publish gate |
+| [`SKILL.md`](./SKILL.md) | Master orchestrator, archetype routing table, iron rule, self-QA / self-publish gate |
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers, seeds, line-out test, blueprint rotation |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion |
@@ -79,12 +103,40 @@ The suite is **1 Master Skill + 8 Modular Sub-Skills + 5 CLI Scripts + 1 [`templ
 | [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, self-publish, cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
+| [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |
+| [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) | FK/SVG stickman reuse, beat-synced 2D explainers, smooth programmatic motion |
+| [`skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) | Storyboard shot lists, density checks, data cards, paper/editorial thumbnails |
+| [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) | 9:16 safe-zone margins, Shorts hard-sub placement, export preflight |
+| [`skills/specialists/turnkey-channel-pipelines/SKILL.md`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) | Turnkey pipeline comparison plus the mandatory monetization wrapper |
 | [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible and local production ledger |
 | [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
 | [`best-practices.md`](./best-practices.md) | Current production standards |
 | [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate |
+
+## Upstream attribution
+
+v2.6 distills techniques from these free public repositories. This suite does not vendor their source trees.
+
+- https://github.com/i-amraj/free_stick_man_video_skill
+- https://github.com/mdhassan91/explainer-director
+- https://github.com/lucasnotfound59/html-explainer-video
+- https://github.com/xiazhuo123456789/vibe-knowledge-video
+- https://github.com/heshamadel1/ctrl-h
+- https://github.com/Praduan-1510/motion-film
+- https://github.com/aakashH242/video-director
+- https://github.com/Hyacehila/humanizer-zh-next
+- https://github.com/nudarofficial/humanize
+- https://github.com/ShadowByteEG/Roshi-Skills
+- https://github.com/asjadfar/youtube-long-video-automation
+- https://github.com/asjadfar/youtube-shorts-automation
+- https://github.com/NewGamer62/reddit-shorts-automation
+- https://github.com/Ballistic99/TinyParadoxTV
+- https://github.com/tofuurem/reel-studio-skill
+- https://github.com/afraimhossainruman/faceless-creator-kit-free
+- https://github.com/Shk2005/motion-preflight-qa
+- https://github.com/jiazehe0818/director-skills
 
 ## Quick start
 
