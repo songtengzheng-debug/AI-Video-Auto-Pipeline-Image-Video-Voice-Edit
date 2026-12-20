@@ -1,20 +1,20 @@
-# Best practices (v2.7)
+# Best practices (v2.8)
 
-These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching v2.7 specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
+These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
 
 ## 1. Pacing follows channel tier
 
 Pacing is not one-size-fits-all.
 
 - **Tier A — Slow / Sleep & Ambient** (2–3h+): low-brightness calm visuals; slow subtle motion or crossfades every tens of seconds or at chapter boundaries. No 2–3s rapid cuts. No burned-in subtitles by default.
-- **Tier B — Medium / Business, Finance & Educational Explainer** (8–20 min): meaningful visual progression every **4–8 seconds** — timelines, charts, brand/data comparisons, official/news screenshots, key callouts.
+- **Tier B — Medium / Business, Finance & Educational Explainer** (8–25 min): meaningful visual progression every **4–8 seconds** — reconstructions, maps, verified charts, documents, comparisons, key callouts. A chart appears only for verified spoken data.
 - **Tier C — Fast / Commentary, Recaps & All Shorts**: visual change every **2–4 seconds** — freeze-frames with yellow highlight/zoom callouts, short muted clips, side-by-side comparisons, progressive infographics. Shorts single-shot minimum **1.5–2.0 seconds**.
 
 Shorts always use Tier C and a standalone script. Do not lazily clip a Short out of a long video.
 
 ## 2. First 30 seconds
 
-Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Spend AI image budget on the thumbnail and the first 15 seconds (90/10 rule). A new hook shape is a Module 07 experiment: one variable, cited niche pattern, 2-line rationale.
+Open with a retention hook: a concrete claim, a contrast, or a question the rest of the video answers. Real scene art, custom illustration, or documentary imagery must appear within the first 3 seconds. Do not open with more than 10 seconds of plain solid-color text-swap title cards. Spend scarce generation budget on the thumbnail and the first 15 seconds (90/10 rule), and pair generation with the public `AI-` free-quota skill so the pipeline stays at zero spend. A new hook shape is a Module 07 experiment: one variable, cited niche pattern, 2-line rationale.
 
 Shorts also load [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skills/specialists/shorts-hooks-and-muse-os/SKILL.md): 3-layer hook, five candidates scored 0–10, lock at **≥ 6/10**. If every candidate scores under 6, rewrite the topic angle.
 
@@ -28,7 +28,14 @@ Shorts also load [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skil
 
 ## 4. Hybrid visuals, style lock, and anti-jitter motion
 
-Combine copyright-safe stock, graphics, freeze-frame callouts, short muted clips, side-by-side comparisons, and infographics from `scripts/render_visuals.py` (`kenburns`, `static`/`hold`, `callout`, `sidebyside`, `card`, `concat`).
+Combine copyright-safe stock that matches the spoken beat, graphics, freeze-frame callouts, short muted clips, side-by-side comparisons, and infographics from `scripts/render_visuals.py` (`kenburns`, `static`/`hold`, `callout`, `sidebyside`, `card`, `concat`). Invent genre-true pictures: cinematic historical art, documentary reconstructions, custom maps, stick-figure humor, or ambient nature for sleep.
+
+v2.8 hard bans:
+
+- Do not stamp one HUD/overlay frame across consecutive scenes.
+- Do not open with more than 10 seconds of plain solid-color text-swap slides.
+- Do not draw fake decorative charts. Plot verified narration data only, and style the graphic fresh for that beat.
+- Do not drop in semantically unrelated stock.
 
 A 30-second test clip must use the **exact same** rendering pipeline and visual style as the full video.
 
@@ -61,6 +68,7 @@ Run `scripts/full_video_qa.py` from `0:00` to the end:
 - speech vs burned-in subtitle sync
 - missing gaps and flash cues
 - non-adjacent repeated clips
+- visual variety / anti-template (on by default; `--channel-tier A` keeps sleep holds warning-only; `--skip-visual-variety` to disable)
 - background jitter and brightness flicker (on by default; `--skip-jitter` to disable)
   - fail if within-shot `>= 0.5 px` shifts occur `> 3.0` times/sec
   - fail if detrended cumulative amplitude exceeds `0.6 px`
@@ -75,7 +83,7 @@ Use a high-contrast thumbnail, a specific title, a description with chapters, an
 
 Keep visibility Unlisted or Private until all 4 hard gates PASS. Then switch to Public yourself and post one line: public YouTube URL + Long/Short + `QA PASS (Copyright 0, ZH+EN CC)`.
 
-Keep a sustainable cadence by tier, track 48–72h CTR and retention, and honor the safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved. If 2 consecutive long videos underperform, pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 packaging audit, fix thumbnails/titles/hooks, then resume.
+Keep the differentiated cadence in Skill 06. Quality beats a forced daily long. Sleep / ambient 3–4h: 1 long every 3–4 days + 1 daily Short. Deep narrative 12–25m: 1 long every 2 days + 1–2 daily Shorts. Fast stick-figure / psychology 8–12m: 1 long every 1–2 days + 2 daily Shorts. Track 48–72h CTR and retention, and honor the safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved. If 2 consecutive long videos underperform, pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 packaging audit, fix thumbnails/titles/hooks, then resume.
 
 ## 8. Local TTS fallback
 

@@ -1,4 +1,4 @@
-# Specialist — Turnkey Channel Pipelines (v2.6)
+# Specialist — Turnkey Channel Pipelines (v2.8)
 
 Load this module when **launching a new hands-free traffic channel** or when an agent is tempted to run a ready-made end-to-end Shorts / long-form generator.
 
@@ -22,7 +22,7 @@ Whenever any turnkey pipeline is used, the agent **must still inject**:
 1. A unique channel-local `IP_BIBLE.md` copied from [`../../../templates/IP_BIBLE.template.md`](../../../templates/IP_BIBLE.template.md): 20% fingerprint locked, 80% blueprint `A/B/C/D` rotated.
 2. Pre-Script 3 Non-Generic Seeds, then the Skill 08 **Line-Out Test ≥ 30%**.
 3. Humanize pass from [`../humanize-writing-zh-en/SKILL.md`](../humanize-writing-zh-en/SKILL.md).
-4. Suite picture rules: zero jitter, zero unintentional repeated footage, Visual Style Lock, Shorts 1.5–2.0 s minimum shots.
+4. Suite picture rules: zero jitter, zero unintentional repeated footage, Visual Style Lock, Shorts 1.5–2.0 s minimum shots, no stamped HUD/overlay, no >10s solid-color text-swap opening, no fake decorative charts, no unrelated stock.
 5. Single-line primary-language hard-sub (Tier B/C) plus dual `zh-Hant` + `en` `.srt` files with 1:1 cue timing.
 6. [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) PASS and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py) PASS.
 7. Unlisted / Private copyright check at 0 issues, both CC tracks uploaded, Top-20 title differentiation, Altered / Synthetic disclosure check.
@@ -54,7 +54,7 @@ If a turnkey default conflicts with that list, the suite wins. Do not ship the t
 
 1. Pull latest `main`. Read master [`../../../SKILL.md`](../../../SKILL.md).
 2. Instantiate `IP_BIBLE.md`. Lock language, tier, palette, voice, thumbnail signature, and four blueprints.
-3. Pick **one** format. Do not mix sleep, stickman, and storytime on one new channel.
+3. Pick **one** format. Do not mix sleep, stickman, and storytime on one new channel. Use the differentiated cadence in Skill 06. Do not force 1 long video per day across every genre.
 4. Choose at most one turnkey kit from the table. Treat it as an assembly aid.
 5. Run Core `01`–`08` with the matching specialists from the master routing table.
 6. Keep a local no-repeat ledger: topic, blueprint, hook type, opening visual rhythm.

@@ -1,4 +1,4 @@
-# Specialist — Shorts Hooks and Muse OS (v2.7)
+# Specialist — Shorts Hooks and Muse OS (v2.8)
 
 Load this module for **every Short** and every 9:16 export. Pair it with [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md).
 
@@ -15,6 +15,7 @@ Upstream methods distilled here: Muse Shorts operating system, 3-second hook QA,
 | Community VVSA bands treated as YouTube thresholds | VVSA bands below are community heuristics. Record the real Studio number. Missing metrics stay unknown, never `0`. |
 | Wait for a human to review Analytics | This suite self-QAs and self-publishes after the four hard gates PASS. Diagnosis happens after Public. |
 | Subscribe CTA in the last 5 seconds | A loop or a Related Video bridge beats a subscribe ask. |
+| Solid-color text-swap title card as the opening | Real scene art or the matching visual must appear within the first 3 seconds. Do not stamp one HUD onto every Shorts cut. |
 
 ## Reach Mode vs Monetization Mode
 

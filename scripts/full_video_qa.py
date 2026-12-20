@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full-length 0:00-to-end technical and visual QA gate.
 
-Original MIT-compatible implementation for the YT- v2.3 skill suite.
+Original MIT-compatible implementation for the YT- v2.8 skill suite.
 
 Checks:
   1. ffprobe stream/duration/audio/resolution + ebur128/loudnorm loudness
@@ -11,6 +11,9 @@ Checks:
   5. Non-adjacent repeated clip detection (grayscale+color correlation + dHash)
   6. Background jitter and brightness flicker (phase correlation, native fps)
   7. Optional bilingual SRT gate (--zh-srt/--en-srt or --bilingual-srt)
+  8. Visual variety / anti-template reminders: long solid-color openings,
+     consecutive nearly-identical static frames, persistent HUD/overlay stamps.
+     Tier A sleep/ambient stays warning-only so intentional holds do not fail.
 
 Exit code 0 on pass, 1 on critical QA failures.
 """
@@ -51,6 +54,19 @@ JITTER_DETREND_AMP_PX = 0.6
 JITTER_LUMA_JUMP = 3.0
 JITTER_DEFAULT_SECONDS = 30.0
 JITTER_BLUR_SIGMA = 1.5
+VARIETY_OPENING_SEC = 10.0
+VARIETY_SLEEP_DURATION_SEC = 90.0 * 60.0
+VARIETY_SHORTS_DURATION_SEC = 60.0
+VARIETY_IDENTICAL_STREAK_B = 16.0
+VARIETY_IDENTICAL_STREAK_C = 8.0
+VARIETY_SOLID_FRAC = 0.70
+VARIETY_FLAT_LUMA_STD = 42.0
+VARIETY_FLAT_EDGE = 11.0
+VARIETY_HUD_CORR = 0.850
+VARIETY_HUD_MIN_CUTS = 3
+VARIETY_HUD_CUT_SHARE = 0.70
+VARIETY_EDGE_ENERGY = 1.8
+VARIETY_BAR_ROW_STD = 6.0
 
 
 @dataclass
@@ -913,10 +929,311 @@ def analyze_background_jitter(
     return findings, metrics
 
 
+def resolve_variety_tier(explicit: str | None, duration: float) -> str:
+    if explicit in {"A", "B", "C"}:
+        return explicit
+    if duration >= VARIETY_SLEEP_DURATION_SEC:
+        return "A"
+    if 0 < duration <= VARIETY_SHORTS_DURATION_SEC:
+        return "C"
+    return "B"
+
+
+def _region_signature(image: Image.Image, box: tuple[int, int, int, int]) -> np.ndarray:
+    crop = image.crop(box).convert("RGB").resize((24, 24), Image.Resampling.LANCZOS)
+    return np.asarray(crop, dtype=np.float32).reshape(-1)
+
+
+def _edge_signature(image: Image.Image, box: tuple[int, int, int, int]) -> tuple[np.ndarray, float]:
+    crop = image.crop(box).convert("L").resize((32, 32), Image.Resampling.LANCZOS)
+    gray = np.asarray(crop, dtype=np.float32)
+    edges = np.zeros_like(gray)
+    edges[:, 1:] += np.abs(gray[:, 1:] - gray[:, :-1])
+    edges[1:, :] += np.abs(gray[1:, :] - gray[:-1, :])
+    return edges.reshape(-1), float(edges.mean())
+
+
+def _bottom_bar_stats(image: Image.Image) -> dict:
+    width, height = image.size
+    band = np.asarray(
+        image.crop((0, int(height * 0.965), width, height)).convert("RGB"),
+        dtype=np.float32,
+    )
+    row_std = float(band.std(axis=1).mean()) if band.size else 99.0
+    return {
+        "present": row_std <= VARIETY_BAR_ROW_STD,
+        "row_std": row_std,
+        "mean": band.mean(axis=(0, 1)) if band.size else np.zeros(3, dtype=np.float32),
+    }
+
+
+def frame_variety_features(image: Image.Image) -> dict:
+    rgb = image.convert("RGB")
+    width, height = rgb.size
+    small = rgb.resize((160, 90), Image.Resampling.LANCZOS)
+    arr = np.asarray(small, dtype=np.float32)
+    gray = arr.mean(axis=2)
+    luma_std = float(gray.std())
+    edge = float(
+        np.mean(np.abs(gray[:, 1:] - gray[:, :-1])) + np.mean(np.abs(gray[1:, :] - gray[:-1, :]))
+    )
+    quantized = (arr / 32.0).astype(np.int16)
+    packed = quantized[:, :, 0] * 64 + quantized[:, :, 1] * 8 + quantized[:, :, 2]
+    values, counts = np.unique(packed, return_counts=True)
+    modal = int(values[int(np.argmax(counts))])
+    modal_rgb = np.array(
+        [((modal // 64) * 32) + 16, (((modal // 8) % 8) * 32) + 16, ((modal % 8) * 32) + 16],
+        dtype=np.float32,
+    )
+    dist = np.linalg.norm(arr - modal_rgb, axis=2)
+    solid_frac = float(np.mean(dist <= 36.0))
+    is_flat = solid_frac >= VARIETY_SOLID_FRAC and luma_std <= VARIETY_FLAT_LUMA_STD and edge <= VARIETY_FLAT_EDGE
+    corner_w = max(8, int(width * 0.18))
+    corner_h = max(8, int(height * 0.18))
+    content = crop_letterbox_and_subs(rgb)
+    tl_box = (0, 0, corner_w, corner_h)
+    tr_box = (width - corner_w, 0, width, corner_h)
+    tl_edge, tl_energy = _edge_signature(rgb, tl_box)
+    tr_edge, tr_energy = _edge_signature(rgb, tr_box)
+    return {
+        "hash": dhash(content),
+        "gray": np.asarray(
+            content.convert("L").resize((64, 36), Image.Resampling.LANCZOS),
+            dtype=np.float32,
+        ).reshape(-1),
+        "color": color_signature(content),
+        "center": _region_signature(
+            rgb,
+            (int(width * 0.25), int(height * 0.22), int(width * 0.75), int(height * 0.72)),
+        ),
+        "corner_tl_edge": tl_edge,
+        "corner_tr_edge": tr_edge,
+        "corner_tl_energy": tl_energy,
+        "corner_tr_energy": tr_energy,
+        "bottom_bar": _bottom_bar_stats(rgb),
+        "solid_frac": solid_frac,
+        "luma_std": luma_std,
+        "edge": edge,
+        "is_flat": is_flat,
+        "image": rgb.copy(),
+    }
+
+
+def _nearly_identical(a: dict, b: dict) -> bool:
+    dist = hamming(a["hash"], b["hash"])
+    corr = correlation(a["gray"], b["gray"])
+    color_corr = correlation(a["color"], b["color"])
+    return dist <= 6 and corr >= 0.985 and color_corr >= 0.985
+
+
+def analyze_visual_variety(
+    video: Path,
+    duration: float,
+    out_dir: Path,
+    *,
+    interval: float,
+    channel_tier: str | None,
+) -> tuple[list[Finding], dict]:
+    findings: list[Finding] = []
+    tier = resolve_variety_tier(channel_tier, duration)
+    sleep_safe = tier == "A"
+    identical_limit = VARIETY_IDENTICAL_STREAK_C if tier == "C" else VARIETY_IDENTICAL_STREAK_B
+    metrics: dict = {
+        "enabled": True,
+        "channel_tier": tier,
+        "channel_tier_source": "flag" if channel_tier in {"A", "B", "C"} else "auto",
+        "sleep_safe": sleep_safe,
+        "sample_interval": interval,
+        "opening_flat_sec": 0.0,
+        "max_identical_streak_sec": 0.0,
+        "max_flat_identical_streak_sec": 0.0,
+        "scene_cuts": 0,
+        "persistent_corner_share": 0.0,
+        "persistent_bottom_share": 0.0,
+        "reminder": (
+            "v2.8 visual variety: do not stamp one HUD/overlay across cuts; "
+            "open with real scene art within 3 seconds; show a chart only for "
+            "verified narration data; every clip must match the spoken beat. "
+            "Tier A sleep/ambient holds are exempt from consecutive-identical fails."
+        ),
+    }
+    findings.append(
+        Finding(
+            code="visual_variety_reminder",
+            severity="info",
+            message=metrics["reminder"],
+        )
+    )
+
+    timestamps: list[float] = []
+    last_safe = max(0.0, duration - 0.08)
+    t = 0.0
+    step = max(0.4, interval)
+    while t <= last_safe + 1e-6:
+        timestamps.append(min(t, last_safe))
+        t += step
+    if timestamps and timestamps[-1] < last_safe - 0.05:
+        timestamps.append(last_safe)
+
+    samples: list[dict] = []
+    with tempfile.TemporaryDirectory(prefix="qa_variety_") as tmp:
+        for index, ts in enumerate(timestamps):
+            frame_path = Path(tmp) / f"v{index:04d}.jpg"
+            if not sample_frame(video, ts, frame_path, duration=duration):
+                continue
+            image = Image.open(frame_path).convert("RGB")
+            features = frame_variety_features(image)
+            features["time"] = ts
+            samples.append(features)
+
+    if len(samples) < 2:
+        metrics["samples"] = len(samples)
+        return findings, metrics
+
+    opening_flat = 0.0
+    for sample in samples:
+        if sample["time"] > VARIETY_OPENING_SEC + step:
+            break
+        if sample["is_flat"]:
+            opening_flat = sample["time"] + step
+        else:
+            break
+    metrics["opening_flat_sec"] = round(opening_flat, 3)
+    if opening_flat > VARIETY_OPENING_SEC:
+        severity = "warning" if sleep_safe else "critical"
+        findings.append(
+            Finding(
+                code="solid_color_opening",
+                severity=severity,
+                message=(
+                    f"opening stays on plain solid-color / low-detail frames for "
+                    f"{opening_flat:.1f}s (limit {VARIETY_OPENING_SEC:.0f}s). "
+                    "Open with real visual storytelling, custom scene art, or "
+                    "documentary imagery within the first 3 seconds."
+                ),
+                time_sec=0.0,
+                extra={"opening_flat_sec": opening_flat, "tier": tier},
+            )
+        )
+        samples[0]["image"].save(out_dir / "proof_solid_opening.jpg", quality=85)
+
+    max_identical = 0.0
+    max_flat_identical = 0.0
+    streak_start = samples[0]["time"]
+    flat_streak_start = samples[0]["time"]
+    proof_saved = False
+    for prev, curr in zip(samples, samples[1:]):
+        same = _nearly_identical(prev, curr)
+        if same:
+            max_identical = max(max_identical, curr["time"] - streak_start + step)
+        else:
+            streak_start = curr["time"]
+        if same and prev["is_flat"] and curr["is_flat"]:
+            max_flat_identical = max(max_flat_identical, curr["time"] - flat_streak_start + step)
+        else:
+            flat_streak_start = curr["time"]
+        if (
+            not sleep_safe
+            and not proof_saved
+            and (max_identical > identical_limit or max_flat_identical > VARIETY_OPENING_SEC)
+        ):
+            canvas = Image.new("RGB", (prev["image"].width * 2, prev["image"].height))
+            canvas.paste(prev["image"], (0, 0))
+            canvas.paste(curr["image"], (prev["image"].width, 0))
+            canvas.save(out_dir / "proof_identical_streak.jpg", quality=85)
+            proof_saved = True
+    metrics["max_identical_streak_sec"] = round(max_identical, 3)
+    metrics["max_flat_identical_streak_sec"] = round(max_flat_identical, 3)
+
+    if max_flat_identical > VARIETY_OPENING_SEC:
+        findings.append(
+            Finding(
+                code="flat_title_card_streak",
+                severity="warning" if sleep_safe else "critical",
+                message=(
+                    f"consecutive nearly-identical solid-color / text-card frames last "
+                    f"{max_flat_identical:.1f}s (limit {VARIETY_OPENING_SEC:.0f}s)"
+                ),
+                extra={"streak_sec": max_flat_identical, "tier": tier},
+            )
+        )
+    if max_identical > identical_limit:
+        findings.append(
+            Finding(
+                code="identical_static_streak",
+                severity="warning" if sleep_safe else "critical",
+                message=(
+                    f"consecutive nearly-identical static frames last {max_identical:.1f}s "
+                    f"(tier {tier} limit {identical_limit:.0f}s). Change the picture to match "
+                    "the spoken beat instead of holding one template frame."
+                ),
+                extra={"streak_sec": max_identical, "limit_sec": identical_limit, "tier": tier},
+            )
+        )
+
+    cuts = 0
+    corner_hits = 0
+    bottom_hits = 0
+    for prev, curr in zip(samples, samples[1:]):
+        center_corr = correlation(prev["center"], curr["center"])
+        if center_corr >= 0.92:
+            continue
+        cuts += 1
+        corner_corr = 0.0
+        if (
+            prev["corner_tl_energy"] >= VARIETY_EDGE_ENERGY
+            and curr["corner_tl_energy"] >= VARIETY_EDGE_ENERGY
+        ):
+            corner_corr = max(corner_corr, correlation(prev["corner_tl_edge"], curr["corner_tl_edge"]))
+        if (
+            prev["corner_tr_energy"] >= VARIETY_EDGE_ENERGY
+            and curr["corner_tr_energy"] >= VARIETY_EDGE_ENERGY
+        ):
+            corner_corr = max(corner_corr, correlation(prev["corner_tr_edge"], curr["corner_tr_edge"]))
+        if corner_corr >= VARIETY_HUD_CORR:
+            corner_hits += 1
+        if prev["bottom_bar"]["present"] and curr["bottom_bar"]["present"]:
+            bottom_hits += 1
+    metrics["scene_cuts"] = cuts
+    corner_share = (corner_hits / cuts) if cuts else 0.0
+    bottom_share = (bottom_hits / cuts) if cuts else 0.0
+    metrics["persistent_corner_share"] = round(corner_share, 3)
+    metrics["persistent_bottom_share"] = round(bottom_share, 3)
+    if cuts >= VARIETY_HUD_MIN_CUTS and corner_share >= VARIETY_HUD_CUT_SHARE:
+        findings.append(
+            Finding(
+                code="persistent_corner_overlay",
+                severity="warning" if sleep_safe else "critical",
+                message=(
+                    f"the same corner badge/overlay stays locked across {corner_hits}/{cuts} "
+                    "scene cuts. Do not stamp one HUD frame onto every shot."
+                ),
+                extra={"corner_share": corner_share, "cuts": cuts, "tier": tier},
+            )
+        )
+    if cuts >= VARIETY_HUD_MIN_CUTS and bottom_share >= VARIETY_HUD_CUT_SHARE:
+        findings.append(
+            Finding(
+                code="persistent_bottom_bar",
+                severity="warning" if sleep_safe else "critical",
+                message=(
+                    f"the same bottom bar/progress strip stays locked across {bottom_hits}/{cuts} "
+                    "scene cuts. Restyle or drop decorative bars that do not carry verified data."
+                ),
+                extra={"bottom_share": bottom_share, "cuts": cuts, "tier": tier},
+            )
+        )
+
+    metrics["samples"] = len(samples)
+    metrics["identical_limit_sec"] = identical_limit
+    return findings, metrics
+
+
 def write_reports(out_dir: Path, report: dict) -> None:
     (out_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     jitter = report.get("jitter") or {}
     bilingual = report.get("bilingual_srt") or {}
+    variety = report.get("visual_variety") or {}
     lines = [
         f"# Full video QA report",
         "",
@@ -940,6 +1257,23 @@ def write_reports(out_dir: Path, report: dict) -> None:
                 f"- Max start drift: {bilingual.get('max_start_drift_sec')} s",
                 f"- Max end drift: {bilingual.get('max_end_drift_sec')} s",
                 f"- Tolerance: {bilingual.get('tolerance_sec')} s",
+            ]
+        )
+    lines.extend(["", "## Visual variety / anti-template", ""])
+    if not variety or variety.get("enabled") is False:
+        lines.append("Visual variety check skipped.")
+    else:
+        lines.extend(
+            [
+                f"- Channel tier: {variety.get('channel_tier')} ({variety.get('channel_tier_source')})",
+                f"- Sleep-safe mode: {variety.get('sleep_safe')}",
+                f"- Opening solid-color / low-detail duration: {variety.get('opening_flat_sec')} s",
+                f"- Max consecutive identical-frame streak: {variety.get('max_identical_streak_sec')} s",
+                f"- Max flat title-card streak: {variety.get('max_flat_identical_streak_sec')} s",
+                f"- Scene cuts sampled: {variety.get('scene_cuts')}",
+                f"- Persistent corner overlay share: {variety.get('persistent_corner_share')}",
+                f"- Persistent bottom bar share: {variety.get('persistent_bottom_share')}",
+                f"- Reminder: {variety.get('reminder')}",
             ]
         )
     lines.extend(["", "## Background jitter and brightness flicker", ""])
@@ -1016,6 +1350,17 @@ def build_parser() -> argparse.ArgumentParser:
         type=float,
         default=TIMESTAMP_TOLERANCE_SEC,
         help="Max bilingual SRT timestamp drift in seconds (default: 0.05)",
+    )
+    parser.add_argument(
+        "--channel-tier",
+        choices=["A", "B", "C"],
+        default=None,
+        help="Pacing tier for visual-variety checks (default: auto from duration; A is sleep-safe)",
+    )
+    parser.add_argument(
+        "--skip-visual-variety",
+        action="store_true",
+        help="Skip visual variety / anti-template checks",
     )
     return parser
 
@@ -1127,6 +1472,17 @@ def main(argv: list[str] | None = None) -> int:
         )
         findings.extend(jitter_findings)
 
+    variety_metrics: dict = {"enabled": False}
+    if not args.skip_visual_variety and video_streams and duration > 0.2:
+        variety_findings, variety_metrics = analyze_visual_variety(
+            video,
+            duration,
+            out_dir,
+            interval=max(0.4, args.sample_interval),
+            channel_tier=args.channel_tier,
+        )
+        findings.extend(variety_findings)
+
     zh_srt, en_srt = resolve_bilingual_paths(args)
     bilingual_metrics: dict = {"enabled": False}
     if zh_srt and en_srt:
@@ -1163,6 +1519,9 @@ def main(argv: list[str] | None = None) -> int:
         "no_ocr": args.no_ocr,
         "skip_jitter": args.skip_jitter,
         "jitter": jitter_metrics,
+        "channel_tier": args.channel_tier,
+        "skip_visual_variety": args.skip_visual_variety,
+        "visual_variety": variety_metrics,
         "bilingual_srt": bilingual_metrics,
         "findings": [asdict(item) for item in findings],
         "critical_count": len(critical),

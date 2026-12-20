@@ -1,37 +1,56 @@
-# 03 — Visuals and Editing (v2.5)
+# 03 — Visuals and Editing (v2.8)
 
 Third stage. Build picture to the locked `channel_tier` and the mixed soundtrack length.
 
-Follow the channel’s local `IP_BIBLE.md`: locked palette (2 primary + 1 accent), thumbnail layout signature, character/mascot consistency where used, and the modular visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration) assembled inside the rotated blueprint. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
+Follow the channel’s local `IP_BIBLE.md`: locked palette (2 primary + 1 accent), thumbnail layout signature, character/mascot consistency where used, and modular visual bricks assembled inside the rotated blueprint. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
+
+## Creative freedom (“Less Rigid Formula, Better Craft”)
+
+Invent fresh visual storytelling for the genre. Do not freeze every episode onto one cookie-cutter slide kit.
+
+Allowed looks include cinematic historical art, documentary scene reconstructions, custom maps and diagrams, hand-drawn stick-figure humor, and peaceful slow ambient nature for sleep. A data card, split-screen, map, or callout is a tool for one beat. It is not a HUD that stays glued to every cut.
+
+Keep only the true non-negotiable guardrails: zero copyright infringement, zero spend (pair generation with the public `AI-` free-quota skill), smooth anti-flicker motion, expressive narrative voiceover, bilingual `zh-Hant` + `en` CC `.srt` tracks, and self-QA before publishing.
+
+## Hard bans (v2.8 visual QA failures)
+
+These four failures are forbidden on every long-form video and every Short:
+
+1. **Repetitive overlay / HUD template.** Do not stamp one fixed overlay frame — same corner badge, same headline box, same fake decorative chart, same bottom progress bar — across consecutive scenes.
+2. **Solid-color text-swap opening.** Do not open with more than **10 seconds** of plain solid-color title cards or text-swap slides. Real visual storytelling, custom scene art, or documentary imagery must appear **within the first 3 seconds**.
+3. **Fake or decorative charts.** Do not draw a bar, line, map, or timeline unless it plots real verified data from the narration. Style that graphic fresh for the beat. Never reuse one decorative chart as wallpaper.
+4. **Semantically unrelated stock.** Every visual clip or generated scene must directly depict the person, place, object, era, or metaphor being narrated at that moment. Generic filler (for example orchard footage during a media-empire beat) fails.
 
 ## Hybrid visual stack
 
-Use a mix of:
+Use a mix that serves the spoken beat:
 
-- copyright-safe stock (Pexels / Pixabay / Mixkit or equivalent cleared libraries)
-- original graphics, charts, and cards
-- freeze-frames with yellow callout / zoom boxes
+- copyright-safe stock (Pexels / Pixabay / Mixkit or equivalent cleared libraries), only when the clip matches the narration
+- original graphics, verified charts, maps, and cards
+- freeze-frames with callout / zoom boxes when a callout earns the beat
 - short **muted** clips
 - side-by-side comparisons
 - progressive infographics via `matplotlib`, `playwright`, or `manim`
+- custom scene art, reconstructions, stick-figure staging, or ambient nature plates that fit the genre
 
 Dynamic copyrighted inserts stay 1–3 seconds. Never loop them past 6 seconds. Never play official trailers as continuous B-roll.
 
 ## 90/10 rule
 
-Spend AI image-generation budget on:
+Spend scarce generation budget on:
 
 1. the thumbnail
 2. the first 15 seconds
 
-The remaining runtime uses the hybrid stack above. Do not burn the whole generation budget on mid-roll wallpaper.
+The remaining runtime uses the hybrid stack above. Pair any image or video generation with the public `AI-` free-quota skill so the pipeline stays at zero spend. Do not burn the whole generation budget on mid-roll wallpaper.
 
 ## Pacing reminder
 
-- Tier A: slow motion / chapter crossfades; no 2–3s rapid cuts.
-- Tier B: meaningful change every 4–8 seconds.
+- Tier A: slow motion / chapter crossfades; no 2–3s rapid cuts. Intentional calm holds are allowed.
+- Tier B: meaningful change every 4–8 seconds. A verified chart or map may hold while the spoken number builds, then the next picture enters.
 - Tier C and all Shorts: change every 2–4 seconds.
 - Shorts single-shot minimum duration: **1.5–2.0 seconds**. Avoid 0.4–0.8s micro-cuts and sudden framing or zoom jumps on the same image.
+- Layout, type treatment, and shot grammar may vary by genre. Pacing, copyright, anti-jitter, and the four hard bans stay locked.
 
 ## Anti-Flicker & Anti-Jitter Standard
 
@@ -50,7 +69,7 @@ Rules:
 
 Zero preview-vs-full bait-and-switch.
 
-Any 30-second test clip **must** use the exact same rendering pipeline and visual style as the full video. If the preview uses Ken Burns stills, yellow callouts, and card graphics, the full video uses that same stack — not a cheaper substitute look.
+Any 30-second test clip **must** use the exact same rendering pipeline and visual style as the full video. If the preview uses Ken Burns stills, callouts, and card graphics, the full video uses that same stack — not a cheaper substitute look. Style lock keeps the pipeline honest. It does not require the same overlay, headline box, or decorative chart on every cut.
 
 A **new** visual style, effect, transition, or format must also pass the Module 07 30-second preview gate in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md) before a full-length render. Layer 1 of that module still forbids jitter, flicker, repeated footage, and style-lock breaks.
 

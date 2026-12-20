@@ -1,4 +1,4 @@
-# Specialist — Documentary and What-If Explainer (v2.7)
+# Specialist — Documentary and What-If Explainer (v2.8)
 
 Load this module for **Business / Brand documentary long-form**, **Finance case studies**, and **What-If science explainers** (Shorts or long-form).
 
@@ -25,7 +25,7 @@ Run these stages in order. A later stage may not start until the previous stage 
 3. **Outline** — write the 7-act outline below. Rotate Skill 08 blueprint `A/B/C/D` around this spine; do not freeze every episode on one act order.
 4. **Script** — timestamped narration from the research file only. Aim for natural spoken pace. Do not pad with invented quotes or dates.
 5. **Shotlist** — one row per shot, timed from the mixed voiceover, not from guessed offsets. Reuse the knowledge-motion shot-list fields when that specialist is also loaded.
-6. **B-roll / picture** — cleared documents, charts, maps, recreations, and short muted inserts. No looping official trailers.
+6. **B-roll / picture** — cleared documents, verified charts, maps, recreations, and short muted inserts that depict the spoken person, place, object, era, or metaphor. No looping official trailers. No unrelated stock filler. No stamped HUD across cuts.
 7. **Voiceover** — Skill 02 persona read. Mix with [`../../../scripts/mix_audio.py`](../../../scripts/mix_audio.py).
 8. **Assemble** — picture lock, then Skill 04 subtitles. Preview and full video share one pipeline.
 9. **Metadata** — title, description, chapters, thumbnail, dual CC, disclosure check. Skill 06 still owns packaging.
@@ -38,7 +38,7 @@ Use this spine inside the rotated Skill 08 blueprint. Timestamp each act against
 
 | Act | Job | Typical visual |
 | --- | --- | --- |
-| **1. Cold open** | Paradox, number, or unanswered question. No logo sting. | Document crop, chart, or brand artifact |
+| **1. Cold open** | Paradox, number, or unanswered question. No logo sting. Real scene art within 3 seconds. | Document crop, verified chart, reconstruction, or brand artifact |
 | **2. Stakes** | Why this company, market, or decision matters now | Map, timeline, or comparison card |
 | **3. Origin** | The first decision, filing, or constraint | Primary document or dated still |
 | **4. Mechanism** | How the system actually worked | Process card, split-screen, or data brick |

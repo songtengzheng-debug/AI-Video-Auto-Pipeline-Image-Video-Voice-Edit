@@ -122,6 +122,8 @@ Reuse these bricks inside whichever blueprint is active:
 Channel-specific extra bricks:
 ```
 
+v2.8: bricks are tools for one beat. Do not stamp one HUD, headline box, fake chart, or progress bar onto every cut. Genre pictures may be cinematic art, documentary reconstruction, custom maps, stick-figure humor, or ambient nature.
+
 ### No-Repeat Rotation Rule
 
 Never use the same narrative blueprint, hook type, or opening visual rhythm on two consecutive videos. Log the blueprint code (`A` / `B` / `C` / `D`) per video below.

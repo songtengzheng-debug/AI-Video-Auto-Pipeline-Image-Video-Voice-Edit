@@ -1,4 +1,4 @@
-# Specialist — Knowledge Motion and Paper Thumbnail (v2.6)
+# Specialist — Knowledge Motion and Paper Thumbnail (v2.8)
 
 Load this module for **Business / Finance / Current Affairs / Knowledge** channels, including Chinese commentary and brand case studies.
 
@@ -19,7 +19,7 @@ Upstream methods distilled here:
 | Knowledge film with no voiceover, bilingual stacked on-screen lines | This suite keeps Skill 02 narration. Hard-burn **one** primary language. Dual language lives in the two `.srt` tracks. |
 | Caption ≤ 20 CJK characters | Skill 04 stays at CJK ≤ 16 and Latin ≤ 42, single line. |
 | Karaoke word flash / optional captions | Tier B/C and all Shorts still hard-burn the primary language. |
-| Same paper-card template every upload | Visual bricks may repeat. Narrative blueprint, hook type, and opening visual rhythm still rotate (Skill 08). |
+| Same paper-card template every upload | A paper look may stay as channel craft. Do not stamp the same card frame, headline box, or decorative chart onto every cut. Narrative blueprint, hook type, and opening visual rhythm still rotate (Skill 08). |
 | Copy a model channel’s thumbnail wording | Study the pattern. Do not copy titles, art, or handles. Top-20 differentiation still applies. |
 | Integer crop zoom on a paper plate | Forbidden. Use `scripts/render_visuals.py` or float transforms. |
 
@@ -53,8 +53,8 @@ Script breakdown before the table:
 1. Read the whole script.
 2. Split into beats. Keep the script’s own numbering.
 3. One line per beat: what happens, and what the viewer should understand.
-4. Pair each beat with a picture job: document, chart, map, comparison, or host card.
-5. Mark any unverified fact as unverified. Do not put a guessed number on screen.
+4. Pair each beat with a picture job that matches the spoken person, place, object, era, or metaphor: document, verified chart, map, comparison, reconstruction, or host card.
+5. Mark any unverified fact as unverified. Do not put a guessed number on screen. Draw a chart only when it plots verified narration data, and style it fresh for that beat.
 
 ## Visual density and timeline check
 
@@ -130,7 +130,7 @@ Humanize the narration with [`../humanize-writing-zh-en/SKILL.md`](../humanize-w
 
 ## Motion implementation notes
 
-- Prefer original cards, charts, and document recreations over looping B-roll.
+- Prefer original cards, verified charts, and document recreations over looping B-roll. Do not reuse one decorative chart as wallpaper.
 - HTML/SVG/Canvas or the suite CLIs are enough. If a page is captured headlessly, drive frames from absolute time.
 - Keep logos, labels, and factual geometry in editable layers. Generated pixels are atmosphere, not a fake UI.
 - A 16:9 knowledge master still needs Shorts-safe reframing if a vertical cut is published. Load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md) for every Short.
