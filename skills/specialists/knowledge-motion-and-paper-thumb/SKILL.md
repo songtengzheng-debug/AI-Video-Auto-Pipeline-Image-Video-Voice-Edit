@@ -1,4 +1,4 @@
-# Specialist — Knowledge Motion and Paper Thumbnail (v2.8)
+# Specialist — Knowledge Motion and Paper Thumbnail (v3.1)
 
 Load this module for **Business / Finance / Current Affairs / Knowledge** channels, including Chinese commentary and brand case studies.
 
@@ -131,7 +131,8 @@ Humanize the narration with [`../humanize-writing-zh-en/SKILL.md`](../humanize-w
 ## Motion implementation notes
 
 - Prefer original cards, verified charts, and document recreations over looping B-roll. Do not reuse one decorative chart as wallpaper.
-- HTML/SVG/Canvas or the suite CLIs are enough. If a page is captured headlessly, drive frames from absolute time.
+- HTML/SVG/Canvas or the suite CLIs are enough. Render programmatic scenes with [`../../../scripts/render_html_scene.py`](../../../scripts/render_html_scene.py) and drive frames from absolute time.
+- Business Downfalls beats should prefer verified stock/revenue charts, filing cards, and mechanism boards built as original HTML/SVG scenes. History / map knowledge beats should prefer dated route maps and timelines. Survival schematics should prefer step diagrams. World Mysteries beats should prefer place maps and evidence boards. Restyle every scene. Do not reuse one decorative chart or one identical HTML template as wallpaper.
 - Keep logos, labels, and factual geometry in editable layers. Generated pixels are atmosphere, not a fake UI.
 - A 16:9 knowledge master still needs Shorts-safe reframing if a vertical cut is published. Load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md) for every Short.
 

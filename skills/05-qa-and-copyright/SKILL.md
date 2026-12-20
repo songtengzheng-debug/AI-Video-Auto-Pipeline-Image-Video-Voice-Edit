@@ -1,4 +1,4 @@
-# 05 — QA and Copyright (v3.0)
+# 05 — QA and Copyright (v3.1)
 
 Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** an Unlisted/Private YouTube Studio copyright check. This agent is its own QA gatekeeper. Do not wait for an external manager or supervisor bot.
 
@@ -105,6 +105,12 @@ Jitter, flicker, visual-variety, and bilingual SRT metrics are written into `rep
 The script writes `report.json`, `report.md`, and `proof_*.jpg` into `--out`. Exit code **1** means critical failure. Exit code **0** means pass. Hard gate 1 is **PASS** only when `scripts/full_video_qa.py` exits 0 on the finished file from `0:00` to the end.
 
 Also spot-check the proof frames at start, midpoint, and end. Confirm the last spoken line is intact.
+
+v3.1 picture and stem QA beside the automated gate:
+
+- Confirm `bgm_sfx_only.wav` exists beside the master and contains no narration.
+- If the picture used HTML/SVG scenes, confirm they were rendered at 30fps through `scripts/render_html_scene.py` (or the same locked equivalent), with no integer-pixel jitter and no stamped identical template across consecutive scenes.
+- Confirm the subtitle rule is unchanged: single primary-language hard-subs only (Tier A skips hard-subs) plus dual `zh-Hant` and `en` CC files.
 
 v3.0 editorial QA beside the automated gate:
 

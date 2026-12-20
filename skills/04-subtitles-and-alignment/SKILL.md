@@ -1,8 +1,8 @@
-# 04 — Subtitles and Alignment (v2.8)
+# 04 — Subtitles and Alignment (v3.1)
 
 Fourth stage. Align speech, hard-burn the channel primary language when the tier requires it, and emit timestamp-synced Traditional Chinese plus English YouTube CC tracks.
 
-This bilingual subtitle standard applies to **every channel**, **every long-form video**, and **every Short**. v2.8 keeps dual `zh-Hant` + `en` CC `.srt` tracks as a non-negotiable guardrail.
+This bilingual subtitle standard applies to **every channel**, **every long-form video**, and **every Short**. v3.1 keeps dual `zh-Hant` + `en` CC `.srt` tracks as a non-negotiable guardrail. Multi-language audio dubs do **not** change this rule.
 
 ## Bilingual subtitle standard
 
@@ -15,7 +15,9 @@ Two layers stay separate:
    - `<slug>.zh-Hant.srt` — natural idiomatic Traditional Chinese
    - `<slug>.en.srt` — natural idiomatic English
 
-Hard-sub keeps the picture readable in the channel language. Dual CC lets bilingual or international viewers toggle the secondary language, lets YouTube search index both languages, and keeps a clean 1:1 cue grid ready for future YouTube Multi-Language Audio (多音軌).
+Hard-sub keeps the picture readable in the channel language. Dual CC lets bilingual or international viewers toggle the secondary language, lets YouTube search index both languages, and keeps a clean 1:1 cue grid beside v3.1 Multi-Language Audio dubs.
+
+**Subtitle rule (unchanged):** burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A Bible Sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio. Never burn stacked bilingual hard-subs. Foreign-language dubs do not add extra hard-sub languages onto the picture.
 
 ### Hard-sub rules (unchanged)
 

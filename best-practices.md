@@ -1,4 +1,4 @@
-# Best practices (v2.8)
+# Best practices (v3.1)
 
 These standards apply to long-form videos and Shorts. Pull latest `main` at the start of every scheduled run. Route work through `SKILL.md` and `skills/01-*` → `skills/06-*`. Apply [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) before any creative change beyond the starter template. Apply [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. Load the matching specialists from the Channel Archetype table in [`SKILL.md`](./SKILL.md). Each agent is its own QA gatekeeper and publisher.
 
@@ -21,14 +21,16 @@ Shorts also load [`skills/specialists/shorts-hooks-and-muse-os/SKILL.md`](./skil
 ## 3. Voice and mix
 
 - Use expressive narrative TTS (`edge-tts` or `kokoro-tts`). Avoid flat robotic reading.
-- Mix with `scripts/mix_audio.py`: `sidechaincompress` ducking + two-pass `loudnorm`.
+- Mix with `scripts/mix_audio.py`: `sidechaincompress` ducking + two-pass `loudnorm`. Always pass `--bed-out bgm_sfx_only.wav`.
 - Target **−14 to −18 LUFS** (script default **−16**).
 - BGM must be copyright-free / commercially usable. Never use original movie or trailer music.
 - Mute original clip audio by default. Exception: 2–3 seconds of punchline/meme audio, at most 1–2 times, then return to narration.
+- Archive `bgm_sfx_only.wav` (music + SFX, no narration) beside every master so a later foreign-language dub can be mixed without vocal bleed.
+- Winning videos upgrade the top 2–3 foreign languages with free `edge-tts` / `kokoro-tts` mixed through `scripts/mix_dub.py`. Paid dubbing SaaS is forbidden.
 
 ## 4. Hybrid visuals, style lock, and anti-jitter motion
 
-Combine copyright-safe stock that matches the spoken beat, graphics, freeze-frame callouts, short muted clips, side-by-side comparisons, and infographics from `scripts/render_visuals.py` (`kenburns`, `static`/`hold`, `callout`, `sidebyside`, `card`, `concat`). Invent genre-true pictures: cinematic historical art, documentary reconstructions, custom maps, stick-figure humor, or ambient nature for sleep.
+Combine copyright-safe stock that matches the spoken beat, graphics, freeze-frame callouts, short muted clips, side-by-side comparisons, infographics from `scripts/render_visuals.py` (`kenburns`, `static`/`hold`, `callout`, `sidebyside`, `card`, `concat`), and original HTML/SVG/GSAP/Canvas scenes from `scripts/render_html_scene.py`. Invent genre-true pictures: cinematic historical art, documentary reconstructions, custom maps, stick-figure humor, survival schematics, or ambient nature for sleep. Tier B Stickman, Business Downfalls, History Maps/Timelines, Survival Schematics, and World Mysteries should use programmatic scenes on diagram beats. Tier A Bible Sleep keeps painterly / ambient visuals. Restyle every HTML scene. Do not stamp one identical template.
 
 v2.8 hard bans:
 
@@ -56,7 +58,7 @@ Anti-Flicker & Anti-Jitter Standard:
 - Keep both `<slug>.zh-Hant.srt` and `<slug>.en.srt` for every long-form video and every Short with speech. Cue counts must match 1:1. Translations stay natural and idiomatic.
 - Validate the pair with `scripts/check_bilingual_srt.py` and also pass `--zh-srt --en-srt` to `scripts/full_video_qa.py`. Both must return PASS.
 - Tier A skips burned-in subtitles by default, and still keeps both CC tracks when speech is present.
-- Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks so viewers in either language can toggle captions cleanly.
+- Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks so viewers in either language can toggle captions cleanly. v3.1 dubs do not change this rule.
 - Shorts / 9:16: override ASS margins before burn-in so the single-line hard-sub clears the YouTube Shorts title/description bar, right-side action rail, and CC overlay. See [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md).
 
 ## 6. Full-length QA and the four hard gates
@@ -79,7 +81,7 @@ Then run `scripts/check_bilingual_srt.py` as its own PASS gate. Upload **Unliste
 
 ## 7. Packaging, T-1 scheduled publish, and cadence
 
-Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, indexes both languages in search, and prepares 1:1 files for future Multi-Language Audio (多音軌).
+Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, and indexes both languages in search. Also enable free YouTube Auto-Dubbing for every language Studio offers, keep review-before-publish off or fast-checked, and add localized titles/descriptions for the top target markets.
 
 Keep visibility Unlisted or Private until all 4 hard gates PASS on T-1. Then schedule yourself for the next-day prime-time slot and post one line: `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)` or the matching `Scheduled Short:` line. Use `Published Long:` / `Published Short:` only if published immediately.
 

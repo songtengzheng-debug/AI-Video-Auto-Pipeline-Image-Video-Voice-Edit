@@ -4,7 +4,7 @@ Copy this file once into the channel’s own local workspace as `IP_BIBLE.md`. F
 
 Suite rule: [`../skills/08-personal-ip-and-anti-template/SKILL.md`](../skills/08-personal-ip-and-anti-template/SKILL.md)
 
-Architecture: **20% Fixed IP Core + 80% Modular Lego Rotation**. v3.0 also requires 5–10 title sentence patterns, 2–3 thumbnail compositions, a story-skeleton ledger, and a weekly last-20 portfolio audit because YouTube YPP review evaluates the entire channel.
+Architecture: **20% Fixed IP Core + 80% Modular Lego Rotation**. v3.0 also requires 5–10 title sentence patterns, 2–3 thumbnail compositions, a story-skeleton ledger, and a weekly last-20 portfolio audit because YouTube YPP review evaluates the entire channel. v3.1 also records free Auto-Dubbing target markets, archived `bgm_sfx_only.wav` stems, and whether a beat used programmatic HTML/SVG animation.
 
 ---
 
@@ -119,6 +119,7 @@ Reuse these bricks inside whichever blueprint is active:
 - split-screen compare
 - map / timeline
 - primary clip / illustration
+- programmatic HTML / SVG scene (map, chart, timeline, schematic, stick-figure acting)
 Channel-specific extra bricks:
 ```
 
@@ -224,6 +225,14 @@ Altered / synthetic content disclosure:
   Studio box checked if yes; “not required” recorded if no
   Decision reason:
   Stylized animation, stick figures, text/data cards, and clearly stylized illustrations do not require over-checking
+
+v3.1 dubbing and picture:
+  Auto-Dubbing enabled for every Studio-offered language? yes | no | ineligible
+  Review-before-publish off or fast-checked? yes | no
+  Localized titles/descriptions added for top target markets:
+  bgm_sfx_only.wav archived? yes | no
+  Top-3 custom dub languages (after publish, if winning):
+  Programmatic HTML/SVG scenes used? yes | no | Tier A ambient only
 ```
 
 ---

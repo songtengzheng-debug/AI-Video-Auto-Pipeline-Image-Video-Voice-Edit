@@ -1,4 +1,4 @@
-# 06 — Packaging and Upload (v3.0)
+# 06 — Packaging and Upload (v3.1)
 
 Final stage. Package a QA-cleared master. Do not publish or schedule through an unresolved copyright check or a missing bilingual CC track. This agent finishes packaging on T-1 and schedules itself after all 4 hard gates PASS. Do not wait for an external manager, supervisor bot, or human approval.
 
@@ -63,7 +63,7 @@ Set studio defaults to match the channel language.
 - Chinese channels: the matching Traditional Chinese region and **Chinese (Traditional)** language pair
 - Other languages: the matching primary region and language pair for that channel
 
-Apply the channel primary language to title, description, and default audio language. Captions still include **both** `zh-Hant` and `en`.
+Apply the channel primary language to title, description, and default audio language. Captions still include **both** `zh-Hant` and `en`. After upload, add localized titles and descriptions for the top target markets in YouTube Studio → Languages.
 
 ## T-1 Pre-Produce & Scheduled Publishing Rule (v2.9)
 
@@ -158,7 +158,31 @@ Why both tracks are mandatory:
 - The primary language stays visible on screen for the channel audience.
 - International or bilingual viewers can toggle YouTube CC to the secondary language at any time.
 - YouTube search indexes both languages accurately.
-- Clean 1:1 bilingual `.srt` files prepare the workflow for future YouTube Multi-Language Audio (多音軌).
+- Clean 1:1 bilingual `.srt` files sit beside v3.1 Multi-Language Audio dubs. They do not replace Auto-Dubbing or custom audio tracks.
+
+## Free Auto-Dubbing and custom audio tracks (v3.1)
+
+Keep this step at $0. Use YouTube Studio Auto-Dubbing and, later, free TTS dubs. Paid dubbing SaaS is forbidden.
+
+On every eligible upload:
+
+1. Confirm the channel has YouTube Studio **Auto-Dubbing** enabled.
+2. Confirm the video’s original language is set correctly.
+3. Leave **Manually review dubs before publishing** off, or fast-check only, so dubs publish with the video.
+4. Enable every language Studio currently offers for that primary language. Confirm the live list on the video’s Languages page.
+5. Add localized titles and descriptions for the top target markets.
+6. Keep the subtitle rule unchanged: single primary-language hard-subs (Tier A skips hard-subs) plus both `zh-Hant` and `en` CC tracks.
+
+Videos longer than 120 minutes, speech-free beds, or copyright-claimed masters may be ineligible for Auto-Dubbing. Dual CC still ships.
+
+After publish, if the video outperforms the channel average or Studio shows strong foreign-language watch time, run the Top-3 upgrade loop from Skill 02:
+
+1. Mix the free TTS dub onto `bgm_sfx_only.wav` with `scripts/mix_dub.py`.
+2. In YouTube Studio → Languages, open the video.
+3. If an automatic dub already exists for that language, delete it.
+4. Add the language if needed, then upload the custom audio-only track. The file must be roughly the same length as the video.
+5. Fast-check playback in the player’s audio-track menu.
+6. Leave free auto-dubs in place for every other supported language.
 
 Do not upload only the primary-language track. Do not upload a secondary track whose cue count or timestamps drifted from the primary file.
 
@@ -184,6 +208,6 @@ A scheduled or published video does not authorize a public Community Post, reply
 
 ## Done
 
-The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the last-10 title pattern check is done, the title pattern code and blueprint code are logged, the thumbnail composition is rotated, the 30-second promise payoff is confirmed, any required sensitive-topic disclaimer is in the description, the Altered / Synthetic disclosure check is recorded with the decision reason, packaging defaults are set, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted. Community Posts, comment replies, and comment pins stay draft-only until the owner gives explicit approval.
+The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the last-10 title pattern check is done, the title pattern code and blueprint code are logged, the thumbnail composition is rotated, the 30-second promise payoff is confirmed, any required sensitive-topic disclaimer is in the description, the Altered / Synthetic disclosure check is recorded with the decision reason, packaging defaults are set, free Auto-Dubbing is enabled for every language Studio offers, localized titles/descriptions are added for the top target markets, `bgm_sfx_only.wav` is archived, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted. Community Posts, comment replies, and comment pins stay draft-only until the owner gives explicit approval. The Top-3 custom dub upgrade may run after publish when analytics justify it.
 
 If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
