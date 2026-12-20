@@ -125,7 +125,7 @@ When the channel has long-form, activate all three together:
 
 1. In YouTube Studio, attach the same-topic long-form video with the official **Related video** feature.
 2. In the last 5 seconds, name **one** specific long-form video and match the on-screen text. The callout is “watch the full version”, not “subscribe”.
-3. Pin a comment with the link plus one specific thing only the long version has.
+3. Pin a comment with the link plus one specific thing only the long version has. Rule 8 allows this pin without waiting for owner approval. Any reply to a viewer still waits for explicit owner approval.
 
 If no same-topic long-form video exists, either make the long-form video first, or accept that this Short only earns reach.
 
