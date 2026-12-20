@@ -1,8 +1,8 @@
-# Master Orchestrator Skill (v3.0)
+# Master Orchestrator Skill (v3.1)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap.
 
-v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. v2.9 adds the **T-1 Pre-Produce & YouTube Studio Scheduled Publishing** workflow: finish, upload Unlisted/Private, and pass all 4 hard QA gates the day before the target publish date, then schedule the prime-time slot. v3.0 adds **Channel-Wide YPP Monetization Compliance Guardrails** because YouTube evaluates the **entire channel**, not one video. Specialists add craft. They never replace Core `01`–`08`.
+v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. v2.9 adds the **T-1 Pre-Produce & YouTube Studio Scheduled Publishing** workflow: finish, upload Unlisted/Private, and pass all 4 hard QA gates the day before the target publish date, then schedule the prime-time slot. v3.0 adds **Channel-Wide YPP Monetization Compliance Guardrails** because YouTube evaluates the **entire channel**, not one video. v3.1 adds **free Multi-Language Audio Dubbing** and a **$0 Programmatic Code Animation Engine**. Specialists add craft. They never replace Core `01`–`08`.
 
 ## Channel Archetype → Exact Skill Extraction Table
 
@@ -37,7 +37,7 @@ If a channel matches more than one row, load the union of those specialists. Cor
 
 Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass on T-1, then schedule the next-day prime-time slot.
 
-The suite is **1 Master Skill + 8 modular Core sub-skills + 8 specialist modules + 5 Python CLI scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each channel instantiates that template once in its own local workspace as `IP_BIBLE.md`.
+The suite is **1 Master Skill + 8 modular Core sub-skills + 8 specialist modules + 7 Python CLI scripts + 2 templates** ([`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) and [`templates/html_scene.template.html`](./templates/html_scene.template.html)). Each channel instantiates the IP Bible once in its own local workspace as `IP_BIBLE.md`.
 
 ## Iron Rule (No Regression)
 
@@ -79,6 +79,8 @@ v2.8 visual gates sit beside those checks: no stamped HUD/overlay across consecu
 v2.9 delivery gates sit beside those checks: T-1 pre-produce, Unlisted/Private upload, all 4 hard gates PASS the day before the target publish date, then YouTube Studio **Scheduled (`排程`)** for the next-day prime-time slot.
 
 v3.0 channel-wide YPP gates sit beside those checks: title-pattern rotation against the last 10 uploads, story-skeleton de-duplication against the last 20 videos, blueprint cap of at most 2 appearances in the last 4 videos, thumbnail composition rotation, 30-second promise payoff, scripture authenticity on Tier A sleep / spiritual channels, sensitive-topic disclaimers, the photorealistic AI reenactment disclosure decision with a logged reason, and draft-only Community Posts / comment replies / pins that wait for explicit owner approval.
+
+v3.1 dubbing and picture gates sit beside those checks: free YouTube Auto-Dubbing enabled for every language Studio offers on that video, `bgm_sfx_only.wav` archived beside the master, localized titles/descriptions for the top target markets, and original HTML/SVG/GSAP or Canvas scenes rendered through [`scripts/render_html_scene.py`](./scripts/render_html_scene.py) whenever the beat needs programmatic picture craft. The four hard gates stay unchanged. The subtitle rule stays unchanged.
 
 Right after scheduling, post this one-line confirmation in chat:
 
@@ -150,6 +152,73 @@ Channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scene
 
 **HARD GATE:** Every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly on the channel without the owner’s explicit go-ahead.
 
+## v3.1 Multi-Language Audio Dubbing
+
+Keep the pipeline at **$0**. Use YouTube Studio’s free Auto-Dubbing plus free TTS. Paid dubbing SaaS, Sollo, Skool, and any other paid promo tool are forbidden.
+
+### Free all-supported-languages standard
+
+Every channel turns on YouTube Studio’s free built-in **Auto-Dubbing** for **every language Studio currently offers** for that video’s primary language. English primaries currently receive the widest set (including Spanish, Portuguese, Hindi, Japanese, Korean, German, French, Italian, Indonesian, Arabic, Polish, and other Studio-listed languages). Other primaries receive whatever Studio lists for that source language. Always confirm the live list on the video’s Languages page; do not invent a language Studio does not offer.
+
+- Enable Auto-Dubbing in Studio Advanced settings if the channel does not already have it.
+- Keep **Manually review dubs before publishing** off, or fast-check only, so dubs go live smoothly with the scheduled video.
+- Set the video’s original language correctly. A wrong source language produces mistranslated dubs.
+- Add localized titles and descriptions for the top target markets in Studio → Languages.
+- Videos longer than 120 minutes, speech-free beds, or copyright-claimed masters may be ineligible. Dual `zh-Hant` + `en` CC still ships on those videos.
+
+### Audio stem separation discipline
+
+Always render and archive a clean `bgm_sfx_only.wav` (music + SFX without narration) alongside the final video:
+
+```bash
+python3 scripts/mix_audio.py \
+  --narration narration.wav \
+  --bgm bed.wav \
+  --bed-out bgm_sfx_only.wav \
+  --out mix.wav \
+  --lufs -16
+```
+
+When a winning video later needs a custom foreign-language dub, mix the new narration onto that stem. Never dub over a finished mix that still contains the primary-language voice.
+
+### Top-3 high-RPM free AI dub upgrade loop
+
+For any video that outperforms the channel average, or that shows strong foreign-language watch time in YouTube Studio:
+
+1. Pick the **top 2–3 highest-RPM / highest-watch-time foreign languages**.
+2. Translate the locked script naturally into each language. Keep names, numbers, and claims faithful.
+3. Generate a verified free TTS take with `edge-tts` or local `kokoro-tts`. Match persona and pacing. Reject a flat or rushed read.
+4. Mix with [`scripts/mix_dub.py`](./scripts/mix_dub.py) onto `bgm_sfx_only.wav`. Use `--match-pacing` only inside the 0.90–1.10 window. If the take cannot fit, rewrite or re-TTS.
+5. Listen for leftover primary-language vocal bleed, clipped tails, and duration drift.
+6. In YouTube Studio → Languages, delete the automatic dub for that language if one exists, then upload the custom audio track. The file must be roughly the same length as the video.
+7. Fast-check the published track. Keep the free auto-dubs on every other supported language.
+
+### Subtitle rule (unchanged)
+
+**ONLY** single primary-language hard-subs burned onto the video (Tier A Bible Sleep skips hard-subs) + dual `zh-Hant` and `en` `.srt` CC tracks uploaded in YouTube Studio. Never stacked bilingual hard-subs.
+
+## v3.1 Free Programmatic Code Animation Engine
+
+To make every channel’s visuals genuinely original at $0, **Programmatic Code Animation** is a first-class visual tool alongside custom illustrations.
+
+- Write self-contained **HTML + CSS + SVG + GSAP / Canvas** scenes: animated timelines, interactive-looking maps, brand-downfall stock/revenue charts, historical troop/route maps, survival schematics, animated 2D stick-figure acting and expressions, and clean kinetic callouts.
+- Render deterministically with [`scripts/render_html_scene.py`](./scripts/render_html_scene.py): headless Chromium / Playwright + FFmpeg, **30fps**, **1920x1080** long-form, **1080x1920** Shorts. Drive every frame from absolute time. Keep vector edges crisp, with zero flicker and zero jitter.
+- Start from [`templates/html_scene.template.html`](./templates/html_scene.template.html), then restyle the scene for the spoken beat. Modular components may be reused. Identical repetitive templates may not.
+- Charts, maps, and timelines still plot verified narration data only.
+
+How each tier uses it:
+
+| Channel / tier | Programmatic animation use |
+| --- | --- |
+| **Tier B Stickman / science explainer** | SVG stick-figure acting, expressions, props, and diagram pops |
+| **Business Downfalls** | Verified stock/revenue charts, filing cards, before/after mechanism boards |
+| **History Maps / Timelines** | Troop routes, dated maps, turning-point timelines |
+| **Survival Schematics** | Step diagrams, kit layouts, process boards |
+| **World Mysteries** | Place maps, evidence boards, kinetic callouts |
+| **Tier A Bible Sleep** | Keep serene painterly / ambient visuals. Do not import kinetic HTML explainers into sleep longs |
+
+Paid promo / SaaS animation or dubbing tools stay forbidden. Remotion remains optional and is not unrestricted MIT; prefer HTML/SVG + GSAP or the suite CLIs.
+
 ## Self-Scheduling and Built-In Safety Valve
 
 Each agent maintains its own recurring production schedule and self-audit loop. Do not wait for external nudging.
@@ -171,7 +240,7 @@ Do not force 1 long video per day across every genre. Ultra-long sleep uploads s
 
 ## Two-Layer Creative Rule
 
-- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, the Unlisted/Private self-QA gate, the v2.9 T-1 scheduled-publish path, and the v3.0 channel-wide YPP guardrails. No experiment may violate Layer 1.
+- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, the Unlisted/Private self-QA gate, the v2.9 T-1 scheduled-publish path, the v3.0 channel-wide YPP guardrails, the v3.1 free Auto-Dubbing + stem archive rule, and the v3.1 programmatic animation anti-jitter floor. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
 Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, the four monetization guardrails stay mandatory, and the v3.0 channel-wide YPP rules stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, reuse the previous video’s blueprint, or ship a cloned title formula, recycled story skeleton, stamped thumbnail grid, or unpaid 30-second promise.
@@ -238,10 +307,10 @@ Keep only the true non-negotiable guardrails:
 Write a standalone script. Shorts are never lazily clipped from a long video. Before drafting, confirm the local `IP_BIBLE.md`, pick a rotated blueprint `A/B/C/D` that respects the last-4 cap, write the Pre-Script 3 Non-Generic Seeds, and write the 1-sentence story skeleton. Compare that skeleton against the channel’s last 20 videos and re-angle if it is the same beat with a swapped location, brand, or historical figure. After drafting, run the matching humanize specialist section, then pass the Line-Out Test (劃線測試 ≥ 30% uniqueness). Confirm every title/thumbnail promise is paid off within the first 30 seconds. On Tier A sleep / spiritual channels, cite real scripture with book/chapter. On war, crime/law, finance, or health/psychology topics, keep 2-source verification and never give medical, legal, or financial advice. Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, `blueprint`, and `segments[]`. If the hook or structure is an experiment, open a Module 07 log first. Do not start voice generation until Module 08 script gates pass.
 
 ### 02 — Voice and audio
-Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the locked host persona, never a generic AI-assistant read. Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default. Keep the channel’s 1-second sonic signature copyright-free.
+Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the locked host persona, never a generic AI-assistant read. Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default. Keep the channel’s 1-second sonic signature copyright-free. Always pass `--bed-out bgm_sfx_only.wav` and archive that stem with the master.
 
 ### 03 — Visuals and editing
-Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Invent genre-true pictures. Do not stamp one overlay template across cuts. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py), or with a specialist HTML/SVG path that still obeys the anti-jitter standard. Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard and the v2.8 hard bans. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render. Pair generation with the public `AI-` free-quota skill so the pipeline stays at zero spend.
+Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Invent genre-true pictures. Do not stamp one overlay template across cuts. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py), or with [`scripts/render_html_scene.py`](./scripts/render_html_scene.py) for HTML/SVG/GSAP/Canvas scenes that still obey the anti-jitter standard. Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard and the v2.8 hard bans. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render. Pair generation with the public `AI-` free-quota skill so the pipeline stays at zero spend.
 
 ### 04 — Subtitles and alignment
 Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. For Tier B and Tier C, including all Shorts, hard-burn ONLY the channel’s single **primary language** as clean single-line hard-subs after picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Tier A sleep skips hard-subs by default. Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio so viewers in either language can toggle captions cleanly.
@@ -254,7 +323,7 @@ Every long-form video and every Short with speech must also keep two timestamp-s
 Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate, the visual-variety / anti-template check, `--channel-tier`, and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop. Shorts also need the safe-zone contact-sheet check from the specialist module.
 
 ### 06 — Packaging and upload
-Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Rotate one of the channel’s 2–3 thumbnail compositions. Before locking a title, inspect the top ~20 YouTube results for the main keyword, differentiate the angle, and check the channel’s last 10 uploaded titles so the same fill-in-the-blank formula is not reused with only a swapped noun or number. Log the blueprint code and title pattern code in the local ledger. Add a description disclaimer whenever covering finance, legal/crime, or health/psychology. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check, including photorealistic AI reenactments of real events or people, and log the decision reason. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Finish this stage on T-1. After all 4 hard gates PASS, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot and post the one-line scheduled-link confirmation. Use immediate **Public** only for an explicitly requested same-day catch-up. If preparing a Community Post, comment reply, or pinned comment, draft it and wait for the owner’s explicit approval before any public action.
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Rotate one of the channel’s 2–3 thumbnail compositions. Before locking a title, inspect the top ~20 YouTube results for the main keyword, differentiate the angle, and check the channel’s last 10 uploaded titles so the same fill-in-the-blank formula is not reused with only a swapped noun or number. Log the blueprint code and title pattern code in the local ledger. Add a description disclaimer whenever covering finance, legal/crime, or health/psychology. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check, including photorealistic AI reenactments of real events or people, and log the decision reason. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Turn on free Auto-Dubbing for every language Studio offers, keep review-before-publish off or fast-checked, and add localized titles/descriptions for the top target markets. Finish this stage on T-1. After all 4 hard gates PASS, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot and post the one-line scheduled-link confirmation. Use immediate **Public** only for an explicitly requested same-day catch-up. If preparing a Community Post, comment reply, or pinned comment, draft it and wait for the owner’s explicit approval before any public action. After publish, run the Top-3 high-RPM dub upgrade loop when a video outperforms or shows strong foreign watch time.
 
 ### 07 — Creative evolution
 Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. If 2 consecutive long videos underperform, run the Module 07 packaging audit from the safety valve. See Module 07 for the experiment log.
@@ -266,10 +335,13 @@ Consult Module 08 on every video. Keep the 20% fingerprint locked, rotate the 80
 
 ```bash
 pip install -r scripts/requirements.txt
+python3 -m playwright install chromium
 
-python3 scripts/mix_audio.py --narration narration.wav --bgm bgm.wav --out mix.wav --lufs -16
+python3 scripts/mix_audio.py --narration narration.wav --bgm bgm.wav --bed-out bgm_sfx_only.wav --out mix.wav --lufs -16
+python3 scripts/mix_dub.py --narration dub.es.wav --bed bgm_sfx_only.wav --out mix.es.wav --match-pacing --lufs -16
 python3 scripts/render_visuals.py kenburns --image still.jpg --out kb.mp4 --duration 4 --aspect 16:9
 python3 scripts/render_visuals.py static --image still.jpg --out hold.mp4 --duration 2 --aspect 16:9
+python3 scripts/render_html_scene.py --html templates/html_scene.template.html --out scene.mp4 --duration 4 --aspect 16:9
 python3 scripts/align_and_burn_subs.py --from-cues cues.json --video silent.mp4 --ass subs.ass --srt my-video.en.srt --out burned.mp4 --language en
 python3 scripts/check_bilingual_srt.py --zh-srt my-video.zh-Hant.srt --en-srt my-video.en.srt
 python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en --channel-tier B --zh-srt my-video.zh-Hant.srt --en-srt my-video.en.srt
@@ -289,7 +361,10 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 - No stamped HUD/overlay across consecutive scenes; real scene art within the first 3 seconds; no >10s solid-color text-swap opening.
 - Charts, maps, and timelines plot verified narration data only; every clip matches the spoken person, place, object, era, or metaphor.
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
-- Zero spend: generation paired with the public `AI-` free-quota skill.
+- Zero spend: generation paired with the public `AI-` free-quota skill. No paid promo/SaaS tools (Sollo, Skool, paid dubbing SaaS).
+- Free YouTube Auto-Dubbing enabled for every language Studio offers on that video; review-before-publish off or fast-checked; localized titles/descriptions for the top target markets.
+- Clean `bgm_sfx_only.wav` archived beside the master. Winning videos upgrade the top 2–3 foreign languages with a free TTS dub mixed onto that stem.
+- Programmatic HTML/SVG/GSAP/Canvas scenes, when used, rendered at 30fps through `scripts/render_html_scene.py` and restyled for the spoken beat. Tier A Bible Sleep keeps painterly / ambient visuals.
 - Shorts hard-subs sit inside the 9:16 safe box (bottom 672 px, right 192 px, top 288 px, left 48 px on 1080×1920).
 - Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio. Never stacked bilingual hard-subs; burn only the single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs).
 - Copyright-safe picture and music; original clip audio muted by default.

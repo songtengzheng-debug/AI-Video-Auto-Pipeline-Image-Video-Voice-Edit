@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML scene starter</title>
+  <style>
+    :root {
+      --bg: #10161f;
+      --ink: #f4efe4;
+      --accent: #e2b15a;
+      --muted: #8ea0b5;
+    }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .label {
+      fill: var(--ink);
+      font-size: 42px;
+      font-weight: 700;
+    }
+    .caption {
+      fill: var(--muted);
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+      <rect width="1920" height="1080" fill="#10161f" />
+      <path id="route" d="M220 760 C 520 720, 760 420, 1120 460 S 1580 620, 1700 300"
+            fill="none" stroke="#8ea0b5" stroke-width="8" stroke-linecap="round" />
+      <circle id="marker" cx="220" cy="760" r="18" fill="#e2b15a" />
+      <text class="label" x="160" y="160">Replace this beat</text>
+      <text class="caption" x="160" y="220">One verified fact, one original scene</text>
+    </svg>
+  </div>
+  <script>
+    // Deterministic clock required by scripts/render_html_scene.py.
+    // Drive every visual from absolute time t. Do not accumulate rAF deltas.
+    window.SCENE_DURATION = 4;
+
+    const route = document.getElementById("route");
+    const marker = document.getElementById("marker");
+    const length = route.getTotalLength();
+
+    function easeInOut(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    window.seekToTime = function seekToTime(t) {
+      const clamped = Math.max(0, Math.min(window.SCENE_DURATION, t));
+      const u = easeInOut(clamped / window.SCENE_DURATION);
+      const point = route.getPointAtLength(length * u);
+      marker.setAttribute("cx", point.x.toFixed(3));
+      marker.setAttribute("cy", point.y.toFixed(3));
+    };
+
+    window.seekToTime(0);
+  </script>
+</body>
+</html>

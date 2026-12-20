@@ -1,4 +1,4 @@
-# Delivery and publish checklist (v3.0)
+# Delivery and publish checklist (v3.1)
 
 Every long-form video and every Short must pass every item before Scheduled (`排程`) or Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher. Finish production, Unlisted/Private upload, and all 4 hard gates on T-1, the day before the target publish date.
 
@@ -30,6 +30,8 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 - [ ] BGM is copyright-free. No original movie/trailer music.
 - [ ] Original clip audio muted, except at most 1–2 punchline/meme moments of 2–3 seconds.
 - [ ] Narration tails keep ≥ 0.3s; last line is not cut by `-shortest` or a fade-out.
+- [ ] `scripts/mix_audio.py` was run with `--bed-out bgm_sfx_only.wav`. The archived stem is music + SFX only, with no narration.
+- [ ] Pipeline stayed at $0. No paid dubbing SaaS, Sollo, Skool, or other paid promo tools.
 
 ## Picture
 
@@ -38,7 +40,9 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 - [ ] No stamped HUD/overlay across consecutive scenes (same corner badge, headline box, fake decorative chart, or bottom progress bar).
 - [ ] Every chart, map, or timeline plots verified narration data and is styled for that beat. No fake decorative graphs.
 - [ ] Every clip or generated scene depicts the person, place, object, era, or metaphor being narrated right then.
-- [ ] Visuals rendered with the locked pipeline (`scripts/render_visuals.py` or the same equivalent path used for the 30s test).
+- [ ] Visuals rendered with the locked pipeline (`scripts/render_visuals.py`, `scripts/render_html_scene.py`, or the same equivalent path used for the 30s test).
+- [ ] HTML/SVG/GSAP/Canvas scenes, when used, expose `seekToTime`/`render`, render at 30fps, and use 1920x1080 or 1080x1920. Scenes are restyled for the spoken beat. No identical HTML template stamped across consecutive scenes.
+- [ ] Tier A Bible Sleep kept serene painterly / ambient visuals. Kinetic HTML explainers were not imported into sleep longs.
 - [ ] Ken Burns uses 6x–8x supersampled `zoompan` or Pillow float-box `LANCZOS`. No raw-resolution `zoompan` and no integer `crop()` pan/zoom.
 - [ ] Static / hold used when stillness beats motion.
 - [ ] 30-second test clip and full video share the exact same rendering pipeline and visual style.
@@ -90,6 +94,8 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 - [ ] Description includes a clear disclaimer whenever the video covers finance, legal/crime, or health/psychology.
 - [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Documentary, true-crime, historical, or business videos with photorealistic AI reenactments of real events or people explicitly evaluated the box and logged the decision reason. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
+- [ ] Free YouTube Auto-Dubbing enabled for every language Studio currently offers for this video’s primary language. Review-before-publish left off or fast-checked. Localized titles/descriptions added for the top target markets.
+- [ ] Subtitle rule unchanged: ONLY single primary-language hard-subs (Tier A Bible Sleep skips hard-subs) plus dual `zh-Hant` and `en` `.srt` CC tracks. No stacked bilingual hard-subs.
 - [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics. T-1 pre-produce plus next-day Scheduled (`排程`) prime-time slot kept.
 - [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, failed last-10 title pattern check, missing blueprint or title-pattern log, missing required sensitive-topic disclaimer, or unchecked required disclosure means no Scheduled or Public publish.
 - [ ] Rule 8: any Community Post (poll, behind-the-scenes topic teaser, scripture/question prompt), comment reply, or pinned comment was drafted from genuine channel material and real viewer comments only. No fake or fabricated comments.

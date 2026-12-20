@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v3.0)
+# YouTube Production Skill Suite (v3.1)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-20 (v3.0)
+> Last updated: 2026-12-20 (v3.1)
 
 ## Iron Rule (No Regression)
 
@@ -12,9 +12,9 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v3.0 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/) and applies the channel-wide YPP compliance guardrails.
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v3.1 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/), applies the channel-wide YPP compliance guardrails, turns on free YouTube Auto-Dubbing, and uses programmatic HTML/SVG animation wherever the beat needs original picture craft.
 
-The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
+The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 7 CLI Scripts + 2 templates** ([`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) and [`templates/html_scene.template.html`](./templates/html_scene.template.html)). Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
 
 ## Channel routing (read this first)
 
@@ -29,6 +29,15 @@ Always load Core `01`–`08`. Then pick specialists by archetype:
 | New Turnkey Channel Setup | `turnkey-channel-pipelines` + the matching niche specialists |
 
 The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v3.1
+
+v3.1 keeps every v3.0 YPP rule, the T-1 scheduled-publish path, the four hard QA gates, zero copyright, and zero spend. It adds two production upgrades that stay inside the free stack.
+
+- **Multi-Language Audio Dubbing (free all-supported-languages standard + Top-3 high-RPM upgrade loop).** Every channel turns on YouTube Studio’s free built-in Auto-Dubbing for every language Studio currently offers for that video’s primary language. Keep **review before publish** off, or fast-check only, so dubs go live with the video. Add localized titles and descriptions for the top target markets. Always archive a clean `bgm_sfx_only.wav` (music + SFX, no narration) beside the final video via [`scripts/mix_audio.py --bed-out`](./scripts/mix_audio.py). When a video beats the channel average, or Studio shows strong foreign-language watch time, replace YouTube’s automatic dub on the **top 2–3 highest-RPM / highest-watch-time foreign languages** with a verified, pacing-matched free TTS dub (`edge-tts` or local `kokoro-tts`) mixed onto that stem with [`scripts/mix_dub.py`](./scripts/mix_dub.py) and uploaded in YouTube Studio → Languages / Audio tracks. If an auto-dub already exists for that language, delete it first, then upload the custom track.
+- **Subtitle rule unchanged.** Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A Bible Sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio. Never burn stacked bilingual hard-subs.
+- **Free Programmatic Code Animation Engine.** Original HTML + CSS + SVG + GSAP / Canvas scenes are now a first-class visual tool beside custom illustrations. Render them deterministically with [`scripts/render_html_scene.py`](./scripts/render_html_scene.py) (headless Chromium / Playwright + FFmpeg, 30fps, `1920x1080` long-form, `1080x1920` Shorts). Start from [`templates/html_scene.template.html`](./templates/html_scene.template.html) and restyle every scene for the spoken beat. Tier B Stickman, Business Downfalls, History Maps/Timelines, Survival Schematics, and World Mysteries use this engine heavily. Tier A Bible Sleep keeps serene painterly / ambient visuals.
+- **$0 stack only.** Paid promo / SaaS tools are forbidden, including Sollo, Skool, and paid dubbing SaaS. Voice stays on `edge-tts` or `kokoro-tts`. Picture stays on the suite CLIs, HTML/SVG, and cleared free libraries.
 
 ## What changed in v3.0
 
@@ -137,11 +146,11 @@ YouTube YPP review evaluates the **entire channel**, not one video. v3.0 adds **
 | --- | --- |
 | [`SKILL.md`](./SKILL.md) | Master orchestrator, archetype routing table, iron rule, self-QA / T-1 scheduled-publish gate |
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers, seeds, line-out test, blueprint rotation |
-| [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
-| [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion, v2.8 overlay / fake-chart / stock bans |
+| [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking, `bgm_sfx_only.wav` stem archive, Top-3 free TTS dub mix |
+| [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion, v2.8 overlay / fake-chart / stock bans, v3.1 HTML/SVG/GSAP programmatic animation |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
 | [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates, v3.0 30-second payoff / sensitive-topic / scripture / AI-reenactment checks |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail composition rotation, metadata, dual CC upload, title-pattern rotation, Top-20 differentiation, disclosure check, sensitive-topic disclaimer, T-1 scheduled publish, differentiated cadence, safety valve |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail composition rotation, metadata, dual CC upload, free Auto-Dubbing, localized titles/descriptions, title-pattern rotation, Top-20 differentiation, disclosure check, sensitive-topic disclaimer, T-1 scheduled publish, differentiated cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails, v3.0 channel-wide YPP compliance rules |
 | [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |
@@ -153,11 +162,12 @@ YouTube YPP review evaluates the **entire channel**, not one video. v3.0 adds **
 | [`skills/specialists/chinese-audio-first-narration/SKILL.md`](./skills/specialists/chinese-audio-first-narration/SKILL.md) | Audio-first ZH timeline, clause captions, pronunciation preflight, 9-beat commentary arc |
 | [`skills/specialists/turnkey-channel-pipelines/SKILL.md`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) | Turnkey pipeline comparison plus the mandatory monetization wrapper |
 | [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible, title-pattern library, thumbnail compositions, story-skeleton ledger, weekly portfolio audit |
-| [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
-| [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
+| [`templates/html_scene.template.html`](./templates/html_scene.template.html) | Self-contained HTML/SVG starter scene with a deterministic `seekToTime` clock |
+| [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `mix_dub`, `render_visuals`, `render_html_scene`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
+| [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference, including Playwright HTML capture and free GSAP |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
 | [`best-practices.md`](./best-practices.md) | Current production standards |
-| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate, including T-1 scheduled publishing and v3.0 channel-wide YPP checks |
+| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate, including T-1 scheduled publishing, v3.0 channel-wide YPP checks, v3.1 dubbing, and programmatic animation |
 
 ## Upstream attribution
 
@@ -201,16 +211,19 @@ v2.7 distills craft from these free specialist skills (slugs only; no source tre
 
 ```bash
 pip install -r scripts/requirements.txt
+python3 -m playwright install chromium
 python3 scripts/mix_audio.py --help
+python3 scripts/mix_dub.py --help
 python3 scripts/render_visuals.py --help
+python3 scripts/render_html_scene.py --help
 python3 scripts/align_and_burn_subs.py --help
 python3 scripts/full_video_qa.py --help
 python3 scripts/check_bilingual_srt.py --help
 ```
 
-FFmpeg and ffprobe must be on `PATH`.
+FFmpeg and ffprobe must be on `PATH`. HTML scene renders also need Playwright Chromium.
 
-Copy [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) into the channel workspace as `IP_BIBLE.md` before the next script.
+Copy [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) into the channel workspace as `IP_BIBLE.md` before the next script. Copy [`templates/html_scene.template.html`](./templates/html_scene.template.html) when a beat needs an original programmatic scene, then restyle it for that beat.
 
 ## Privacy
 

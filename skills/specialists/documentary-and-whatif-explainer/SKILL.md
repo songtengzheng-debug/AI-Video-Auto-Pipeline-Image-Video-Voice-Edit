@@ -1,4 +1,4 @@
-# Specialist — Documentary and What-If Explainer (v2.8)
+# Specialist — Documentary and What-If Explainer (v3.1)
 
 Load this module for **Business / Brand documentary long-form**, **Finance case studies**, and **What-If science explainers** (Shorts or long-form).
 
@@ -25,8 +25,8 @@ Run these stages in order. A later stage may not start until the previous stage 
 3. **Outline** — write the 7-act outline below. Rotate Skill 08 blueprint `A/B/C/D` around this spine; do not freeze every episode on one act order.
 4. **Script** — timestamped narration from the research file only. Aim for natural spoken pace. Do not pad with invented quotes or dates.
 5. **Shotlist** — one row per shot, timed from the mixed voiceover, not from guessed offsets. Reuse the knowledge-motion shot-list fields when that specialist is also loaded.
-6. **B-roll / picture** — cleared documents, verified charts, maps, recreations, and short muted inserts that depict the spoken person, place, object, era, or metaphor. No looping official trailers. No unrelated stock filler. No stamped HUD across cuts.
-7. **Voiceover** — Skill 02 persona read. Mix with [`../../../scripts/mix_audio.py`](../../../scripts/mix_audio.py).
+6. **B-roll / picture** — cleared documents, verified charts, maps, recreations, programmatic HTML/SVG scenes from [`../../../scripts/render_html_scene.py`](../../../scripts/render_html_scene.py), and short muted inserts that depict the spoken person, place, object, era, or metaphor. Business Downfalls use verified revenue/stock charts. History beats use troop/route maps and timelines. No looping official trailers. No unrelated stock filler. No stamped HUD across cuts.
+7. **Voiceover** — Skill 02 persona read. Mix with [`../../../scripts/mix_audio.py`](../../../scripts/mix_audio.py) and archive `bgm_sfx_only.wav`.
 8. **Assemble** — picture lock, then Skill 04 subtitles. Preview and full video share one pipeline.
 9. **Metadata** — title, description, chapters, thumbnail, dual CC, disclosure check. Skill 06 still owns packaging.
 

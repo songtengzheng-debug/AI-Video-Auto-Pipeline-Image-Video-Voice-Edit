@@ -1,4 +1,4 @@
-# Specialist — Turnkey Channel Pipelines (v2.8)
+# Specialist — Turnkey Channel Pipelines (v3.1)
 
 Load this module when **launching a new hands-free traffic channel** or when an agent is tempted to run a ready-made end-to-end Shorts / long-form generator.
 
@@ -27,6 +27,8 @@ Whenever any turnkey pipeline is used, the agent **must still inject**:
 6. [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) PASS and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py) PASS.
 7. Unlisted / Private copyright check at 0 issues, both CC tracks uploaded, Top-20 title differentiation, Altered / Synthetic disclosure check.
 8. Schedule on T-1 only after all four hard gates PASS. Immediate Public only for an explicitly requested same-day catch-up.
+9. Archive `bgm_sfx_only.wav`, enable free YouTube Auto-Dubbing for every language Studio offers, and keep the single primary-language hard-sub plus dual `zh-Hant` / `en` CC rule unchanged.
+10. Prefer original HTML/SVG programmatic scenes over a kit’s generic slideshow or stock-collage default.
 
 If a turnkey default conflicts with that list, the suite wins. Do not ship the turnkey default “because the kit said so.”
 

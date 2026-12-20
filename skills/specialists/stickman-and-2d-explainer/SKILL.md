@@ -1,4 +1,4 @@
-# Specialist — Stickman and 2D Explainer (v2.8)
+# Specialist — Stickman and 2D Explainer (v3.1)
 
 Load this module for **English stickman / science explainer** channels, and for any channel whose locked look is a reusable 2D character plus flat diagrams.
 
@@ -148,11 +148,13 @@ FK / SVG rig notes:
 
 ## Headless render
 
-1. Serve the scene locally. Expose a seek function such as `window.seekToTime(t)` or `window.render(t)`.
-2. Capture frames with Playwright / Chromium at the delivery size: `1920x1080` or `1080x1920`.
-3. Encode with FFmpeg to H.264, `yuv420p`, `+faststart`. Mux the mixed soundtrack after picture lock.
+1. Start from [`../../../templates/html_scene.template.html`](../../../templates/html_scene.template.html) or a channel-local SVG rig. Expose `window.seekToTime(t)` or `window.render(t)` and set `window.SCENE_DURATION`.
+2. Render with [`../../../scripts/render_html_scene.py`](../../../scripts/render_html_scene.py) at 30fps and the delivery size: `1920x1080` or `1080x1920`.
+3. The helper encodes H.264, `yuv420p`, `+faststart`. Mux the mixed soundtrack after picture lock.
 4. Review the contact-sheet preview gate above before the full render.
 5. Run the frozen / black frame check, then the Core QA path: [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py).
+
+Stickman channels should treat programmatic HTML/SVG acting as the default original-picture path for character beats. Restyle poses, props, and diagrams for the spoken gag. Do not stamp one identical scene file across episodes.
 
 For Shorts, also load [`../shorts-safe-zone-and-export-qa/SKILL.md`](../shorts-safe-zone-and-export-qa/SKILL.md) and [`../shorts-hooks-and-muse-os/SKILL.md`](../shorts-hooks-and-muse-os/SKILL.md), and raise hard-sub margins before burn-in. What-If science Shorts also load [`../documentary-and-whatif-explainer/SKILL.md`](../documentary-and-whatif-explainer/SKILL.md) for the Claim Ledger.
 

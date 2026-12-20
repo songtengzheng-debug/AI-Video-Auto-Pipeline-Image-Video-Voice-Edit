@@ -1,4 +1,4 @@
-# Failure modes (v2.8 — do not repeat)
+# Failure modes (v3.1 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -30,7 +30,7 @@ These are verified production failures. Long-form and Shorts both inherit every 
    - After hard-burn (Tier B/C), upload **both** `<slug>.zh-Hant.srt` and `<slug>.en.srt` in YouTube Studio → Subtitles (字幕).
    - Tier A sleep/ambient skips burned-in subtitles by default; still upload both CC tracks when speech is present.
    - The same dual-track rule applies to Shorts.
-   - Primary language stays burned on screen. Dual CC lets viewers toggle the secondary language, indexes both languages, and prepares 1:1 files for Multi-Language Audio (多音軌).
+   - Primary language stays burned on screen. Dual CC lets viewers toggle the secondary language and indexes both languages. v3.1 dubs sit beside this rule; they do not replace it.
 
 8. **Delivery without links**
    - After scheduling, post the one-line confirmation: `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)` or the matching `Scheduled Short:` line. Use `Published Long:` / `Published Short:` only if published immediately. Do not report completion without the YouTube link.
@@ -144,3 +144,21 @@ These are verified production failures. Long-form and Shorts both inherit every 
 35. **Forced daily longs on a new channel**
     - Do not force 1 long video per day across every genre.
     - Sleep / ambient 3–4h longs publish every 3–4 days. Deep narrative 12–25m longs publish every 2 days. Fast stick-figure / psychology 8–12m longs publish every 1–2 days. Shorts stay standalone and daily as the cadence table in Skill 06 describes.
+
+36. **Skipping free Auto-Dubbing or dubbing over a finished mix**
+    - Do not leave YouTube Studio Auto-Dubbing off when the channel is eligible.
+    - Do not invent languages Studio does not offer for that primary language.
+    - Do not mix a foreign TTS take onto `mix.wav`. Archive `bgm_sfx_only.wav` at mix time and dub onto that stem.
+    - Do not upload a custom dub on top of an existing auto-dub. Delete the auto-dub for that language first.
+    - Do not use paid dubbing SaaS, Sollo, Skool, or any other paid promo tool.
+
+37. **Changing the subtitle rule because dubs exist**
+    - Do not burn stacked bilingual hard-subs, and do not add foreign-language hard-subs onto the picture.
+    - Keep ONLY single primary-language hard-subs (Tier A Bible Sleep skips hard-subs) plus dual `zh-Hant` and `en` `.srt` CC tracks.
+
+38. **Generic slideshows instead of original programmatic scenes**
+    - Do not ship a generic AI slideshow or stock-collage master when the beat needs a map, chart, timeline, schematic, or stick-figure acting.
+    - Render HTML/SVG/GSAP/Canvas scenes through `scripts/render_html_scene.py` at 30fps from absolute time.
+    - Do not stamp one identical HTML template across consecutive scenes or videos.
+    - Do not import kinetic HTML explainers into Tier A Bible Sleep longs.
+    - Do not use paid animation SaaS.

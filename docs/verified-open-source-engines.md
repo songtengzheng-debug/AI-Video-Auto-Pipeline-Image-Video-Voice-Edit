@@ -1,6 +1,6 @@
 # Verified open-source engines (2026)
 
-Engineering reference for the v2.7 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees.
+Engineering reference for the v3.1 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees. The stack stays **$0**. Paid promo / SaaS tools such as Sollo, Skool, and paid dubbing services are forbidden.
 
 Licenses below were checked against upstream LICENSE files and project docs in December 2026. Re-read the upstream license before shipping a derivative.
 
@@ -17,7 +17,8 @@ Licenses below were checked against upstream LICENSE files and project docs in D
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Default ASR / word timestamps | MIT. |
 | [pysubs2](https://github.com/tkarabela/pysubs2) | ASS/SRT read-write | MIT. |
 | [Manim Community](https://github.com/ManimCommunity/manim) | Math / explainer animation | MIT (3Blue1Brown LLC + Manim Community Developers). |
-| [Playwright](https://github.com/microsoft/playwright) | Screenshot official pages / HTML cards | Apache-2.0. Respect site terms; screenshots still need a copyright review. |
+| [Playwright](https://github.com/microsoft/playwright) | Headless Chromium capture for HTML/SVG/GSAP/Canvas scenes via `scripts/render_html_scene.py` | Apache-2.0. Respect site terms; screenshots still need a copyright review. |
+| [GSAP](https://gsap.com/) | Optional HTML scene animation library | Free no-charge license as of 2025, including commercial use. Not OSI open source. Do not vendor-strip its notices. Prefer a local copy inside the scene folder; never put keys in HTML. |
 | [Matplotlib](https://matplotlib.org/) | Charts and stat cards | Matplotlib license (PSF-based, BSD-compatible). |
 | [edge-tts](https://github.com/rany2/edge-tts) | Online neural TTS | LGPL-3.0 (one file MIT). Fine as a **tool dependency**; do not vendor-copy LGPL sources into `scripts/`. Voices remain subject to the service terms. |
 | [kokoro](https://github.com/hexgrad/kokoro) / kokoro-tts | Local TTS fallback | Apache-2.0 weights and library. |
@@ -34,6 +35,7 @@ Also used at runtime: FFmpeg/ffprobe (LGPL/GPL depending on build), Pillow (HPND
 | editly | Stale (last pushes in 2025). Prefer FFmpeg + the CLIs in this repo. |
 | Any **CC BY-NC-SA** repository | Non-commercial / share-alike terms are incompatible with copying code into this suite. |
 | Repositories with **no LICENSE** | All rights reserved by default. Do not copy code. |
+| Paid dubbing / promo SaaS (including Sollo, Skool, paid dubbing tools) | This suite is $0 only. Use YouTube Auto-Dubbing, `edge-tts`, `kokoro-tts`, and `scripts/mix_dub.py`. |
 
 ## v2.6 specialist upstreams (reference only)
 

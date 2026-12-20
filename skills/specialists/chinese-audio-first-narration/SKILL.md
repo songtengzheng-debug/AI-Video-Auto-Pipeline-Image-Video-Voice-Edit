@@ -1,4 +1,4 @@
-# Specialist — Chinese Audio-First Narration (v2.7)
+# Specialist — Chinese Audio-First Narration (v3.1)
 
 Load this module for **Chinese current-affairs, knowledge, anime, and movie-commentary** channels, and for any Chinese-language Business / Brand documentary.
 
@@ -31,7 +31,7 @@ Write for the ear:
 1. Lock `script.json` and the single-source narration.
 2. Generate the voiceover in the IP Bible persona (`edge-tts` or `kokoro-tts`).
 3. Measure every file with `ffprobe`. The measured duration is the scene duration. Never guess timing from character count.
-4. Mix with [`../../../scripts/mix_audio.py`](../../../scripts/mix_audio.py). Target **−14 to −18 LUFS**.
+4. Mix with [`../../../scripts/mix_audio.py`](../../../scripts/mix_audio.py) and pass `--bed-out bgm_sfx_only.wav`. Target **−14 to −18 LUFS**.
 5. Cut picture to the mixed soundtrack. A line that runs long loses words. It does not get sped up. A short line may take one consequence sentence. It does not stretch animation over dead air.
 6. Align words from the **final mix**, then burn subtitles after picture lock.
 

@@ -1,4 +1,4 @@
-# 07 — Creative Evolution & Safe Experimentation (v2.8)
+# 07 — Creative Evolution & Safe Experimentation (v3.1)
 
 Cross-cutting skill. Use it whenever a producer wants to evolve craft, style, structure, or effects beyond the starter template in stages `01`–`06`.
 
@@ -28,7 +28,7 @@ A creative experiment is forbidden if it would cause any of the following:
 | Floor | Locked requirement |
 | --- | --- |
 | Copyright | Zero Content ID claims and zero copyright restrictions after the Unlisted/Private upload check. |
-| Motion | Zero background jitter and zero brightness flicker. Ken Burns stays on the supersampled / Pillow float-box path, or the shot is a static hold. |
+| Motion | Zero background jitter and zero brightness flicker. Ken Burns stays on the supersampled / Pillow float-box path, HTML/SVG scenes stay on the absolute-time `scripts/render_html_scene.py` path, or the shot is a static hold. |
 | Subtitles | Single-line, speech-synced primary-language hard-subs. ASS `WrapStyle: 0`. Burn after picture motion is locked. Dual `zh-Hant` + `en` `.srt` tracks stay 1:1 and both upload to YouTube Studio. Tier A still skips burned-in subtitles by default. |
 | Footage | Zero unintentional repeated footage. Copyrighted motion inserts stay 1–3 seconds. Every clip depicts the spoken person, place, object, era, or metaphor. |
 | Visual honesty | No stamped HUD/overlay across consecutive scenes. No >10s solid-color text-swap opening. Charts plot verified narration data only. |
@@ -80,7 +80,7 @@ Hold every other variable at the channel’s current baseline.
 
 Any new visual style, effect, transition, or format **must** first be rendered as a **30-second test clip** on the exact full-video pipeline:
 
-- same `scripts/render_visuals.py` path (or the same locked equivalent)
+- same `scripts/render_visuals.py` or `scripts/render_html_scene.py` path (or the same locked equivalent)
 - same aspect ratio, tier cadence, subtitle rules, and anti-jitter standard
 - same audio mix rules when the clip includes sound
 
