@@ -1,4 +1,4 @@
-# Failure modes (v2.7 — do not repeat)
+# Failure modes (v2.8 — do not repeat)
 
 These are verified production failures. Long-form and Shorts both inherit every item. After a fix lands in this repository, later videos must keep the fix.
 
@@ -127,3 +127,19 @@ These are verified production failures. Long-form and Shorts both inherit every 
 
 31. **Stickman props named but never shown, or a key written into a deliverable**
     - Every mentioned prop must appear on screen. Do not store or embed a voice API key in a file or HTML page. Use Skill 02. See [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md).
+
+32. **Repetitive overlay / HUD template**
+    - Do not stamp one fixed overlay frame — same corner badge, same headline box, same fake decorative chart, same bottom progress bar — onto every cut.
+    - Restyle the picture for the spoken beat. `scripts/full_video_qa.py` flags persistent corner or bottom overlays across scene cuts.
+
+33. **Solid-color text-swap opening**
+    - Do not open with more than 10 seconds of plain solid-color title cards or text-swap slides.
+    - Real visual storytelling, custom scene art, or documentary imagery must appear within the first 3 seconds.
+
+34. **Fake decorative charts and unrelated stock**
+    - Do not draw a chart, map, or timeline unless it plots real verified data from the narration.
+    - Every clip or generated scene must depict the person, place, object, era, or metaphor being spoken right then. Generic filler fails.
+
+35. **Forced daily longs on a new channel**
+    - Do not force 1 long video per day across every genre.
+    - Sleep / ambient 3–4h longs publish every 3–4 days. Deep narrative 12–25m longs publish every 2 days. Fast stick-figure / psychology 8–12m longs publish every 1–2 days. Shorts stay standalone and daily as the cadence table in Skill 06 describes.

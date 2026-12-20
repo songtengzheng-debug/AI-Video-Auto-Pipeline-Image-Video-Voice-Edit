@@ -1,4 +1,4 @@
-# 08 — Personal IP Bible, Modular Anti-Template Rotation & YouTube Monetization Guardrails (v2.5)
+# 08 — Personal IP Bible, Modular Anti-Template Rotation & YouTube Monetization Guardrails (v2.8)
 
 Cross-cutting skill. Use it on **every** video so the channel builds an unmistakable personal IP, stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content demonetization trap, and rotates structure without rebuilding templates from scratch.
 
@@ -77,6 +77,8 @@ Modular visual building blocks (reuse freely; they are Lego bricks, not the epis
 - primary clip / illustration
 
 Assemble those blocks **inside** the chosen blueprint. Do not treat a repeated card style as a substitute for rotating the narrative.
+
+v2.8 visual anti-template rule: a locked palette and thumbnail signature are identity. A persistent in-video HUD — same corner badge, same headline box, same fake decorative chart, same bottom progress bar on every cut — is a template failure. Restyle the picture for the spoken beat. Genre craft may be cinematic art, documentary reconstruction, custom maps, stick-figure humor, or ambient nature. Cookie-cutter slides fail.
 
 ### No-Repeat Rotation Rule
 

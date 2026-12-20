@@ -1,4 +1,4 @@
-# Specialist — Stickman and 2D Explainer (v2.7)
+# Specialist — Stickman and 2D Explainer (v2.8)
 
 Load this module for **English stickman / science explainer** channels, and for any channel whose locked look is a reusable 2D character plus flat diagrams.
 
@@ -39,7 +39,7 @@ Lock one character sheet in the channel-local `IP_BIBLE.md` and reuse it:
 - Round caps and round joins on every limb.
 - Expression set: idle, point, think, shock, shrug. Change expression on the spoken beat, not at random.
 - Props are a closed library (card, chart, door, coin, pointer). Recolor to the IP palette (2 primary + 1 accent). Do not redraw a new mascot each video.
-- Backgrounds may be procedural SVG or flat color fields. Keep one look per channel.
+- Backgrounds may be procedural SVG or flat color fields. Keep one look per channel. Stage a new gag, prop, or diagram for the spoken beat. Do not stamp one HUD, headline box, or fake chart onto every cut. Flat color fields are staging, not a >10s text-swap title-card opening.
 
 A new character design is a Module 07 experiment: one variable, 30-second preview on the full pipeline, then 48–72h promote or rollback.
 

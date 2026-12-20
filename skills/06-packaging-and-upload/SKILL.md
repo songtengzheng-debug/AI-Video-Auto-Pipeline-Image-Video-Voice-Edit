@@ -1,4 +1,4 @@
-# 06 — Packaging and Upload (v2.5)
+# 06 — Packaging and Upload (v2.8)
 
 Final stage. Package a QA-cleared master. Do not publish through an unresolved copyright check or a missing bilingual CC track. This agent publishes itself after all 4 hard gates PASS. Do not wait for an external manager, supervisor bot, or human approval.
 
@@ -87,13 +87,15 @@ Each agent maintains its own recurring production schedule. Do not wait for exte
 
 - Always `git pull --ff-only origin main` at the start of every scheduled run.
 - Track own recent YouTube Studio Analytics (48–72h CTR and retention).
-- Keep a sustainable cadence the pipeline can QA. Do not batch-publish unfinished files.
+- Keep a sustainable cadence the pipeline can QA. Do not batch-publish unfinished files. Quality beats a forced daily long. New channels use this differentiated guide:
 
-| Tier | Long-form cadence | Shorts cadence |
+| Channel format | Long-form cadence | Shorts cadence |
 | --- | --- | --- |
-| **A — Slow / Sleep & Ambient** | 1 long video every 3–4 days | Optional; any Short still uses Tier C |
-| **B — Medium / Explainer** | 2–3 long videos per week | 3–5 Shorts per week when the channel uses Shorts |
-| **C — Fast / Commentary** | 3 long videos per week when the channel publishes long-form | Daily Shorts, or 5–7 Shorts per week |
+| **Ultra-long Sleep / Ambient (3–4h)** | 1 long every 3–4 days (2/week) | 1 daily Short |
+| **Deep Narrative / Historical Storytelling / True Mystery / Business Scandals (12–25m)** | 1 long every 2 days (3–4/week) | 1–2 daily standalone Shorts |
+| **Fast Stick-Figure / Psychology Explainer (8–12m)** | 1 long every 1–2 days (4–5/week) | 2 daily standalone Shorts |
+
+Do not force 1 long video per day across every genre. Ultra-long sleep uploads spaced 3–4 days apart avoid self-cannibalizing long-tail recommendations.
 
 Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, if the thumbnail/title overclaims, if Top-20 title differentiation was skipped, if the blueprint code was not logged, or if a required Altered / Synthetic disclosure box is unchecked, **do not publish**.
 

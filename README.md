@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.7)
+# YouTube Production Skill Suite (v2.8)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-19 (v2.7)
+> Last updated: 2026-12-20 (v2.8)
 
 ## Iron Rule (No Regression)
 
@@ -12,7 +12,7 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.7 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.8 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
 
 The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
 
@@ -29,6 +29,14 @@ Always load Core `01`–`08`. Then pick specialists by archetype:
 | New Turnkey Channel Setup | `turnkey-channel-pipelines` + the matching niche specialists |
 
 The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v2.8
+
+- Hard ban on repetitive overlay templates and fake visuals. Do not stamp one HUD frame (same corner badge, same headline box, same fake decorative chart, same bottom progress bar) across consecutive scenes. Do not open with more than 10 seconds of plain solid-color text-swap title cards. Real visual storytelling, custom scene art, or documentary imagery must appear within the first 3 seconds.
+- Charts, maps, and timelines appear only when they plot real verified data from the narration, and they are styled fresh for that beat. Every clip or generated scene must depict the person, place, object, era, or metaphor being spoken right then.
+- Creative freedom mandate: loosen cookie-cutter layout formulas so each genre can invent its own craft — cinematic historical art, documentary reconstructions, custom maps and diagrams, hand-drawn stick-figure humor, or peaceful slow ambient nature for sleep. Non-negotiable guardrails stay: zero copyright infringement, zero spend (pair with the public `AI-` free-quota skill), smooth anti-flicker motion, expressive narrative voiceover, bilingual `zh-Hant` + `en` CC `.srt` tracks, and self-QA before publishing.
+- Differentiated new-channel cadence. Quality beats a forced daily long. Ultra-long sleep / ambient (3–4h): 1 long every 3–4 days (2/week) + 1 daily Short. Deep narrative / historical / true mystery / business scandals (12–25m): 1 long every 2 days (3–4/week) + 1–2 daily standalone Shorts. Fast stick-figure / psychology explainer (8–12m): 1 long every 1–2 days (4–5/week) + 2 daily standalone Shorts.
+- [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) keeps the previous CLI and adds a visual-variety / anti-template check. It flags long solid-color openings, excessive consecutive nearly-identical static frames, and persistent corner or bottom overlays. Pass `--channel-tier A` for sleep / ambient so intentional holds stay warning-only. `--skip-visual-variety` disables the new check.
 
 ## What changed in v2.7
 
@@ -107,10 +115,10 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 | [`SKILL.md`](./SKILL.md) | Master orchestrator, archetype routing table, iron rule, self-QA / self-publish gate |
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers, seeds, line-out test, blueprint rotation |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
-| [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion |
+| [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion, v2.8 overlay / fake-chart / stock bans |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
 | [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, self-publish, cadence, safety valve |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, self-publish, differentiated cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
 | [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |

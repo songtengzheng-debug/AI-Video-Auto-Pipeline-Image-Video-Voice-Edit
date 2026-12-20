@@ -1,10 +1,10 @@
-# Delivery and publish checklist (v2.7)
+# Delivery and publish checklist (v2.8)
 
 Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
 
 ## Start
 
-- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching v2.7 specialists loaded from the Channel Archetype table in `SKILL.md`.
+- [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching specialists loaded from the Channel Archetype table in `SKILL.md`.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
 - [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone.
 - [ ] Pre-Script 3 Non-Generic Seeds written: (a) editorial stance / counter-intuitive insight, (b) concrete contrast / number / rare detail, (c) real-world takeaway or viewer-comment tie-in. No Wikipedia summary or straight plot retelling.
@@ -28,7 +28,11 @@ Every long-form video and every Short must pass every item before Public. One mi
 
 ## Picture
 
-- [ ] Hybrid stack follows the 90/10 rule and the tier cadence.
+- [ ] Hybrid stack follows the 90/10 rule and the tier cadence. Generation stayed at zero spend (public `AI-` free-quota skill).
+- [ ] Real scene art, custom illustration, or documentary imagery appears within the first 3 seconds. Opening is not more than 10 seconds of plain solid-color text-swap title cards.
+- [ ] No stamped HUD/overlay across consecutive scenes (same corner badge, headline box, fake decorative chart, or bottom progress bar).
+- [ ] Every chart, map, or timeline plots verified narration data and is styled for that beat. No fake decorative graphs.
+- [ ] Every clip or generated scene depicts the person, place, object, era, or metaphor being narrated right then.
 - [ ] Visuals rendered with the locked pipeline (`scripts/render_visuals.py` or the same equivalent path used for the 30s test).
 - [ ] Ken Burns uses 6x–8x supersampled `zoompan` or Pillow float-box `LANCZOS`. No raw-resolution `zoompan` and no integer `crop()` pan/zoom.
 - [ ] Static / hold used when stillness beats motion.
@@ -53,9 +57,10 @@ Every long-form video and every Short must pass every item before Public. One mi
 
 ## Four hard gates (all required)
 
-- [ ] Gate 1: `scripts/full_video_qa.py` ran on the finished file from `0:00` to the end and returned **PASS** (exit 0), including `--zh-srt` and `--en-srt` when speech is present. Covers audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, and LUFS compliance.
+- [ ] Gate 1: `scripts/full_video_qa.py` ran on the finished file from `0:00` to the end and returned **PASS** (exit 0), including `--zh-srt` and `--en-srt` when speech is present, plus `--channel-tier` matching `script.json`. Covers audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, visual variety / anti-template, and LUFS compliance.
 - [ ] Jitter/flicker gate ran (default on): jumps/sec ≤ 3.0, detrended amplitude ≤ 0.6 px, non-cut luminance jump ≤ 3.0. Scene-cut MAD threshold 8.0.
-- [ ] `report.json` / `report.md` include jitter, flicker, and bilingual SRT metrics.
+- [ ] Visual-variety gate ran (default on). Tier A sleep / ambient used `--channel-tier A` so intentional holds stay warning-only. Proof frames checked for fake charts and unrelated stock.
+- [ ] `report.json` / `report.md` include jitter, flicker, visual-variety, and bilingual SRT metrics.
 - [ ] Start / mid / end proof frames inspected.
 - [ ] Stickman channels: contact-sheet preview passed; every mentioned prop appeared on screen; frozen/black frame check found no accidental freeze or black gap. See `skills/specialists/stickman-and-2d-explainer/SKILL.md`.
 - [ ] Gate 2: `scripts/check_bilingual_srt.py` returned **PASS**.
@@ -74,7 +79,7 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Blueprint code `A/B/C/D`, hook type, and opening visual rhythm logged in the channel-local `IP_BIBLE.md` ledger.
 - [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
-- [ ] Channel-tier cadence kept. Own 48–72h CTR and retention tracked in YouTube Studio Analytics.
+- [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics.
 - [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, missing blueprint log, or unchecked required disclosure means no Public publish.
 - [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 

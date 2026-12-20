@@ -1,8 +1,8 @@
-# 04 — Subtitles and Alignment (v2.5)
+# 04 — Subtitles and Alignment (v2.8)
 
 Fourth stage. Align speech, hard-burn the channel primary language when the tier requires it, and emit timestamp-synced Traditional Chinese plus English YouTube CC tracks.
 
-This bilingual subtitle standard applies to **every channel**, **every long-form video**, and **every Short**.
+This bilingual subtitle standard applies to **every channel**, **every long-form video**, and **every Short**. v2.8 keeps dual `zh-Hant` + `en` CC `.srt` tracks as a non-negotiable guardrail.
 
 ## Bilingual subtitle standard
 

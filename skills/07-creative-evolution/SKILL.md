@@ -1,4 +1,4 @@
-# 07 — Creative Evolution & Safe Experimentation (v2.5)
+# 07 — Creative Evolution & Safe Experimentation (v2.8)
 
 Cross-cutting skill. Use it whenever a producer wants to evolve craft, style, structure, or effects beyond the starter template in stages `01`–`06`.
 
@@ -30,8 +30,9 @@ A creative experiment is forbidden if it would cause any of the following:
 | Copyright | Zero Content ID claims and zero copyright restrictions after the Unlisted/Private upload check. |
 | Motion | Zero background jitter and zero brightness flicker. Ken Burns stays on the supersampled / Pillow float-box path, or the shot is a static hold. |
 | Subtitles | Single-line, speech-synced primary-language hard-subs. ASS `WrapStyle: 0`. Burn after picture motion is locked. Dual `zh-Hant` + `en` `.srt` tracks stay 1:1 and both upload to YouTube Studio. Tier A still skips burned-in subtitles by default. |
-| Footage | Zero unintentional repeated footage. Copyrighted motion inserts stay 1–3 seconds. |
-| Style lock | The 30-second preview and the full video use the exact same rendering pipeline and visual style. |
+| Footage | Zero unintentional repeated footage. Copyrighted motion inserts stay 1–3 seconds. Every clip depicts the spoken person, place, object, era, or metaphor. |
+| Visual honesty | No stamped HUD/overlay across consecutive scenes. No >10s solid-color text-swap opening. Charts plot verified narration data only. |
+| Style lock | The 30-second preview and the full video use the exact same rendering pipeline and visual style. Style lock does not require the same overlay on every cut. |
 | QA gate | All 4 hard gates PASS before Public: `scripts/full_video_qa.py` from `0:00` to the end, `scripts/check_bilingual_srt.py`, YouTube Studio Checks (Copyright) at 0 issues, and both `zh-Hant` + `en` CC tracks uploaded. Upload stays Unlisted or Private until those gates pass. |
 
 Also keep the rest of the production floor: copyright-free BGM, original clip audio muted by default, loudness −14 to −18 LUFS, tier pacing, and Shorts single-shot minimum 1.5–2.0 seconds.

@@ -1,8 +1,8 @@
-# Master Orchestrator Skill (v2.7)
+# Master Orchestrator Skill (v2.8)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap.
 
-v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. Specialists add craft. They never replace Core `01`–`08`.
+v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. Specialists add craft. They never replace Core `01`–`08`.
 
 ## Channel Archetype → Exact Skill Extraction Table
 
@@ -74,6 +74,8 @@ v2.6 specialist gates sit beside those checks: humanize pass on the script, arch
 
 v2.7 specialist gates sit beside those checks: Shorts 3-second hook score **≥ 6/10**, a 2-independent-source Claim Ledger for every load-bearing number, Chinese audio-first clause captions when that module is loaded, and Stickman Director v3.2 contact-sheet / prop-continuity checks when that module is loaded.
 
+v2.8 visual gates sit beside those checks: no stamped HUD/overlay across consecutive scenes, no >10s solid-color text-swap opening, no fake decorative chart, and no semantically unrelated stock. Pass `--channel-tier` that matches `script.json` when running `full_video_qa.py`.
+
 Right after switching to Public, post this one-line confirmation in chat:
 
 ```text
@@ -88,19 +90,21 @@ Each agent maintains its own recurring production schedule and self-audit loop. 
 
 - Always `git pull --ff-only origin main` at the start of every scheduled run so all agents stay synced.
 - Track own recent YouTube Studio Analytics (48–72h CTR and retention).
-- Keep a sustainable cadence the pipeline can QA. Defaults by channel tier:
+- Keep a sustainable cadence the pipeline can QA. Quality beats a forced daily long. New channels use this differentiated guide:
 
-| Tier | Long-form cadence | Shorts cadence |
+| Channel format | Long-form cadence | Shorts cadence |
 | --- | --- | --- |
-| **A — Slow / Sleep & Ambient** | 1 long video every 3–4 days | Optional; any Short still uses Tier C |
-| **B — Medium / Explainer** | 2–3 long videos per week | 3–5 Shorts per week when the channel uses Shorts |
-| **C — Fast / Commentary** | 3 long videos per week when the channel publishes long-form | Daily Shorts, or 5–7 Shorts per week |
+| **Ultra-long Sleep / Ambient (3–4h)** | 1 long every 3–4 days (2/week) | 1 daily Short |
+| **Deep Narrative / Historical Storytelling / True Mystery / Business Scandals (12–25m)** | 1 long every 2 days (3–4/week) | 1–2 daily standalone Shorts |
+| **Fast Stick-Figure / Psychology Explainer (8–12m)** | 1 long every 1–2 days (4–5/week) | 2 daily standalone Shorts |
+
+Do not force 1 long video per day across every genre. Ultra-long sleep uploads spaced 3–4 days apart avoid self-cannibalizing long-tail recommendations.
 
 **Autonomous Safety Valve:** if 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention), automatically pause long-video uploads for 1 day, or slow down to recovery cadence. Run a Module 07 Creative Evolution audit on thumbnails, titles, and hooks, fix packaging, then resume. See Skill 06 and Module 07.
 
 ## Two-Layer Creative Rule
 
-- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, and the Unlisted/Private self-QA gate. No experiment may violate Layer 1.
+- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, and the Unlisted/Private self-QA gate. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
 Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, and the four monetization guardrails stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint.
@@ -122,12 +126,34 @@ Pacing is **not** one-size-fits-all. Choose the tier from the channel type and l
 | Tier | Channel type | Typical length | Visual cadence | Defaults |
 | --- | --- | --- | --- | --- |
 | **A — Slow / Sleep & Ambient** | Sleep, ambient, long calm narration | 2–3h+ continuous | Low-brightness calm visuals; slow subtle motion or crossfades every tens of seconds / at chapter boundaries | **No** 2–3s rapid cuts. **No** distracting burned-in subtitles by default. |
-| **B — Medium / Business, Finance & Educational Explainer** | Explainers, finance, education | 8–20 min | Meaningful visual progression every **4–8 seconds** | Timelines, charts, brand/data comparisons, official/news screenshots, key callouts. Clarity and logic first. |
-| **C — Fast / Commentary, Recaps & All Shorts** | Commentary, recaps, **every Short** | Shorts ≤ 60s; recaps vary | Visual change every **2–4 seconds** | Freeze-frames with yellow highlight/zoom callout boxes, short muted clips, side-by-side comparisons, progressive infographics. Shorts single-shot minimum **1.5–2.0 seconds**. |
+| **B — Medium / Business, Finance & Educational Explainer** | Explainers, finance, education | 8–25 min | Meaningful visual progression every **4–8 seconds** | Genre-true pictures: reconstructions, maps, verified charts, documents, comparisons, callouts. Clarity and logic first. A chart appears only for verified spoken data. |
+| **C — Fast / Commentary, Recaps & All Shorts** | Commentary, recaps, **every Short** | Shorts ≤ 60s; recaps vary | Visual change every **2–4 seconds** | Freeze-frames with callout boxes, short muted clips, side-by-side comparisons, progressive infographics, or stick-figure staging. Shorts single-shot minimum **1.5–2.0 seconds**. |
 
 Shorts always use **Tier C**, even if the parent channel is Tier A or Tier B.
 
 A Module 07 experiment may refine craft inside the locked tier. It may not import Tier C rapid cuts into Tier A, or leave a Tier C Short on a static frame.
+
+## v2.8 Hard Ban — Repetitive Overlays and Fake Visuals
+
+These four rules are forbidden on every video:
+
+- **FORBIDDEN:** Stamping one fixed overlay/HUD frame (same corner badge, same headline box, same fake decorative chart, same bottom progress bar) across consecutive scenes.
+- **FORBIDDEN:** Opening with more than 10 seconds of plain solid-color text-swap slides or title cards. Open with real visual storytelling, custom scene art, or documentary imagery within the first 3 seconds.
+- **FORBIDDEN:** Fake or decorative charts/graphs that do not plot real verified data from the narration. Show a chart, map, or timeline only when visualizing actual facts, and style it fresh for that beat.
+- **FORBIDDEN:** Semantically unrelated generic stock clips. Every visual clip or generated scene must directly depict the person, place, object, era, or metaphor being narrated right then.
+
+## Creative Freedom — Less Rigid Formula, Better Craft
+
+Each creator or agent invents visual storytelling for the genre: cinematic historical art, documentary scene reconstructions, custom maps and diagrams, hand-drawn stick-figure humor, or peaceful slow ambient nature for sleep. Do not ship cookie-cutter slides.
+
+Keep only the true non-negotiable guardrails:
+
+- zero copyright infringement
+- zero spend (pair generation with the public `AI-` free-quota skill)
+- smooth anti-flicker motion
+- expressive narrative voiceover
+- bilingual `zh-Hant` + `en` CC `.srt` tracks
+- self-QA before publishing
 
 ## Anti-Flicker & Anti-Jitter Standard
 
@@ -147,7 +173,7 @@ Write a standalone script. Shorts are never lazily clipped from a long video. Be
 Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the locked host persona, never a generic AI-assistant read. Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default. Keep the channel’s 1-second sonic signature copyright-free.
 
 ### 03 — Visuals and editing
-Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py), or with a specialist HTML/SVG path that still obeys the anti-jitter standard. Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render.
+Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Invent genre-true pictures. Do not stamp one overlay template across cuts. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py), or with a specialist HTML/SVG path that still obeys the anti-jitter standard. Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard and the v2.8 hard bans. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render. Pair generation with the public `AI-` free-quota skill so the pipeline stays at zero spend.
 
 ### 04 — Subtitles and alignment
 Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. For Tier B and Tier C, including all Shorts, hard-burn the channel **primary language** after picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Tier A skips burned-in subtitles by default.
@@ -157,7 +183,7 @@ Every Short and every 9:16 export must then apply the Shorts safe-zone ASS overr
 Every long-form video and every Short with speech must also keep two timestamp-synced CC files: `<slug>.zh-Hant.srt` and `<slug>.en.srt`. Export the primary track with `--srt`, translate cue-for-cue without changing timestamps, and keep exact 1:1 cue counts. See Skill 04.
 
 ### 05 — QA and copyright
-Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop. Shorts also need the safe-zone contact-sheet check from the specialist module.
+Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate, the visual-variety / anti-template check, `--channel-tier`, and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop. Shorts also need the safe-zone contact-sheet check from the specialist module.
 
 ### 06 — Packaging and upload
 Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle. Log the blueprint code in the local ledger. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. After all 4 hard gates PASS, switch visibility to **Public** and post the one-line published-link confirmation.
@@ -178,7 +204,7 @@ python3 scripts/render_visuals.py kenburns --image still.jpg --out kb.mp4 --dura
 python3 scripts/render_visuals.py static --image still.jpg --out hold.mp4 --duration 2 --aspect 16:9
 python3 scripts/align_and_burn_subs.py --from-cues cues.json --video silent.mp4 --ass subs.ass --srt my-video.en.srt --out burned.mp4 --language en
 python3 scripts/check_bilingual_srt.py --zh-srt my-video.zh-Hant.srt --en-srt my-video.en.srt
-python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en --zh-srt my-video.zh-Hant.srt --en-srt my-video.en.srt
+python3 scripts/full_video_qa.py --video final.mp4 --out qa-out --language en --channel-tier B --zh-srt my-video.zh-Hant.srt --en-srt my-video.en.srt
 ```
 
 For Shorts, generate ASS first, apply the safe-zone margin override, then burn with `--burn-only`.
@@ -191,7 +217,11 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 - Shorts 3-second hook scored ≥ 6/10; if every candidate scored under 6, the topic angle was rewritten.
 - Every load-bearing number has a 2-independent-source Claim Ledger line. No invented analytics or stats.
 - Correct pacing tier for the channel type.
+- Differentiated cadence: quality over a forced daily long; sleep longs stay 3–4 days apart.
+- No stamped HUD/overlay across consecutive scenes; real scene art within the first 3 seconds; no >10s solid-color text-swap opening.
+- Charts, maps, and timelines plot verified narration data only; every clip matches the spoken person, place, object, era, or metaphor.
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
+- Zero spend: generation paired with the public `AI-` free-quota skill.
 - Shorts hard-subs sit inside the 9:16 safe box (bottom 672 px, right 192 px, top 288 px, left 48 px on 1080×1920).
 - Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio.
 - Copyright-safe picture and music; original clip audio muted by default.

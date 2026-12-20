@@ -1,4 +1,4 @@
-# 05 — QA and Copyright (v2.5)
+# 05 — QA and Copyright (v2.8)
 
 Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** an Unlisted/Private YouTube Studio copyright check. This agent is its own QA gatekeeper. Do not wait for an external manager or supervisor bot.
 
@@ -17,6 +17,7 @@ python3 scripts/full_video_qa.py \
   --video final.mp4 \
   --out qa-out \
   --language en \
+  --channel-tier B \
   --zh-srt my-video.zh-Hant.srt \
   --en-srt my-video.en.srt
 ```
@@ -28,6 +29,7 @@ python3 scripts/full_video_qa.py \
   --video final.mp4 \
   --out qa-out \
   --language zh-Hant \
+  --channel-tier B \
   --bilingual-srt my-video.zh-Hant.srt my-video.en.srt
 ```
 
@@ -47,6 +49,7 @@ python3 scripts/full_video_qa.py \
   --out qa-out \
   --language en \
   --skip-subtitles \
+  --channel-tier A \
   --zh-srt my-video.zh-Hant.srt \
   --en-srt my-video.en.srt
 ```
@@ -63,6 +66,8 @@ Useful flags:
 - `--zh-srt` and `--en-srt` bilingual YouTube CC tracks
 - `--bilingual-srt ZH_SRT EN_SRT` equivalent pair form
 - `--srt-tolerance 0.05` maximum allowed bilingual timestamp drift
+- `--channel-tier A|B|C` pacing tier for visual-variety checks (default: auto from duration; `A` is sleep-safe)
+- `--skip-visual-variety` skip the v2.8 visual-variety / anti-template check
 
 ### Checks
 
@@ -79,7 +84,14 @@ Useful flags:
      1. Within-shot frames with `hypot(dx, dy) >= 0.5 px` occur **> 3.0 times per second**. Smooth slow pan stays under ~0.3 px/frame; integer-rounded jitter lands around 10–14 jumps/sec.
      2. Detrended cumulative background position amplitude (peak-to-peak after removing the within-shot linear / moving-average trend) exceeds **0.6 px**.
      3. Non-cut adjacent-frame mean luminance jump exceeds **3.0**.
-7. Bilingual SRT gate, required whenever `--zh-srt` / `--en-srt` or `--bilingual-srt` is passed (always pass them for videos with speech):
+7. Visual variety / anti-template check, enabled by default:
+   - Always writes a reminder into `report.md` / `report.json`.
+   - Flags an opening that stays on plain solid-color / low-detail frames for more than 10 seconds.
+   - Flags excessive consecutive nearly-identical static frames (tier B: 16s; tier C: 8s).
+   - Flags a persistent corner badge or bottom bar that stays locked across most scene cuts.
+   - `--channel-tier A` keeps those findings as warnings so intentional sleep / ambient holds do not fail QA. Auto-detect treats videos ≥ 90 minutes as tier A when the flag is omitted.
+   - Also spot-check proof frames for fake decorative charts and semantically unrelated stock. The script cannot read narration meaning; the producing agent still fails those by eye.
+8. Bilingual SRT gate, required whenever `--zh-srt` / `--en-srt` or `--bilingual-srt` is passed (always pass them for videos with speech):
    - both files exist and parse as valid UTF-8 `.srt`
    - exact 1:1 cue count
    - matching start/end timestamps per cue (tolerance ≤ 0.05s)
@@ -88,7 +100,7 @@ Useful flags:
    - `zh-Hant.srt` contains CJK characters and `en.srt` contains Latin letters across cues
    - structured PASS/FAIL with the failing cue index and timestamps
 
-Jitter, flicker, and bilingual SRT metrics are written into `report.json` and `report.md`.
+Jitter, flicker, visual-variety, and bilingual SRT metrics are written into `report.json` and `report.md`.
 
 The script writes `report.json`, `report.md`, and `proof_*.jpg` into `--out`. Exit code **1** means critical failure. Exit code **0** means pass. Hard gate 1 is **PASS** only when `scripts/full_video_qa.py` exits 0 on the finished file from `0:00` to the end.
 
@@ -115,7 +127,7 @@ Complete **all 4** before any Public switch:
 
 | Gate | Pass condition |
 | --- | --- |
-| 1 | `scripts/full_video_qa.py` returns **PASS** (0:00–end audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, LUFS compliance). |
+| 1 | `scripts/full_video_qa.py` returns **PASS** (0:00–end audio/video/subtitle sync, single-line hard-sub, zero repeated footage, zero jitter/flicker, visual-variety / anti-template check, LUFS compliance). |
 | 2 | `scripts/check_bilingual_srt.py` returns **PASS** (1:1 cue count, timestamp alignment, natural `zh-Hant` and `en`). |
 | 3 | YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**. |
 | 4 | YouTube Studio **Subtitles (字幕)** has **BOTH** Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded. |

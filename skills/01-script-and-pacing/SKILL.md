@@ -1,4 +1,4 @@
-# 01 — Script and Pacing (v2.5)
+# 01 — Script and Pacing (v2.8)
 
 First production stage. Output a locked `script.json` before any voice or picture work.
 
@@ -16,8 +16,9 @@ Pacing is **not** one-size-fits-all. Set `channel_tier` from the channel type.
 ### Tier B — Medium / Business, Finance & Educational Explainer
 - Typical length: 8–20 minutes.
 - Visual progression every **4–8 seconds**.
-- Prefer timelines, charts, brand/data comparisons, official or news screenshots, and key callouts.
-- Goal: clarity and logic.
+- Prefer pictures that match the spoken beat: reconstructions, maps, verified charts, documents, comparisons, or callouts.
+- Show a chart or timeline only when it plots real verified data from the narration.
+- Goal: clarity and logic. Layout stays free; cookie-cutter slides do not.
 
 ### Tier C — Fast / Commentary, Recaps & All Shorts
 - Visual change every **2–4 seconds**.
@@ -56,7 +57,7 @@ Assemble modular visual bricks (data card, split-screen compare, map/timeline, p
 The opening 30 seconds must earn the next minute:
 
 1. State a concrete claim, contrast, or unanswered question in the first sentence.
-2. Show the matching visual immediately (thumbnail language, not a logo sting).
+2. Show the matching visual immediately (thumbnail language, not a logo sting). Real scene art, custom illustration, or documentary imagery must appear within the first 3 seconds. Do not open with more than 10 seconds of plain solid-color text-swap title cards.
 3. Promise the payoff without dumping the whole conclusion.
 4. Avoid throat-clearing, channel intros, and “in this video I will…”.
 5. Use the locked host opening tone. Do not open in interchangeable explainer-bot voice.
@@ -126,7 +127,7 @@ Required fields:
 | `line_out_uniqueness_pct` | Line-Out Test result; must be `>= 30` |
 | `segments[].narration` | Exact spoken text |
 | `segments[].visual_type` | `kenburns`, `static`, `hold`, `callout`, `sidebyside`, `card`, `stock`, `clip`, `chapter` |
-| `segments[].asset` | Relative asset path or stock query |
+| `segments[].asset` | Relative asset path or stock query. The picture must depict the person, place, object, era, or metaphor in `narration`. |
 | `segments[].callout` | On-screen highlight text, or empty |
 | `segments[].duration_hint` | Seconds; must respect the tier cadence |
 

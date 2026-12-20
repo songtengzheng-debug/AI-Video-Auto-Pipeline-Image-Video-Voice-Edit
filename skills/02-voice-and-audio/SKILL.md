@@ -1,4 +1,4 @@
-# 02 — Voice and Audio (v2.5)
+# 02 — Voice and Audio (v2.8)
 
 Second stage. Turn `script.json` narration into a mixed soundtrack.
 
@@ -6,7 +6,7 @@ Do not start this stage until Skill 01 has passed the Pre-Script 3 Seeds, the Li
 
 ## Expressive narrative voiceover
 
-Use a voice that sounds like a person telling a story: natural emotion, emphasis, and pauses. Match the locked host persona, stance, and opening tone in the channel’s local `IP_BIBLE.md`. Reject a generic neutral “AI assistant” read.
+Use a voice that sounds like a person telling a story: natural emotion, emphasis, and pauses. Match the locked host persona, stance, and opening tone in the channel’s local `IP_BIBLE.md`. Reject a generic neutral “AI assistant” read. Keep the pipeline at zero spend: pair any paid-model temptation with the public `AI-` free-quota skill, and stay on `edge-tts` or `kokoro-tts`.
 
 Supported engines:
 
