@@ -1,8 +1,8 @@
-# Master Orchestrator Skill (v2.9)
+# Master Orchestrator Skill (v3.0)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap.
 
-v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. v2.9 adds the **T-1 Pre-Produce & YouTube Studio Scheduled Publishing** workflow: finish, upload Unlisted/Private, and pass all 4 hard QA gates the day before the target publish date, then schedule the prime-time slot. Specialists add craft. They never replace Core `01`–`08`.
+v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. v2.9 adds the **T-1 Pre-Produce & YouTube Studio Scheduled Publishing** workflow: finish, upload Unlisted/Private, and pass all 4 hard QA gates the day before the target publish date, then schedule the prime-time slot. v3.0 adds **Channel-Wide YPP Monetization Compliance Guardrails** because YouTube evaluates the **entire channel**, not one video. Specialists add craft. They never replace Core `01`–`08`.
 
 ## Channel Archetype → Exact Skill Extraction Table
 
@@ -78,6 +78,8 @@ v2.8 visual gates sit beside those checks: no stamped HUD/overlay across consecu
 
 v2.9 delivery gates sit beside those checks: T-1 pre-produce, Unlisted/Private upload, all 4 hard gates PASS the day before the target publish date, then YouTube Studio **Scheduled (`排程`)** for the next-day prime-time slot.
 
+v3.0 channel-wide YPP gates sit beside those checks: title-pattern rotation against the last 10 uploads, story-skeleton de-duplication against the last 20 videos, blueprint cap of at most 2 appearances in the last 4 videos, thumbnail composition rotation, 30-second promise payoff, scripture authenticity on Tier A sleep / spiritual channels, sensitive-topic disclaimers, the photorealistic AI reenactment disclosure decision with a logged reason, and draft-only Community Posts / comment replies / pins that wait for explicit owner approval.
+
 Right after scheduling, post this one-line confirmation in chat:
 
 ```text
@@ -110,6 +112,44 @@ Every long-form video and every Short follows this delivery path.
   - Keep `Published Long:` / `Published Short:` only if published immediately.
 - **Subtitle rule (explicit):** Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs), and always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio so viewers in either language can toggle captions cleanly.
 
+## v3.0 Channel-Wide YPP Monetization Compliance Guardrails
+
+YouTube YPP review evaluates the **entire channel**, not one video. Apply these eight rules on every channel type. Keep every v2.9 rule intact: T-1 pre-produce, YouTube Studio Scheduled (`排程`) publish, single primary-language hard-sub, dual `zh-Hant` and `en` CC, 4 hard QA gates, zero copyright, and zero spend.
+
+### Rule 1 — Own-Channel Title Pattern Rotation (5–10 Formats)
+
+Every channel’s local `IP_BIBLE.md` must define **5–10 distinct title sentence patterns** and rotate them. Before publishing, check the channel’s last 10 uploaded titles. Never reuse the same fill-in-the-blank title formula with only a swapped noun or number. Keep the existing Top-20 competitor title differentiation. Log the title pattern code in the channel ledger.
+
+### Rule 2 — Story-Skeleton De-Duplication
+
+Record a 1-sentence story skeleton (`protagonist + conflict + resolution`) for every video and compare it against the channel’s last 20 videos. Reject and re-angle if it is merely the same story beat with a swapped location, brand, or historical figure. Tighten narrative blueprint rotation: any single blueprint (`A`/`B`/`C`/`D`) may appear **at most 2 times in the last 4 videos**, and never back-to-back. The v2.5 consecutive-video ban on repeating blueprint, hook type, or opening visual rhythm still applies.
+
+### Rule 3 — Weekly Channel-Wide Portfolio Audit
+
+Once a week, inspect the channel’s last 20 videos side-by-side (titles + thumbnails + story skeletons + opening visuals) as a YouTube YPP reviewer would. If the grid looks templated, repetitive, or mass-produced, pause or slow uploads and refresh patterns before continuing.
+
+### Rule 4 — Thumbnail Layout Rotation (2–3 Compositions) + 30-Second Promise Payoff
+
+Keep the channel’s brand colors and typography recognizable, but rotate **2–3 distinct thumbnail compositions** (the thumbnail disruptor) so the channel feed never looks like a stamped grid. Every claim or hook promised by the title and thumbnail must be genuinely addressed within the **first 30 seconds** and backed by real substance. Hard ban on sensationalized fear-mongering and unsatisfying or off-putting clickbait.
+
+### Rule 5 — Scripture / Sleep / Spiritual Authenticity Rule (Tier A Sleep & Spiritual Channels)
+
+Read or faithfully paraphrase real, verifiable scripture with exact book/chapter citations. Hard ban on fabricated religious or historical stories, “secret proofs”, or false promises (healing, wealth, miracles) in titles, thumbnails, or narration.
+
+### Rule 6 — Sensitive Topics Guardrail (War, Crime/Law, Finance, Health/Psychology)
+
+Maintain neutral, fact-checked reporting with 2-source verification. Never provide medical, legal, or financial advice. Add a clear disclaimer in the video description whenever covering finance, legal/crime, or health/psychology. Hard ban on photorealistic AI avatars impersonating real experts, doctors, or lawyers. For true-crime / mystery / survival, ban gratuitous gore and sensationalized exploitation of victims.
+
+### Rule 7 — Photorealistic AI Reenactment Disclosure Check
+
+Whenever documentary, true-crime, historical, or business videos include photorealistic AI reenactments of real events or people, explicitly evaluate and check YouTube Studio’s **Altered or Synthetic Content** disclosure box and log the decision reason in the local ledger.
+
+### Rule 8 — Community Posts & Real Viewer Comment Replies/Pins (STRICTLY DRAFT-ONLY, OWNER APPROVAL REQUIRED)
+
+Channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies plus **1 pinned comment** for real viewer comments. Never invent fake or fabricated comments. These drafts keep authentic human engagement signals on the channel.
+
+**HARD GATE:** Every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly on the channel without the owner’s explicit go-ahead.
+
 ## Self-Scheduling and Built-In Safety Valve
 
 Each agent maintains its own recurring production schedule and self-audit loop. Do not wait for external nudging.
@@ -131,10 +171,10 @@ Do not force 1 long video per day across every genre. Ultra-long sleep uploads s
 
 ## Two-Layer Creative Rule
 
-- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, the Unlisted/Private self-QA gate, and the v2.9 T-1 scheduled-publish path. No experiment may violate Layer 1.
+- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, the Unlisted/Private self-QA gate, the v2.9 T-1 scheduled-publish path, and the v3.0 channel-wide YPP guardrails. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
-Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, and the four monetization guardrails stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint.
+Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, the four monetization guardrails stay mandatory, and the v3.0 channel-wide YPP rules stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, reuse the previous video’s blueprint, or ship a cloned title formula, recycled story skeleton, stamped thumbnail grid, or unpaid 30-second promise.
 
 A specialist may add a storyboard method, a paper thumbnail layout, a GSAP rig, a 7-act documentary spine, or a 3-layer Shorts hook. It may not import karaoke captions, stacked bilingual hard-subs, looping gameplay plates, integer-pixel Ken Burns, a hardcoded API-key workflow, or a turnkey auto-upload that skips the four hard gates.
 
@@ -144,7 +184,8 @@ Every channel keeps a local `IP_BIBLE.md` copied from [`templates/IP_BIBLE.templ
 
 - **20% Fixed IP Fingerprint:** distinct host persona, stance, opening tone, and catchphrases; locked 2-primary + 1-accent palette; thumbnail layout signature; character/mascot consistency where used; 1-second sonic signature; one proprietary signature segment; and a living audience comment loop. Ban generic neutral “AI assistant” tone.
 - **80% Modular Lego Rotation:** four interchangeable narrative blueprints (`A` Cold-Open Mystery / Reverse Chronology, `B` Head-to-Head Contrast / Versus, `C` Turning-Point Timeline Anatomy, `D` Myth-Busting / Hidden Mistake Breakdown) plus reusable visual bricks (data card, split-screen compare, map/timeline, primary clip/illustration).
-- **No-Repeat Rotation Rule:** never use the same narrative blueprint, hook type, or opening visual rhythm on two consecutive videos. Log the blueprint code in the channel’s local ledger.
+- **No-Repeat Rotation Rule:** never use the same narrative blueprint, hook type, or opening visual rhythm on two consecutive videos. Any single blueprint (`A`/`B`/`C`/`D`) may appear **at most 2 times in the last 4 videos**. Log the blueprint code in the channel’s local ledger.
+- **v3.0 channel-wide YPP rules:** rotate 5–10 title patterns, de-duplicate story skeletons against the last 20 videos, run the weekly last-20 portfolio audit, rotate 2–3 thumbnail compositions, pay off every title/thumbnail promise within the first 30 seconds, keep scripture authentic on Tier A sleep / spiritual channels, apply the sensitive-topics guardrail, log the photorealistic AI reenactment disclosure decision, and draft Community Posts plus real-comment replies/pins for owner approval before any public post.
 
 ## Three Pacing Tiers by Channel Type
 
@@ -194,7 +235,7 @@ Keep only the true non-negotiable guardrails:
 ## Mandatory pipeline
 
 ### 01 — Script and pacing
-Write a standalone script. Shorts are never lazily clipped from a long video. Before drafting, confirm the local `IP_BIBLE.md`, pick a rotated blueprint `A/B/C/D`, and write the Pre-Script 3 Non-Generic Seeds. After drafting, run the matching humanize specialist section, then pass the Line-Out Test (劃線測試 ≥ 30% uniqueness). Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, `blueprint`, and `segments[]`. If the hook or structure is an experiment, open a Module 07 log first. Do not start voice generation until Module 08 script gates pass.
+Write a standalone script. Shorts are never lazily clipped from a long video. Before drafting, confirm the local `IP_BIBLE.md`, pick a rotated blueprint `A/B/C/D` that respects the last-4 cap, write the Pre-Script 3 Non-Generic Seeds, and write the 1-sentence story skeleton. Compare that skeleton against the channel’s last 20 videos and re-angle if it is the same beat with a swapped location, brand, or historical figure. After drafting, run the matching humanize specialist section, then pass the Line-Out Test (劃線測試 ≥ 30% uniqueness). Confirm every title/thumbnail promise is paid off within the first 30 seconds. On Tier A sleep / spiritual channels, cite real scripture with book/chapter. On war, crime/law, finance, or health/psychology topics, keep 2-source verification and never give medical, legal, or financial advice. Emit canonical `script.json` with `channel_tier`, `aspect_ratio`, `language`, `blueprint`, and `segments[]`. If the hook or structure is an experiment, open a Module 07 log first. Do not start voice generation until Module 08 script gates pass.
 
 ### 02 — Voice and audio
 Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the locked host persona, never a generic AI-assistant read. Mix with strictly copyright-free BGM via [`scripts/mix_audio.py`](./scripts/mix_audio.py). Target **−14 to −18 LUFS**. Auto-duck BGM under narration. Mute original clip audio by default. Keep the channel’s 1-second sonic signature copyright-free.
@@ -213,13 +254,13 @@ Every long-form video and every Short with speech must also keep two timestamp-s
 Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate, the visual-variety / anti-template check, `--channel-tier`, and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop. Shorts also need the safe-zone contact-sheet check from the specialist module.
 
 ### 06 — Packaging and upload
-Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle. Log the blueprint code in the local ledger. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Finish this stage on T-1. After all 4 hard gates PASS, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot and post the one-line scheduled-link confirmation. Use immediate **Public** only for an explicitly requested same-day catch-up.
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Rotate one of the channel’s 2–3 thumbnail compositions. Before locking a title, inspect the top ~20 YouTube results for the main keyword, differentiate the angle, and check the channel’s last 10 uploaded titles so the same fill-in-the-blank formula is not reused with only a swapped noun or number. Log the blueprint code and title pattern code in the local ledger. Add a description disclaimer whenever covering finance, legal/crime, or health/psychology. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check, including photorealistic AI reenactments of real events or people, and log the decision reason. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Finish this stage on T-1. After all 4 hard gates PASS, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot and post the one-line scheduled-link confirmation. Use immediate **Public** only for an explicitly requested same-day catch-up. If preparing a Community Post, comment reply, or pinned comment, draft it and wait for the owner’s explicit approval before any public action.
 
 ### 07 — Creative evolution
 Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. If 2 consecutive long videos underperform, run the Module 07 packaging audit from the safety valve. See Module 07 for the experiment log.
 
 ### 08 — Personal IP and anti-template
-Consult Module 08 on every video. Keep the 20% fingerprint locked, rotate the 80% blueprint, write the 3 seeds, pass the 30% Line-Out Test, differentiate the title against the Top-20 results, log `A/B/C/D` locally, and complete the Altered / Synthetic disclosure check. See Module 08 and [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md).
+Consult Module 08 on every video. Keep the 20% fingerprint locked, rotate the 80% blueprint under the last-4 cap, write the 3 seeds, pass the 30% Line-Out Test, rotate the title pattern against the last 10 uploads, de-duplicate the story skeleton against the last 20 videos, differentiate the title against the Top-20 results, log `A/B/C/D` and the title pattern code locally, complete the Altered / Synthetic disclosure check with a logged reason, keep the weekly last-20 portfolio audit current, and keep Community Posts plus real-comment replies/pins draft-only until the owner approves. See Module 08 and [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md).
 
 ## Runnable CLI
 
@@ -239,7 +280,7 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 ## Delivery floor
 
 - Latest `main` pulled at the start of every scheduled run; no legacy workflow.
-- Local `IP_BIBLE.md` instantiated; 20% fingerprint locked; blueprint `A/B/C/D` rotated and logged; Pre-Script 3 Seeds written; Line-Out Test ≥ 30%.
+- Local `IP_BIBLE.md` instantiated; 20% fingerprint locked; 5–10 title patterns and 2–3 thumbnail compositions defined; blueprint `A/B/C/D` rotated, capped at 2 appearances in the last 4 videos, and logged; Pre-Script 3 Seeds written; story skeleton recorded and checked against the last 20 videos; Line-Out Test ≥ 30%.
 - Matching specialists loaded for the channel archetype; humanize pass completed before voice.
 - Shorts 3-second hook scored ≥ 6/10; if every candidate scored under 6, the topic angle was rewritten.
 - Every load-bearing number has a 2-independent-source Claim Ledger line. No invented analytics or stats.
@@ -254,7 +295,11 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 - Copyright-safe picture and music; original clip audio muted by default.
 - Preview and full video share one rendering pipeline.
 - All 4 hard gates PASS: `full_video_qa.py`, `check_bilingual_srt.py`, Studio Checks (Copyright) at 0 issues, and both ZH+EN CC tracks uploaded.
-- Top-20 title differentiation done; YouTube Studio Altered / Synthetic content disclosure check recorded.
+- Top-20 title differentiation done; last-10 own-channel title pattern check done; title pattern code logged; thumbnail composition rotated; title and thumbnail promises paid off within the first 30 seconds; YouTube Studio Altered / Synthetic content disclosure check recorded with the decision reason.
+- Tier A sleep / spiritual videos cite real scripture with book/chapter and make no false healing, wealth, or miracle promises.
+- Sensitive topics use 2-source verification, never give medical/legal/financial advice, carry a description disclaimer when required, and never use photorealistic AI avatars impersonating real experts, doctors, or lawyers.
+- Weekly last-20 portfolio audit is current; if the grid looks templated, uploads pause or slow until patterns are refreshed.
+- Community Posts, comment replies, and comment pins, when prepared, are drafts only. They use real viewer comments, never fabricated quotes, and they wait for the owner’s explicit go-ahead before any public post, reply, or pin.
 - T-1 pre-produce: fully produced, rendered, uploaded Unlisted/Private, and all 4 hard gates PASS the day before the target publish date.
 - After gates PASS on T-1, YouTube Studio **Scheduled (`排程`)** for the next-day prime-time slot; immediate Public only for an explicitly requested same-day catch-up; one-line scheduled-link (or published-link) confirmation posted.
 - Own schedule, 48–72h analytics, and the 2-consecutive-underperform safety valve kept current.

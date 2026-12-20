@@ -1,4 +1,4 @@
-# 06 — Packaging and Upload (v2.9)
+# 06 — Packaging and Upload (v3.0)
 
 Final stage. Package a QA-cleared master. Do not publish or schedule through an unresolved copyright check or a missing bilingual CC track. This agent finishes packaging on T-1 and schedules itself after all 4 hard gates PASS. Do not wait for an external manager, supervisor bot, or human approval.
 
@@ -9,17 +9,22 @@ Consult [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-a
 - One dominant subject, readable at mobile size.
 - High contrast; limited text (about 3–5 words) if text is used at all.
 - Thumbnail language matches the first-15-seconds look (90/10 rule).
-- Follow the channel IP Bible thumbnail layout signature and locked palette (2 primary + 1 accent).
+- Follow the channel IP Bible thumbnail layout signature and locked palette (2 primary + 1 accent). Keep brand colors and typography recognizable.
+- Rotate **2–3 distinct thumbnail compositions** defined in the local `IP_BIBLE.md` so the channel feed never looks like a stamped grid. Log the composition code.
+- Every claim or hook promised by the title and thumbnail must be genuinely addressed within the **first 30 seconds** and backed by real substance.
+- Hard ban on sensationalized fear-mongering and unsatisfying or off-putting clickbait.
 - No fake play buttons, no misleading faces or numbers, no copied competitor art.
+- Hard ban on photorealistic AI avatars impersonating real experts, doctors, or lawyers.
+- On Tier A sleep / spiritual channels, no fabricated religious stories, “secret proofs”, or false healing / wealth / miracle promises on the thumbnail.
 - Export 1280×720 for long-form; Shorts use a clear first frame plus optional custom cover where the studio allows it.
 
 ## Title, description, chapters
 
-**Title:** specific outcome or contrast, no ALL-CAPS spam, no false urgency.
+**Title:** specific outcome or contrast, no ALL-CAPS spam, no false urgency. Pick one of the channel’s **5–10 distinct title sentence patterns** and rotate it. Before publishing, check the channel’s last 10 uploaded titles. Never reuse the same fill-in-the-blank title formula with only a swapped noun or number. Log the title pattern code in the local ledger. Hard ban on sensationalized fear-mongering, unsatisfying clickbait, fabricated religious claims, and false healing / wealth / miracle promises.
 
 **Top-20 Competitor Title Differentiation:** before locking a title, inspect the top ~20 YouTube results for the main keyword. Deliberately avoid cloned title formulas and clichés. Differentiate the angle — mistake / why-not / hidden-cost / contrast — instead of a generic “How to.” Record the keyword, the cloned formulas avoided, and the chosen angle in the channel’s local `IP_BIBLE.md` ledger. Keep this public repository free of competitor channel names, handles, and video URLs.
 
-**Blueprint logging:** write this video’s narrative blueprint code (`A` / `B` / `C` / `D`), hook type, and opening visual rhythm into the local ledger before Scheduled or Public. Confirm none of those three repeated the previous video.
+**Blueprint logging:** write this video’s narrative blueprint code (`A` / `B` / `C` / `D`), hook type, opening visual rhythm, title pattern code, thumbnail composition code, and 1-sentence story skeleton into the local ledger before Scheduled or Public. Confirm none of the consecutive-video fields repeated the previous video, and confirm the chosen blueprint appears at most 2 times in the last 4 videos.
 
 **Description template:**
 
@@ -41,7 +46,12 @@ Sources and licenses:
 - Stock: library names
 
 Captions: primary-language hard-sub (Tier B/C) plus uploaded Chinese (Traditional) and English CC tracks.
+
+Disclaimer (required when covering finance, legal/crime, or health/psychology):
+This video is for information and education only. It is not medical, legal, or financial advice.
 ```
+
+Whenever covering finance, legal/crime, or health/psychology, include that disclaimer (or an equivalent clear disclaimer in the channel language) in the video description.
 
 **Chapters:** first stamp `0:00`, at least three chapters on long-form, labels that match the spoken structure.
 
@@ -75,7 +85,7 @@ Every long-form video and every Short follows this delivery path.
    2. `scripts/check_bilingual_srt.py` returns **PASS**.
    3. YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**.
    4. YouTube Studio **Subtitles (字幕)** has **BOTH** `zh-Hant` and `en` `.srt` tracks uploaded.
-3. Complete the Module 08 packaging gates: Top-20 title differentiation, blueprint `A/B/C/D` logged, and the Altered / Synthetic content disclosure check below.
+3. Complete the Module 08 packaging gates: Top-20 title differentiation, last-10 own-channel title pattern check, title pattern code logged, thumbnail composition rotated, 30-second promise payoff confirmed, blueprint `A/B/C/D` logged, sensitive-topic disclaimer added when required, and the Altered / Synthetic content disclosure check below with a logged decision reason.
 4. **If ANY gate fails:** do not publish or schedule. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
 5. **Once ALL 4 gates PASS** on T-1 and the Module 08 packaging gates are recorded: set visibility to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T). Do not wait for human or external manager approval. Use immediate **Public** only when catching up a same-day slot that was explicitly requested.
 
@@ -120,7 +130,9 @@ Each agent maintains its own recurring production schedule. Do not wait for exte
 
 Do not force 1 long video per day across every genre. Ultra-long sleep uploads spaced 3–4 days apart avoid self-cannibalizing long-tail recommendations.
 
-Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, if the thumbnail/title overclaims, if Top-20 title differentiation was skipped, if the blueprint code was not logged, or if a required Altered / Synthetic disclosure box is unchecked, **do not publish or schedule**.
+Publish safety valve: if `full_video_qa.py` failed, if bilingual SRT QA failed, if Unlisted/Private Content ID is not clean, if either CC track is missing, if the thumbnail/title overclaims, if Top-20 title differentiation was skipped, if the last-10 title pattern check failed, if the blueprint code or title pattern code was not logged, if a required sensitive-topic disclaimer is missing, or if a required Altered / Synthetic disclosure box is unchecked, **do not publish or schedule**.
+
+**Weekly Channel-Wide Portfolio Audit:** once a week, inspect the channel’s last 20 videos side-by-side (titles + thumbnails + story skeletons + opening visuals) as a YouTube YPP reviewer would. If the grid looks templated, repetitive, or mass-produced, pause or slow uploads and refresh patterns before continuing. Record the audit in the local `IP_BIBLE.md`.
 
 **Autonomous Safety Valve:** if 2 consecutive long videos underperform (near-zero impressions or very low CTR/retention):
 
@@ -156,12 +168,22 @@ Mandatory on every upload, long-form and Shorts.
 
 If a video contains **realistic** AI-generated visuals or realistic synthetic voices depicting real people, events, or scenes that could be mistaken for real footage, check YouTube’s **“Altered or synthetic content”** disclosure box on upload. Studio may label the same control **AI use**.
 
+Whenever documentary, true-crime, historical, or business videos include photorealistic AI reenactments of real events or people, explicitly evaluate and check YouTube Studio’s **Altered or Synthetic Content** disclosure box and log the decision reason in the local ledger.
+
 Stylized animations such as stick figures, pure text / data cards, or clearly stylized illustrations do **not** require over-checking.
 
-Record `required-and-checked` or `not required` in the local ledger. Do not skip the check. Do not switch to Scheduled or Public while a required disclosure is still unchecked.
+Record `required-and-checked` or `not required`, plus the decision reason, in the local ledger. Do not skip the check. Do not switch to Scheduled or Public while a required disclosure is still unchecked.
+
+## Rule 8 — Community Posts & Real Viewer Comment Replies/Pins (STRICTLY DRAFT-ONLY, OWNER APPROVAL REQUIRED)
+
+After packaging, channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies plus **1 pinned comment** for real viewer comments. Never invent fake or fabricated comments. These drafts keep authentic human engagement signals on the channel.
+
+**HARD GATE:** Every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly on the channel without the owner’s explicit go-ahead.
+
+A scheduled or published video does not authorize a public Community Post, reply, or pin. Keep those drafts in chat or the channel-local workspace until the owner approves the exact text.
 
 ## Done
 
-The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the blueprint code is logged, the Altered / Synthetic disclosure check is recorded, packaging defaults are set, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted.
+The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the last-10 title pattern check is done, the title pattern code and blueprint code are logged, the thumbnail composition is rotated, the 30-second promise payoff is confirmed, any required sensitive-topic disclaimer is in the description, the Altered / Synthetic disclosure check is recorded with the decision reason, packaging defaults are set, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted. Community Posts, comment replies, and comment pins stay draft-only until the owner gives explicit approval.
 
 If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
