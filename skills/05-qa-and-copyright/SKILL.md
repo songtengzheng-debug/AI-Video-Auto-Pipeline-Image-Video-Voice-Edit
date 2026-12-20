@@ -1,8 +1,8 @@
-# 05 — QA and Copyright (v2.8)
+# 05 — QA and Copyright (v3.0)
 
 Fifth stage. Nothing ships without a full-length automated gate, a bilingual SRT gate, **and** an Unlisted/Private YouTube Studio copyright check. This agent is its own QA gatekeeper. Do not wait for an external manager or supervisor bot.
 
-Module 08 monetization gates (seeds, line-out, blueprint rotation, Top-20 title differentiation, Altered / Synthetic disclosure) sit beside these technical gates. A technically clean generic video still fails v2.5. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
+Module 08 monetization gates (seeds, line-out, blueprint rotation, Top-20 title differentiation, Altered / Synthetic disclosure) sit beside these technical gates. A technically clean generic video still fails v2.5. v3.0 channel-wide YPP checks also sit beside these gates: 30-second promise payoff, story-skeleton uniqueness, scripture authenticity on Tier A sleep / spiritual channels, sensitive-topic fact-check and disclaimer, and the photorealistic AI reenactment disclosure decision. See [`../08-personal-ip-and-anti-template/SKILL.md`](../08-personal-ip-and-anti-template/SKILL.md).
 
 This stage is part of the Module 07 Layer 1 quality floor. A creative experiment still needs a full-length `scripts/full_video_qa.py` pass, a passing bilingual `.srt` pair, and a clean Unlisted/Private copyright check. See [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
 
@@ -106,6 +106,14 @@ The script writes `report.json`, `report.md`, and `proof_*.jpg` into `--out`. Ex
 
 Also spot-check the proof frames at start, midpoint, and end. Confirm the last spoken line is intact.
 
+v3.0 editorial QA beside the automated gate:
+
+- Watch `0:00–0:30` and confirm every claim or hook promised by the title and thumbnail is genuinely addressed and backed by real substance. Fail sensationalized fear-mongering and unsatisfying or off-putting clickbait.
+- Confirm the story skeleton is unique against the channel’s last 20 videos.
+- On Tier A sleep / spiritual channels, confirm real scripture with exact book/chapter citations and no fabricated stories, “secret proofs”, or false healing / wealth / miracle promises.
+- On war, crime/law, finance, or health/psychology topics, confirm 2-source verification, no medical/legal/financial advice, no photorealistic AI avatars impersonating real experts/doctors/lawyers, and no gratuitous gore or sensationalized exploitation of victims on true-crime / mystery / survival videos.
+- On documentary, true-crime, historical, or business videos with photorealistic AI reenactments of real events or people, confirm the Altered / Synthetic disclosure decision and logged reason before handoff to Skill 06.
+
 If QA fails, fix the root cause across the whole timeline and re-run. Do not patch only the opening. Jitter failures are repaired by re-rendering with supersampled Ken Burns or a static hold, then burning subtitles again. Bilingual SRT failures are repaired by restoring 1:1 cue timing, then re-running the checker.
 
 ## Mandatory Unlisted / Private upload
@@ -134,7 +142,7 @@ Complete **all 4** on T-1, before any Scheduled or Public switch:
 
 **If ANY gate fails:** do not publish or schedule. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
 
-**Once ALL 4 gates PASS on T-1:** Skill 06 sets visibility to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T). Do not wait for human or external manager approval. Immediate **Public** is only for catching up a same-day slot that was explicitly requested.
+**Once ALL 4 gates PASS on T-1:** Skill 06 sets visibility to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T). Do not wait for human or external manager approval. Immediate **Public** is only for catching up a same-day slot that was explicitly requested. The four hard gates stay mandatory. v3.0 YPP checks do not replace them, and they must also be complete before Scheduled or Public.
 
 ## Handoff
 

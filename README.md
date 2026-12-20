@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.9)
+# YouTube Production Skill Suite (v3.0)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-20 (v2.9)
+> Last updated: 2026-12-20 (v3.0)
 
 ## Iron Rule (No Regression)
 
@@ -12,7 +12,7 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.9 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v3.0 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/) and applies the channel-wide YPP compliance guardrails.
 
 The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
 
@@ -29,6 +29,19 @@ Always load Core `01`–`08`. Then pick specialists by archetype:
 | New Turnkey Channel Setup | `turnkey-channel-pipelines` + the matching niche specialists |
 
 The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v3.0
+
+YouTube YPP review evaluates the **entire channel**, not one video. v3.0 adds **Channel-Wide YPP Monetization Compliance Guardrails** across every channel type. All v2.9 rules stay in force: T-1 pre-produce, YouTube Studio Scheduled (`排程`) publish, single primary-language hard-sub, dual `zh-Hant` and `en` CC, 4 hard QA gates, zero copyright, and zero spend.
+
+- **Rule 1 — Own-Channel Title Pattern Rotation (5–10 Formats).** Every channel’s local `IP_BIBLE.md` defines **5–10 distinct title sentence patterns** and rotates them. Before publishing, check the channel’s last 10 uploaded titles. Never reuse the same fill-in-the-blank title formula with only a swapped noun or number. Top-20 competitor title differentiation stays mandatory. Log the title pattern code in the channel ledger.
+- **Rule 2 — Story-Skeleton De-Duplication.** Record a 1-sentence story skeleton (`protagonist + conflict + resolution`) for every video and compare it against the channel’s last 20 videos. Reject and re-angle if it is merely the same story beat with a swapped location, brand, or historical figure. Narrative blueprint rotation tightens: any single blueprint (`A`/`B`/`C`/`D`) may appear **at most 2 times in the last 4 videos**, and never back-to-back.
+- **Rule 3 — Weekly Channel-Wide Portfolio Audit.** Once a week, inspect the channel’s last 20 videos side-by-side (titles + thumbnails + story skeletons + opening visuals) as a YouTube YPP reviewer would. If the grid looks templated, repetitive, or mass-produced, pause or slow uploads and refresh patterns before continuing.
+- **Rule 4 — Thumbnail Layout Rotation (2–3 Compositions) + 30-Second Promise Payoff.** Keep the channel’s brand colors and typography recognizable, but rotate **2–3 distinct thumbnail compositions** so the channel feed never looks like a stamped grid. Every claim or hook promised by the title and thumbnail must be genuinely addressed within the **first 30 seconds** and backed by real substance. Hard ban on sensationalized fear-mongering and unsatisfying or off-putting clickbait.
+- **Rule 5 — Scripture / Sleep / Spiritual Authenticity Rule (Tier A Sleep & Spiritual Channels).** Read or faithfully paraphrase real, verifiable scripture with exact book/chapter citations. Hard ban on fabricated religious or historical stories, “secret proofs”, or false promises (healing, wealth, miracles) in titles, thumbnails, or narration.
+- **Rule 6 — Sensitive Topics Guardrail (War, Crime/Law, Finance, Health/Psychology).** Maintain neutral, fact-checked reporting with 2-source verification. Never provide medical, legal, or financial advice. Add a clear disclaimer in the video description whenever covering finance, legal/crime, or health/psychology. Hard ban on photorealistic AI avatars impersonating real experts, doctors, or lawyers. For true-crime / mystery / survival, ban gratuitous gore and sensationalized exploitation of victims.
+- **Rule 7 — Photorealistic AI Reenactment Disclosure Check.** Whenever documentary, true-crime, historical, or business videos include photorealistic AI reenactments of real events or people, explicitly evaluate and check YouTube Studio’s **Altered or Synthetic Content** disclosure box and log the decision reason in the local ledger.
+- **Rule 8 — Community Posts & Real Viewer Comment Replies/Pins (STRICTLY DRAFT-ONLY, OWNER APPROVAL REQUIRED).** Channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies plus 1 pinned comment for real viewer comments. Never invent fake or fabricated comments. **HARD GATE:** every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly without the owner’s explicit go-ahead.
 
 ## What changed in v2.9
 
@@ -127,10 +140,10 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion, v2.8 overlay / fake-chart / stock bans |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
-| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, T-1 scheduled publish, differentiated cadence, safety valve |
+| [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates, v3.0 30-second payoff / sensitive-topic / scripture / AI-reenactment checks |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail composition rotation, metadata, dual CC upload, title-pattern rotation, Top-20 differentiation, disclosure check, sensitive-topic disclaimer, T-1 scheduled publish, differentiated cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
-| [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
+| [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails, v3.0 channel-wide YPP compliance rules |
 | [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |
 | [`skills/specialists/stickman-and-2d-explainer/SKILL.md`](./skills/specialists/stickman-and-2d-explainer/SKILL.md) | FK/SVG stickman reuse, Director v3.2 framing/audio, outlier mining, smooth programmatic motion |
 | [`skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md`](./skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md) | Storyboard shot lists, density checks, data cards, paper/editorial thumbnails |
@@ -139,12 +152,12 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 | [`skills/specialists/documentary-and-whatif-explainer/SKILL.md`](./skills/specialists/documentary-and-whatif-explainer/SKILL.md) | 9-stage / 7-act documentary pipeline, What-If 60s workflow, 2-source Claim Ledger |
 | [`skills/specialists/chinese-audio-first-narration/SKILL.md`](./skills/specialists/chinese-audio-first-narration/SKILL.md) | Audio-first ZH timeline, clause captions, pronunciation preflight, 9-beat commentary arc |
 | [`skills/specialists/turnkey-channel-pipelines/SKILL.md`](./skills/specialists/turnkey-channel-pipelines/SKILL.md) | Turnkey pipeline comparison plus the mandatory monetization wrapper |
-| [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible and local production ledger |
+| [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md) | Copy-ready channel IP Bible, title-pattern library, thumbnail compositions, story-skeleton ledger, weekly portfolio audit |
 | [`scripts/`](./scripts/) | Runnable Python CLIs (`mix_audio`, `render_visuals`, `align_and_burn_subs`, `full_video_qa`, `check_bilingual_srt`) |
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
 | [`best-practices.md`](./best-practices.md) | Current production standards |
-| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate, including T-1 scheduled publishing |
+| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate, including T-1 scheduled publishing and v3.0 channel-wide YPP checks |
 
 ## Upstream attribution
 

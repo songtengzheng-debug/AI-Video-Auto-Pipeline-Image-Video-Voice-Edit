@@ -1,4 +1,4 @@
-# Delivery and publish checklist (v2.9)
+# Delivery and publish checklist (v3.0)
 
 Every long-form video and every Short must pass every item before Scheduled (`排程`) or Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher. Finish production, Unlisted/Private upload, and all 4 hard gates on T-1, the day before the target publish date.
 
@@ -6,9 +6,14 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 
 - [ ] Latest `main` pulled at the start of the scheduled run (`git pull --ff-only origin main`) and `SKILL.md` plus `skills/01-*` → `skills/06-*` followed. Module 07 applied if craft departed from the starter template. Module 08 applied on every video. Matching specialists loaded from the Channel Archetype table in `SKILL.md`.
 - [ ] No legacy workflow, hardcoded timings, or unverified scripts.
-- [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone.
+- [ ] Channel-local `IP_BIBLE.md` exists (copied from `templates/IP_BIBLE.template.md`). 20% fingerprint locked: persona, stance, opening tone, catchphrases, 2 primary + 1 accent palette, thumbnail signature, sonic signature, proprietary segment, comment loop. No generic “AI assistant” tone. Local bible defines **5–10 title sentence patterns** and **2–3 thumbnail compositions**.
 - [ ] Pre-Script 3 Non-Generic Seeds written: (a) editorial stance / counter-intuitive insight, (b) concrete contrast / number / rare detail, (c) real-world takeaway or viewer-comment tie-in. No Wikipedia summary or straight plot retelling.
-- [ ] Narrative blueprint `A/B/C/D` chosen and rotated. Same blueprint, hook type, or opening visual rhythm was **not** used on the previous video.
+- [ ] Narrative blueprint `A/B/C/D` chosen and rotated. Same blueprint, hook type, or opening visual rhythm was **not** used on the previous video. The chosen blueprint appears **at most 2 times in the last 4 videos**.
+- [ ] 1-sentence story skeleton (`protagonist + conflict + resolution`) recorded and compared against the channel’s last 20 videos. Same story beat with only a swapped location, brand, or historical figure was rejected and re-angled.
+- [ ] Every claim or hook promised by the planned title and thumbnail is paid off within the **first 30 seconds** and backed by real substance. No sensationalized fear-mongering or unsatisfying / off-putting clickbait.
+- [ ] Tier A sleep / spiritual channels: real, verifiable scripture is read or faithfully paraphrased with exact book/chapter citations. No fabricated religious or historical stories, “secret proofs”, or false healing / wealth / miracle promises.
+- [ ] Sensitive topics (war, crime/law, finance, health/psychology): neutral fact-checked reporting with 2-source verification. No medical, legal, or financial advice. No photorealistic AI avatars impersonating real experts, doctors, or lawyers. True-crime / mystery / survival: no gratuitous gore or sensationalized exploitation of victims.
+- [ ] Weekly last-20 portfolio audit is current (titles + thumbnails + story skeletons + opening visuals). If the grid looked templated, repetitive, or mass-produced, uploads were paused or slowed and patterns refreshed before continuing.
 - [ ] After drafting, the matching ZH or EN humanize specialist pass ran, then the Line-Out Test (劃線測試) passed: at least **30%** of the script remains unique to this channel’s persona, angle, breakdown, or proprietary framework. Synonym-swapped generic text does not pass.
 - [ ] `script.json` records `channel_tier`, `aspect_ratio`, `language`, `blueprint`, `hook_type`, `opening_visual_rhythm`, `seeds`, `line_out_uniqueness_pct`, and `segments[]`.
 - [ ] Pacing matches the tier: **A** slow/ambient, **B** 4–8s, **C** 2–4s. Shorts use Tier C and a standalone script.
@@ -77,14 +82,18 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 
 ## Packaging and schedule
 
-- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`. Thumbnail matches the IP Bible layout signature and locked palette. Knowledge channels may use the paper / editorial craft in `skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md` without copying another channel’s art.
+- [ ] Thumbnail, title, description, and chapters follow `skills/06-packaging-and-upload/SKILL.md`. Thumbnail matches the IP Bible layout signature and locked palette, and uses one of the channel’s **2–3 rotated thumbnail compositions**. Knowledge channels may use the paper / editorial craft in `skills/specialists/knowledge-motion-and-paper-thumb/SKILL.md` without copying another channel’s art.
 - [ ] If a turnkey pipeline was used, the v2.5 monetization wrapper still ran: unique IP Bible, 30% Line-Out Test, `full_video_qa.py`, and dual ZH/EN CC.
 - [ ] Top-20 YouTube results for the main keyword inspected. Title avoids cloned formulas/clichés and uses a differentiated angle (mistake / why-not / hidden-cost / contrast, not a generic “How to”).
-- [ ] Blueprint code `A/B/C/D`, hook type, and opening visual rhythm logged in the channel-local `IP_BIBLE.md` ledger.
-- [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
+- [ ] Last 10 own-channel titles inspected. Title uses a rotated pattern from the bible’s 5–10 formats and does **not** reuse the same fill-in-the-blank formula with only a swapped noun or number. Title pattern code logged.
+- [ ] Blueprint code `A/B/C/D`, hook type, opening visual rhythm, title pattern code, thumbnail composition code, and story skeleton logged in the channel-local `IP_BIBLE.md` ledger.
+- [ ] Description includes a clear disclaimer whenever the video covers finance, legal/crime, or health/psychology.
+- [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Documentary, true-crime, historical, or business videos with photorealistic AI reenactments of real events or people explicitly evaluated the box and logged the decision reason. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
 - [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics. T-1 pre-produce plus next-day Scheduled (`排程`) prime-time slot kept.
-- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, missing blueprint log, or unchecked required disclosure means no Scheduled or Public publish.
+- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, failed last-10 title pattern check, missing blueprint or title-pattern log, missing required sensitive-topic disclaimer, or unchecked required disclosure means no Scheduled or Public publish.
+- [ ] Rule 8: any Community Post (poll, behind-the-scenes topic teaser, scripture/question prompt), comment reply, or pinned comment was drafted from genuine channel material and real viewer comments only. No fake or fabricated comments.
+- [ ] Rule 8 HARD GATE: every Community Post, comment reply, and comment pin was sent to the owner for explicit approval FIRST. Nothing was auto-posted, auto-replied, or auto-pinned publicly without the owner’s explicit go-ahead.
 - [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 
 ## Creative experiment (only if Module 07 was used)
