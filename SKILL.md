@@ -1,8 +1,8 @@
-# Master Orchestrator Skill (v2.8)
+# Master Orchestrator Skill (v2.9)
 
 Single entry point for every YouTube production. Route **every** video — long-form and Shorts — strictly through the six production stages, apply Module 07 whenever craft would move beyond the starter template, and apply Module 08 on every video so the channel keeps a personal IP and stays outside YouTube’s Generic / Repetitive / Template-Mass-Produced Content trap.
 
-v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. Specialists add craft. They never replace Core `01`–`08`.
+v2.6 added a categorized specialist library under [`skills/specialists/`](./skills/specialists/). v2.7 expands that library to **8 focused modules**. v2.8 bans repetitive overlay templates and fake visuals, loosens cookie-cutter layout formulas, and sets a differentiated new-channel cadence. v2.9 adds the **T-1 Pre-Produce & YouTube Studio Scheduled Publishing** workflow: finish, upload Unlisted/Private, and pass all 4 hard QA gates the day before the target publish date, then schedule the prime-time slot. Specialists add craft. They never replace Core `01`–`08`.
 
 ## Channel Archetype → Exact Skill Extraction Table
 
@@ -35,7 +35,7 @@ Do not skip a production stage. Do not invent a parallel workflow. Modules 07 an
 
 If a channel matches more than one row, load the union of those specialists. Core `01`–`08` still win on every conflict.
 
-Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass.
+Each agent is its own strict QA gatekeeper and publisher. Run the full pipeline end-to-end without waiting for an external manager, supervisor bot, or human approval once the four hard gates pass on T-1, then schedule the next-day prime-time slot.
 
 The suite is **1 Master Skill + 8 modular Core sub-skills + 8 specialist modules + 5 Python CLI scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each channel instantiates that template once in its own local workspace as `IP_BIBLE.md`.
 
@@ -53,7 +53,7 @@ git pull --ff-only origin main
 
 Read this file, then execute stages `01` → `06` in order. Consult Module 08 before stage `01` and again at packaging. Consult Module 07 before any creative experiment. Load the specialists for the channel archetype. Cross-check [`mistakes.md`](./mistakes.md), [`best-practices.md`](./best-practices.md), and [`qa-checklist.md`](./qa-checklist.md) before delivery.
 
-## Autonomous Self-QA → Self-Publish Gate
+## Autonomous Self-QA → Scheduled Publish Gate
 
 Each agent acts as its own QA gatekeeper before publishing. Upload to YouTube Studio as **Unlisted** or **Private** first. Never publish a raw upload before checks finish.
 
@@ -64,11 +64,11 @@ Complete **all 4 mandatory hard gates**:
 3. YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**.
 4. YouTube Studio **Subtitles (字幕)** has **BOTH** Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded.
 
-**If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+**If ANY gate fails:** do not publish or schedule. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
 
-**Once ALL 4 gates PASS:** immediately switch the video visibility to **Public**. Do not wait for human or external manager approval.
+**Once ALL 4 gates PASS on T-1:** set YouTube Studio visibility to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T). Do not wait for human or external manager approval. Use immediate **Public** only when catching up a same-day slot that was explicitly requested.
 
-v2.5 editorial and monetization gates in Module 08 must also be complete before Public: rotated blueprint logged, Top-20 title differentiation done, and the YouTube Studio Altered / Synthetic content disclosure check recorded.
+v2.5 editorial and monetization gates in Module 08 must also be complete before Scheduled or Public: rotated blueprint logged, Top-20 title differentiation done, and the YouTube Studio Altered / Synthetic content disclosure check recorded.
 
 v2.6 specialist gates sit beside those checks: humanize pass on the script, archetype visual craft, and Shorts safe-zone hard-sub placement when the export is 9:16.
 
@@ -76,19 +76,46 @@ v2.7 specialist gates sit beside those checks: Shorts 3-second hook score **≥ 
 
 v2.8 visual gates sit beside those checks: no stamped HUD/overlay across consecutive scenes, no >10s solid-color text-swap opening, no fake decorative chart, and no semantically unrelated stock. Pass `--channel-tier` that matches `script.json` when running `full_video_qa.py`.
 
-Right after switching to Public, post this one-line confirmation in chat:
+v2.9 delivery gates sit beside those checks: T-1 pre-produce, Unlisted/Private upload, all 4 hard gates PASS the day before the target publish date, then YouTube Studio **Scheduled (`排程`)** for the next-day prime-time slot.
+
+Right after scheduling, post this one-line confirmation in chat:
+
+```text
+Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
+```
+
+Use `Scheduled Short (<YYYY-MM-DD HH:MM TZ>):` for a Short.
+
+Keep `Published Long:` / `Published Short:` only when the video was published immediately for an explicitly requested same-day catch-up:
 
 ```text
 Published Long: <public YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
 ```
 
-Use `Published Short:` for a Short. The owner should receive only clean published links.
+```text
+Published Short: <public YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)
+```
+
+The owner should receive only clean scheduled or published links.
+
+## T-1 Pre-Produce & Scheduled Publishing Rule (v2.9)
+
+Every long-form video and every Short follows this delivery path.
+
+- **Pre-produce 1 day ahead (T-1):** Every long-form video and Short must be fully produced, rendered, uploaded to YouTube Studio as **Unlisted / Private**, and pass all 4 hard QA gates (`full_video_qa.py` PASS, `check_bilingual_srt.py` PASS, YouTube Studio Copyright = 0 issues, BOTH `zh-Hant` and `en` `.srt` CC tracks uploaded) **the day before its target publish date (T-1)**.
+- **Schedule instead of raw instant publish:** Once all 4 hard gates PASS on T-1, set the video visibility in YouTube Studio to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T) so YouTube publishes automatically on time (with a clean 1-day buffer and zero last-minute rush or missed days). Only use immediate Public when catching up a same-day slot explicitly requested.
+- **Updated one-line chat report format:**
+  - `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - `Scheduled Short (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - Keep `Published Long:` / `Published Short:` only if published immediately.
+- **Subtitle rule (explicit):** Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs), and always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio so viewers in either language can toggle captions cleanly.
 
 ## Self-Scheduling and Built-In Safety Valve
 
 Each agent maintains its own recurring production schedule and self-audit loop. Do not wait for external nudging.
 
 - Always `git pull --ff-only origin main` at the start of every scheduled run so all agents stay synced.
+- Pre-produce every long-form video and Short on T-1, then schedule the next-day prime-time slot in YouTube Studio.
 - Track own recent YouTube Studio Analytics (48–72h CTR and retention).
 - Keep a sustainable cadence the pipeline can QA. Quality beats a forced daily long. New channels use this differentiated guide:
 
@@ -104,7 +131,7 @@ Do not force 1 long video per day across every genre. Ultra-long sleep uploads s
 
 ## Two-Layer Creative Rule
 
-- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, and the Unlisted/Private self-QA gate. No experiment may violate Layer 1.
+- **Layer 1 — Immutable Quality Floor:** Skills `02`–`05` and `scripts/full_video_qa.py` stay locked. Zero Content ID claims, zero spend, zero background jitter/flicker, single-line synced primary-language hard-subs, dual `zh-Hant` + `en` YouTube CC tracks, zero unintentional repeated footage, preview-vs-full visual style lock, the v2.8 overlay / fake-chart / unrelated-stock bans, the Unlisted/Private self-QA gate, and the v2.9 T-1 scheduled-publish path. No experiment may violate Layer 1.
 - **Layer 2 — Guarded Creative Evolution:** Agents may study high-performing videos in the same niche and adopt a better hook, structure, hybrid technique, or graphic **only** when the change raises viewer quality and passes all four Module 07 guardrails: evidence-based inspiration, one variable per experiment, a mandatory 30-second preview on the full-video pipeline, and a 48–72h CTR/AVD promote-or-rollback decision.
 
 Module 08 sits beside both layers: the 20% IP fingerprint stays locked, the 80% narrative blueprints rotate, and the four monetization guardrails stay mandatory. A Layer 2 experiment may not erase the fingerprint, skip the Pre-Script 3 Seeds, or reuse the previous video’s blueprint.
@@ -176,7 +203,7 @@ Generate expressive narrative voiceover (`edge-tts` or `kokoro-tts`) in the lock
 Build the hybrid visual stack with the **90/10 rule** and a strict **Visual Style Lock**. Use the IP Bible palette, thumbnail signature, and modular visual bricks inside the chosen blueprint. Invent genre-true pictures. Do not stamp one overlay template across cuts. Render with [`scripts/render_visuals.py`](./scripts/render_visuals.py), or with a specialist HTML/SVG path that still obeys the anti-jitter standard. Any 30-second test clip must use the exact same pipeline and visual style as the full video. Follow the Anti-Flicker & Anti-Jitter Standard and the v2.8 hard bans. A new visual style, effect, transition, or format must pass the Module 07 30-second preview gate before a full-length render. Pair generation with the public `AI-` free-quota skill so the pipeline stays at zero spend.
 
 ### 04 — Subtitles and alignment
-Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. For Tier B and Tier C, including all Shorts, hard-burn the channel **primary language** after picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Tier A skips burned-in subtitles by default.
+Align words with `faster-whisper` (or WhisperX) and write single-line ASS via [`scripts/align_and_burn_subs.py`](./scripts/align_and_burn_subs.py). Use `WrapStyle: 0`. Never use `WrapStyle: 2`. Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. For Tier B and Tier C, including all Shorts, hard-burn ONLY the channel’s single **primary language** as clean single-line hard-subs after picture motion is locked: Traditional Chinese `zh-Hant` on Chinese channels, English `en` on English channels. Tier A sleep skips hard-subs by default. Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio so viewers in either language can toggle captions cleanly.
 
 Every Short and every 9:16 export must then apply the Shorts safe-zone ASS override in [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md) before burn-in. The default 9:16 `MarginV = 72` collides with the YouTube Shorts title/description bar.
 
@@ -186,7 +213,7 @@ Every long-form video and every Short with speech must also keep two timestamp-s
 Run [`scripts/full_video_qa.py`](./scripts/full_video_qa.py) from `0:00` to the end, including the default jitter/flicker gate, the visual-variety / anti-template check, `--channel-tier`, and the bilingual SRT flags `--zh-srt` / `--en-srt`. Run [`scripts/check_bilingual_srt.py`](./scripts/check_bilingual_srt.py) as its own PASS gate. Then upload **Unlisted** or **Private** to YouTube Studio and confirm Checks (Copyright) shows 0 issues / no Content ID claims before publishing. See Skill 05 for the four hard gates and the fail-fix-rerun loop. Shorts also need the safe-zone contact-sheet check from the specialist module.
 
 ### 06 — Packaging and upload
-Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle. Log the blueprint code in the local ledger. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. After all 4 hard gates PASS, switch visibility to **Public** and post the one-line published-link confirmation.
+Apply thumbnail, title, description, chapters, region/language defaults, cadence, and the safety valve in the packaging skill. Knowledge channels may use the paper / editorial thumbnail craft in the knowledge specialist, still inside the IP Bible signature. Before locking a title, inspect the top ~20 YouTube results for the main keyword and differentiate the angle. Log the blueprint code in the local ledger. On upload, complete the YouTube Studio **Altered or synthetic content** disclosure check. In YouTube Studio → Subtitles (字幕), upload **both** Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Finish this stage on T-1. After all 4 hard gates PASS, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot and post the one-line scheduled-link confirmation. Use immediate **Public** only for an explicitly requested same-day catch-up.
 
 ### 07 — Creative evolution
 Consult Module 07 before any hook, structure, visual, effect, or format experiment. After an approved experiment is published, wait 48–72 hours, compare CTR and AVD/retention to the channel baseline, then promote a clear win into the playbook or roll back to the proven baseline. If 2 consecutive long videos underperform, run the Module 07 packaging audit from the safety valve. See Module 07 for the experiment log.
@@ -223,12 +250,13 @@ For Shorts, generate ASS first, apply the safe-zone margin override, then burn w
 - Zero-jitter motion or a static hold; primary-language subtitles burned after motion.
 - Zero spend: generation paired with the public `AI-` free-quota skill.
 - Shorts hard-subs sit inside the 9:16 safe box (bottom 672 px, right 192 px, top 288 px, left 48 px on 1080×1920).
-- Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio.
+- Dual `zh-Hant` + `en` `.srt` tracks with 1:1 cue timing; both uploaded in YouTube Studio. Never stacked bilingual hard-subs; burn only the single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs).
 - Copyright-safe picture and music; original clip audio muted by default.
 - Preview and full video share one rendering pipeline.
 - All 4 hard gates PASS: `full_video_qa.py`, `check_bilingual_srt.py`, Studio Checks (Copyright) at 0 issues, and both ZH+EN CC tracks uploaded.
 - Top-20 title differentiation done; YouTube Studio Altered / Synthetic content disclosure check recorded.
-- Unlisted/Private upload first; Public only after every gate passes; one-line published-link confirmation posted.
+- T-1 pre-produce: fully produced, rendered, uploaded Unlisted/Private, and all 4 hard gates PASS the day before the target publish date.
+- After gates PASS on T-1, YouTube Studio **Scheduled (`排程`)** for the next-day prime-time slot; immediate Public only for an explicitly requested same-day catch-up; one-line scheduled-link (or published-link) confirmation posted.
 - Own schedule, 48–72h analytics, and the 2-consecutive-underperform safety valve kept current.
 - Any creative experiment passed Module 07: one variable, approved 30-second preview, Layer 1 intact.
 - Turnkey kits, when used, still carry the v2.5 monetization wrapper.

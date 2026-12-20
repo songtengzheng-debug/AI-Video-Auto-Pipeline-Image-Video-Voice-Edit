@@ -26,7 +26,7 @@ Whenever any turnkey pipeline is used, the agent **must still inject**:
 5. Single-line primary-language hard-sub (Tier B/C) plus dual `zh-Hant` + `en` `.srt` files with 1:1 cue timing.
 6. [`../../../scripts/full_video_qa.py`](../../../scripts/full_video_qa.py) PASS and [`../../../scripts/check_bilingual_srt.py`](../../../scripts/check_bilingual_srt.py) PASS.
 7. Unlisted / Private copyright check at 0 issues, both CC tracks uploaded, Top-20 title differentiation, Altered / Synthetic disclosure check.
-8. Self-publish only after all four hard gates PASS.
+8. Schedule on T-1 only after all four hard gates PASS. Immediate Public only for an explicitly requested same-day catch-up.
 
 If a turnkey default conflicts with that list, the suite wins. Do not ship the turnkey default “because the kit said so.”
 
@@ -34,12 +34,12 @@ If a turnkey default conflicts with that list, the suite wins. Do not ship the t
 
 | Pipeline | Format | Topic source | Render stack | Best use | Watch-outs under this suite | Upstream |
 | --- | --- | --- | --- | --- | --- | --- |
-| Muse video production | Long-form, Shorts, ads, education, story | Brief + research; fact-check before lock | Agent-directed; tools discovered at runtime | Full producer workflow: hook, storyboard, sound map, captions, metadata | Kit waits on user confirmation and may stop before publish. This suite self-publishes after gates PASS. Keep suite LUFS, CC, and IP rules. | [Roshi-Skills](https://github.com/ShadowByteEG/Roshi-Skills) |
+| Muse video production | Long-form, Shorts, ads, education, story | Brief + research; fact-check before lock | Agent-directed; tools discovered at runtime | Full producer workflow: hook, storyboard, sound map, captions, metadata | Kit waits on user confirmation and may stop before publish. This suite self-schedules on T-1 after gates PASS. Keep suite LUFS, CC, and IP rules. | [Roshi-Skills](https://github.com/ShadowByteEG/Roshi-Skills) |
 | YouTube long-video automation | 16:9 long-form, multi-scene stitch | Channel format + evergreen lesson / guessing loop | Visual prompts → clip stitch with FFmpeg | Repeatable long-form episode factory with thumbnail + metadata checklist | Character-lock and scene-count templates are format study only. Do not copy another channel’s cast, titles, or approval-wait. Inject IP Bible + Line-Out + dual CC. | [youtube-long-video-automation](https://github.com/asjadfar/youtube-long-video-automation) |
 | YouTube Shorts automation | 9:16, ≤ 60 s | One lesson or one guessing beat per Short | Portrait prompts → FFmpeg stitch | Fast Shorts companion to a long-form series | One lesson per Short is useful. Suite still requires standalone Short scripts, Tier C pacing, safe-zone hard-subs, and dual CC. | [youtube-shorts-automation](https://github.com/asjadfar/youtube-shorts-automation) |
 | Reddit / story Shorts | 9:16 storytime | Public thread or supplied story text | TTS + card overlay + background plate + captions | Hands-free story Shorts when the source text is cleared | Gameplay loops and karaoke captions fail this suite. Rewrite the story in the host voice. Mute uncleared audio. No repeated background plate. | [reddit-shorts-automation](https://github.com/NewGamer62/reddit-shorts-automation) |
 | Tiny Paradox true-story Shorts | 9:16, ~55–65 s | Weird-but-true story, two-source fact check | Code-drawn characters, 3D set, word-timed captions, chunked render | Animated true-story Shorts with still-check and frame-check | Gold karaoke captions and Remotion defaults do not replace Skill 04. Remotion license limits still apply. Keep suite hard-subs and CC. | [TinyParadoxTV](https://github.com/Ballistic99/TinyParadoxTV) |
-| Faceless channel builder (free) | One locked format per channel | Outlier research, not calendar filler | Daily loop: research → script → voice → style lock → build → title/thumb | Launching a faceless channel and diagnosing click vs retention vs volume | Style tests that wait for a human still need a Module 07 preview log. Publish path stays Unlisted/Private → four gates → Public. | [faceless-creator-kit-free](https://github.com/afraimhossainruman/faceless-creator-kit-free) |
+| Faceless channel builder (free) | One locked format per channel | Outlier research, not calendar filler | Daily loop: research → script → voice → style lock → build → title/thumb | Launching a faceless channel and diagnosing click vs retention vs volume | Style tests that wait for a human still need a Module 07 preview log. Publish path stays Unlisted/Private → four gates on T-1 → Scheduled (`排程`). | [faceless-creator-kit-free](https://github.com/afraimhossainruman/faceless-creator-kit-free) |
 
 ## How to choose
 

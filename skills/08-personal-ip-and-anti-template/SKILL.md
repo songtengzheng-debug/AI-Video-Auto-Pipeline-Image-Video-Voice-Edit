@@ -128,7 +128,7 @@ Clearly **not** requiring over-checking:
 - pure text / data cards
 - clearly stylized illustrations
 
-When the realistic-synthetic condition is met, the box must be checked before Public. When it is not met, record “not required” in the upload checklist rather than skipping the check.
+When the realistic-synthetic condition is met, the box must be checked before Scheduled or Public. When it is not met, record “not required” in the upload checklist rather than skipping the check.
 
 ---
 
@@ -151,7 +151,7 @@ Title keyword + differentiated angle:
 Altered/synthetic disclosure: required-and-checked | not required
 ```
 
-Do not start TTS until the current row has blueprint, seeds, and a passing line-out result. Do not lock the title until the Top-20 row is filled. Do not switch to Public until the disclosure row is filled.
+Do not start TTS until the current row has blueprint, seeds, and a passing line-out result. Do not lock the title until the Top-20 row is filled. Do not switch to Scheduled or Public until the disclosure row is filled.
 
 ---
 
@@ -169,5 +169,5 @@ A Module 07 experiment may test one new hook or graphic. It may not erase the 20
 
 - Missing or stale `IP_BIBLE.md` returns to this module. Do not draft.
 - Failed seeds, line-out, or rotation return to [`../01-script-and-pacing/SKILL.md`](../01-script-and-pacing/SKILL.md). Do not start [`../02-voice-and-audio/SKILL.md`](../02-voice-and-audio/SKILL.md).
-- Failed title differentiation or an incomplete disclosure check return to [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md). Do not switch to Public.
-- After a clean Public upload, write the ledger row, then continue the channel cadence.
+- Failed title differentiation or an incomplete disclosure check return to [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md). Do not switch to Scheduled or Public.
+- After a clean Scheduled or Public upload, write the ledger row, then continue the channel cadence.

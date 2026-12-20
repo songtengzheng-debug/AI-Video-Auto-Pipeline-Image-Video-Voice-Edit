@@ -23,7 +23,7 @@ Third-party stickman kits often ask for continuous camera drift, karaoke gold ca
 | Camera never sits still | Motion is allowed only when it stays smooth. Prefer a `static` / `hold` over jitter. Never use raw-resolution `zoompan` or integer `crop()`. |
 | Word-level karaoke / gold highlight / 3–4 word dynamic captions | Tier B/C burn **single-line** primary-language hard-subs after picture lock. No stacked karaoke lines. |
 | Visual change every 0.5–1 s on a promo, or shots under 0.35 s | Shorts stay Tier C: change every 2–4 s, single-shot minimum **1.5–2.0 s**. |
-| Wait for a human to approve each gate | This suite self-QAs and self-publishes after the four hard gates PASS. |
+| Wait for a human to approve each gate | This suite self-QAs and self-schedules on T-1 after the four hard gates PASS. |
 | Remotion as the default renderer | Remotion is optional and **not** unrestricted MIT. Prefer HTML/SVG + GSAP or the suite CLIs. See [`../../../docs/verified-open-source-engines.md`](../../../docs/verified-open-source-engines.md). |
 | Camera shake / snap-zoom that jitters | Prefer a `static` / `hold` over shake. Motion must stay smooth. |
 | Mix locked only to −14 LUFS | Suite window stays **−14 to −18 LUFS**. Stickman mixes may aim at −14 inside that window. |
