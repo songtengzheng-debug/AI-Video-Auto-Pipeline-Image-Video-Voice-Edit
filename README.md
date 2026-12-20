@@ -1,8 +1,8 @@
-# YouTube Production Skill Suite (v2.8)
+# YouTube Production Skill Suite (v2.9)
 
 Modular, executable production system for long-form videos and Shorts.
 
-> Last updated: 2026-12-20 (v2.8)
+> Last updated: 2026-12-20 (v2.9)
 
 ## Iron Rule (No Regression)
 
@@ -12,7 +12,7 @@ Always `git pull` the latest `main` **at the start of every scheduled run and be
 git pull --ff-only origin main
 ```
 
-Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.8 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
+Then start at [`SKILL.md`](./SKILL.md). That master orchestrator routes every production through `skills/01-*` → `skills/06-*`, through [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) whenever craft would move beyond the starter template, and through [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) on every video. v2.9 then loads the matching specialists from [`skills/specialists/`](./skills/specialists/).
 
 The suite is **1 Master Skill + 8 Modular Core Sub-Skills + 8 Specialist Modules + 5 CLI Scripts + 1 [`templates/IP_BIBLE.template.md`](./templates/IP_BIBLE.template.md)**. Each agent runs end-to-end as its own QA gatekeeper and publisher. Each channel instantiates the IP Bible once in its own local workspace.
 
@@ -29,6 +29,16 @@ Always load Core `01`–`08`. Then pick specialists by archetype:
 | New Turnkey Channel Setup | `turnkey-channel-pipelines` + the matching niche specialists |
 
 The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
+
+## What changed in v2.9
+
+- **T-1 Pre-Produce & Scheduled Publishing Rule.** Every long-form video and Short must be fully produced, rendered, uploaded to YouTube Studio as **Unlisted / Private**, and pass all 4 hard QA gates (`full_video_qa.py` PASS, `check_bilingual_srt.py` PASS, YouTube Studio Copyright = 0 issues, BOTH `zh-Hant` and `en` `.srt` CC tracks uploaded) **the day before its target publish date (T-1)**.
+- Once all 4 hard gates PASS on T-1, set visibility in YouTube Studio to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T) so YouTube publishes automatically on time, with a clean 1-day buffer and zero last-minute rush or missed days. Immediate **Public** is only for catching up a same-day slot that was explicitly requested.
+- One-line chat report after scheduling:
+  - `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - `Scheduled Short (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - Keep `Published Long:` / `Published Short:` only if published immediately.
+- Subtitle rule restated: never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs), and always upload BOTH `zh-Hant` and `en` `.srt` CC tracks in YouTube Studio so viewers in either language can toggle captions cleanly.
 
 ## What changed in v2.8
 
@@ -112,13 +122,13 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 
 | Path | Role |
 | --- | --- |
-| [`SKILL.md`](./SKILL.md) | Master orchestrator, archetype routing table, iron rule, self-QA / self-publish gate |
+| [`SKILL.md`](./SKILL.md) | Master orchestrator, archetype routing table, iron rule, self-QA / T-1 scheduled-publish gate |
 | [`skills/01-script-and-pacing/SKILL.md`](./skills/01-script-and-pacing/SKILL.md) | Script schema, hook, pacing tiers, seeds, line-out test, blueprint rotation |
 | [`skills/02-voice-and-audio/SKILL.md`](./skills/02-voice-and-audio/SKILL.md) | Voiceover, BGM, loudness, ducking |
 | [`skills/03-visual-and-editing/SKILL.md`](./skills/03-visual-and-editing/SKILL.md) | Hybrid visuals, 90/10 rule, style lock, anti-jitter motion, v2.8 overlay / fake-chart / stock bans |
 | [`skills/04-subtitles-and-alignment/SKILL.md`](./skills/04-subtitles-and-alignment/SKILL.md) | Word alignment, primary-language ASS burn-in, dual ZH/EN `.srt` |
 | [`skills/05-qa-and-copyright/SKILL.md`](./skills/05-qa-and-copyright/SKILL.md) | Full-length QA, bilingual SRT gate, Unlisted/Private copyright check, four hard gates |
-| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, self-publish, differentiated cadence, safety valve |
+| [`skills/06-packaging-and-upload/SKILL.md`](./skills/06-packaging-and-upload/SKILL.md) | Thumbnail, metadata, dual CC upload, title differentiation, disclosure check, T-1 scheduled publish, differentiated cadence, safety valve |
 | [`skills/07-creative-evolution/SKILL.md`](./skills/07-creative-evolution/SKILL.md) | Two-layer creative evolution, four guardrails, experiment log, underperformance audit |
 | [`skills/08-personal-ip-and-anti-template/SKILL.md`](./skills/08-personal-ip-and-anti-template/SKILL.md) | Personal IP fingerprint, A/B/C/D rotation, four monetization guardrails |
 | [`skills/specialists/humanize-writing-zh-en/SKILL.md`](./skills/specialists/humanize-writing-zh-en/SKILL.md) | ZH/EN anti-cliché polish beside Skill 01 and the 30% Line-Out Test |
@@ -134,7 +144,7 @@ The full extraction table lives near the top of [`SKILL.md`](./SKILL.md).
 | [`docs/verified-open-source-engines.md`](./docs/verified-open-source-engines.md) | 2026 engine and license reference |
 | [`mistakes.md`](./mistakes.md) | Failure modes that must not recur |
 | [`best-practices.md`](./best-practices.md) | Current production standards |
-| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate |
+| [`qa-checklist.md`](./qa-checklist.md) | Hard delivery gate, including T-1 scheduled publishing |
 
 ## Upstream attribution
 

@@ -1,6 +1,6 @@
-# Delivery and publish checklist (v2.8)
+# Delivery and publish checklist (v2.9)
 
-Every long-form video and every Short must pass every item before Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher.
+Every long-form video and every Short must pass every item before Scheduled (`排程`) or Public. One miss blocks delivery. The producing agent is its own QA gatekeeper and publisher. Finish production, Unlisted/Private upload, and all 4 hard gates on T-1, the day before the target publish date.
 
 ## Start
 
@@ -44,7 +44,7 @@ Every long-form video and every Short must pass every item before Public. One mi
 ## Subtitles
 
 - [ ] Tier A: burned-in subtitles skipped by default (`--skip-subtitles` on QA). Dual `.srt` tracks are still required when speech is present.
-- [ ] Tier B/C and all Shorts: hard-burn the channel primary language only (`zh-Hant` on Chinese channels, `en` on English channels).
+- [ ] Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Tier B/C and all Shorts: hard-burn ONLY the channel’s single primary language as clean single-line hard-subs (`zh-Hant` on Chinese channels, `en` on English channels). Tier A sleep skips hard-subs.
 - [ ] Tier B/C: single-line ASS from `scripts/align_and_burn_subs.py`, `WrapStyle: 0`, never `WrapStyle: 2`.
 - [ ] Subtitles burned **after** motion so text stays rock-steady.
 - [ ] CJK ≤ 16 characters per line; Latin ≤ 42 (or equivalent width). No stacked bursts. No dual-language stacked hard-subs.
@@ -68,8 +68,12 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Gate 3: YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims** and zero copyright restrictions.
 - [ ] Gate 4: YouTube Studio → Subtitles (字幕) has **BOTH** Chinese (Traditional) `zh-Hant`/`zh-TW` and English `en` `.srt` tracks uploaded, for long-form and Shorts.
 - [ ] Any failed gate was diagnosed with the exact failure/timestamp, root-caused, re-rendered or re-uploaded, and re-run until all 4 gates PASS.
-- [ ] After all 4 gates PASS, visibility switched to **Public** immediately, with no wait for human or external manager approval.
-- [ ] One-line chat confirmation posted: public YouTube URL + Long/Short + `QA PASS (Copyright 0, ZH+EN CC)`.
+- [ ] T-1 complete: fully produced, rendered, uploaded Unlisted/Private, and all 4 hard gates PASS the day before the target publish date.
+- [ ] After all 4 gates PASS on T-1, visibility set to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T), with no wait for human or external manager approval. Immediate **Public** only when catching up a same-day slot that was explicitly requested.
+- [ ] One-line chat confirmation posted:
+  - `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - `Scheduled Short (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)`
+  - Keep `Published Long:` / `Published Short:` only if published immediately.
 
 ## Packaging and schedule
 
@@ -79,8 +83,8 @@ Every long-form video and every Short must pass every item before Public. One mi
 - [ ] Blueprint code `A/B/C/D`, hook type, and opening visual rhythm logged in the channel-local `IP_BIBLE.md` ledger.
 - [ ] YouTube Studio **Altered or synthetic content** disclosure check completed. If the video contains realistic AI-generated visuals or realistic synthetic voices depicting real people/events/scenes that could be mistaken for real footage, the disclosure box is checked. Stylized animations such as stick figures, pure text/data cards, or clearly stylized illustrations do not require over-checking.
 - [ ] Channel region and upload language defaults set (English channels: United States + English (United States); Chinese channels: Traditional Chinese).
-- [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics.
-- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, missing blueprint log, or unchecked required disclosure means no Public publish.
+- [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics. T-1 pre-produce plus next-day Scheduled (`排程`) prime-time slot kept.
+- [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, missing blueprint log, or unchecked required disclosure means no Scheduled or Public publish.
 - [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 
 ## Creative experiment (only if Module 07 was used)

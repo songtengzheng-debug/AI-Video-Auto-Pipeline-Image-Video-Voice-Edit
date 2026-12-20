@@ -119,11 +119,11 @@ After local QA passes:
 
 Muted official trailers can still trigger visual Content ID. If a claim appears, replace the offending picture or music, re-upload as Unlisted or Private, and repeat the copyright check.
 
-YouTube CC upload of both language tracks happens in Skill 06, before Public. Do not treat a missing secondary `.srt` as optional.
+YouTube CC upload of both language tracks happens in Skill 06, before Scheduled or Public. Do not treat a missing secondary `.srt` as optional.
 
 ## Four mandatory hard gates
 
-Complete **all 4** before any Public switch:
+Complete **all 4** on T-1, before any Scheduled or Public switch:
 
 | Gate | Pass condition |
 | --- | --- |
@@ -132,9 +132,9 @@ Complete **all 4** before any Public switch:
 | 3 | YouTube Studio **Checks (Copyright)** shows **0 issues / no Content ID claims**. |
 | 4 | YouTube Studio **Subtitles (字幕)** has **BOTH** Chinese (Traditional `zh-Hant`) and English (`en`) `.srt` tracks uploaded. |
 
-**If ANY gate fails:** do not publish. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
+**If ANY gate fails:** do not publish or schedule. Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run QA until **ALL 4 gates PASS**.
 
-**Once ALL 4 gates PASS:** Skill 06 immediately switches visibility to **Public**. Do not wait for human or external manager approval.
+**Once ALL 4 gates PASS on T-1:** Skill 06 sets visibility to **Scheduled (`排程`)** for the channel’s target prime-time slot on the next day (T). Do not wait for human or external manager approval. Immediate **Public** is only for catching up a same-day slot that was explicitly requested.
 
 ## Handoff
 

@@ -13,7 +13,7 @@ Upstream methods distilled here: Muse Shorts operating system, 3-second hook QA,
 | On-screen hook text of 3–7 words as the only caption | Hook text may sit in the safe box. Spoken lines still burn as **single-line** primary-language hard-subs after picture lock. |
 | Karaoke / active-word highlight captions | Forbidden. Skill 04 stays single-line, `WrapStyle: 0`. |
 | Community VVSA bands treated as YouTube thresholds | VVSA bands below are community heuristics. Record the real Studio number. Missing metrics stay unknown, never `0`. |
-| Wait for a human to review Analytics | This suite self-QAs and self-publishes after the four hard gates PASS. Diagnosis happens after Public. |
+| Wait for a human to review Analytics | This suite self-QAs and self-schedules on T-1 after the four hard gates PASS. Diagnosis happens after the video goes live. |
 | Subscribe CTA in the last 5 seconds | A loop or a Related Video bridge beats a subscribe ask. |
 | Solid-color text-swap title card as the opening | Real scene art or the matching visual must appear within the first 3 seconds. Do not stamp one HUD onto every Shorts cut. |
 

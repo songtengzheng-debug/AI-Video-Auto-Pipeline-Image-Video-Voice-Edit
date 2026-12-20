@@ -33,7 +33,7 @@ These are verified production failures. Long-form and Shorts both inherit every 
    - Primary language stays burned on screen. Dual CC lets viewers toggle the secondary language, indexes both languages, and prepares 1:1 files for Multi-Language Audio (多音軌).
 
 8. **Delivery without links**
-   - After switching to Public, post the one-line confirmation with the public YouTube URL, Long/Short, and `QA PASS (Copyright 0, ZH+EN CC)`. Do not report completion without the public link.
+   - After scheduling, post the one-line confirmation: `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)` or the matching `Scheduled Short:` line. Use `Published Long:` / `Published Short:` only if published immediately. Do not report completion without the YouTube link.
 
 9. **Long playback of official trailers or copyrighted footage**
    - Even muted, looping studio trailers can trigger visual Content ID across the runtime and limit monetization.
@@ -79,14 +79,15 @@ These are verified production failures. Long-form and Shorts both inherit every 
 18. **Broken bilingual SRT pair**
     - Do not ship a video with only one `.srt`, mismatched cue counts, drifted timestamps, empty cues, placeholder text, or word-for-word untranslated lines.
     - Keep `<slug>.zh-Hant.srt` and `<slug>.en.srt` on the same cue grid. Validate with `scripts/check_bilingual_srt.py` before upload.
-    - Do not hard-burn the secondary language or stack both languages on screen.
+    - Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks.
 
 19. **Publishing before the four hard gates PASS**
-    - Do not set visibility to Public while the upload is still raw, while `full_video_qa.py` or `check_bilingual_srt.py` failed, while Checks (Copyright) shows any issue, or while either CC track is missing.
+    - Do not set visibility to Scheduled or Public while the upload is still raw, while `full_video_qa.py` or `check_bilingual_srt.py` failed, while Checks (Copyright) shows any issue, or while either CC track is missing.
     - Diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run until all 4 gates PASS.
 
 20. **Waiting for an external manager after gates PASS**
-    - Once all 4 hard gates PASS, switch visibility to Public immediately. Do not park a cleared video Unlisted or Private waiting for human or supervisor-bot approval.
+    - Once all 4 hard gates PASS on T-1, set visibility to **Scheduled (`排程`)** for the next-day prime-time slot. Do not park a cleared video Unlisted or Private waiting for human or supervisor-bot approval. Use immediate Public only for an explicitly requested same-day catch-up.
+    - Do not leave T-1 production unfinished and then rush a same-day raw Public upload. Pre-produce, QA, and schedule one day ahead.
 
 21. **Ignoring the underperformance safety valve**
     - Do not keep uploading long videos after 2 consecutive underperformers with near-zero impressions or very low CTR/retention.

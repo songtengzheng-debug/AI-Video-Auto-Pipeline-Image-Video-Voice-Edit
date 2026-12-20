@@ -56,7 +56,7 @@ Anti-Flicker & Anti-Jitter Standard:
 - Keep both `<slug>.zh-Hant.srt` and `<slug>.en.srt` for every long-form video and every Short with speech. Cue counts must match 1:1. Translations stay natural and idiomatic.
 - Validate the pair with `scripts/check_bilingual_srt.py` and also pass `--zh-srt --en-srt` to `scripts/full_video_qa.py`. Both must return PASS.
 - Tier A skips burned-in subtitles by default, and still keeps both CC tracks when speech is present.
-- Hard-burn one language only. Do not stack Chinese and English on screen.
+- Never burn stacked bilingual (Chinese + English together) hard-subs onto the video frame. Burn ONLY the channel’s single primary language as clean single-line hard-subs (Tier A sleep skips hard-subs). Always upload BOTH `zh-Hant` and `en` `.srt` CC tracks so viewers in either language can toggle captions cleanly.
 - Shorts / 9:16: override ASS margins before burn-in so the single-line hard-sub clears the YouTube Shorts title/description bar, right-side action rail, and CC overlay. See [`skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md`](./skills/specialists/shorts-safe-zone-and-export-qa/SKILL.md).
 
 ## 6. Full-length QA and the four hard gates
@@ -75,13 +75,13 @@ Run `scripts/full_video_qa.py` from `0:00` to the end:
   - fail if a non-cut luminance jump exceeds `3.0`
 - bilingual SRT gate (`--zh-srt` + `--en-srt`): 1:1 cue count, timestamp drift ≤ 0.05s, no empty/placeholder cues, CJK in `zh-Hant`, Latin letters in `en`
 
-Then run `scripts/check_bilingual_srt.py` as its own PASS gate. Upload **Unlisted** or **Private** in YouTube Studio. Confirm Checks (Copyright) shows 0 issues / no Content ID claims, and upload both `zh-Hant` and `en` CC tracks. If any of the 4 gates fails, diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run until all 4 PASS. Then switch to Public immediately.
+Then run `scripts/check_bilingual_srt.py` as its own PASS gate. Upload **Unlisted** or **Private** in YouTube Studio. Confirm Checks (Copyright) shows 0 issues / no Content ID claims, and upload both `zh-Hant` and `en` CC tracks. If any of the 4 gates fails, diagnose the exact failure and timestamp, fix the root cause, re-render or re-upload, and re-run until all 4 PASS. Finish this on T-1. Then set visibility to **Scheduled (`排程`)** for the next-day prime-time slot. Use immediate Public only for an explicitly requested same-day catch-up.
 
-## 7. Packaging, self-publish, and cadence
+## 7. Packaging, T-1 scheduled publish, and cadence
 
 Use a high-contrast thumbnail, a specific title, a description with chapters, and the channel’s region/language defaults (for English channels: United States + English (United States); for Chinese channels: Traditional Chinese). In YouTube Studio → Subtitles (字幕), upload both Chinese (Traditional) and English `.srt` tracks for long-form videos and Shorts. Dual CC keeps the primary language on screen, lets viewers toggle the secondary language, indexes both languages in search, and prepares 1:1 files for future Multi-Language Audio (多音軌).
 
-Keep visibility Unlisted or Private until all 4 hard gates PASS. Then switch to Public yourself and post one line: public YouTube URL + Long/Short + `QA PASS (Copyright 0, ZH+EN CC)`.
+Keep visibility Unlisted or Private until all 4 hard gates PASS on T-1. Then schedule yourself for the next-day prime-time slot and post one line: `Scheduled Long (<YYYY-MM-DD HH:MM TZ>): <YouTube URL> — QA PASS (Copyright 0, ZH+EN CC)` or the matching `Scheduled Short:` line. Use `Published Long:` / `Published Short:` only if published immediately.
 
 Keep the differentiated cadence in Skill 06. Quality beats a forced daily long. Sleep / ambient 3–4h: 1 long every 3–4 days + 1 daily Short. Deep narrative 12–25m: 1 long every 2 days + 1–2 daily Shorts. Fast stick-figure / psychology 8–12m: 1 long every 1–2 days + 2 daily Shorts. Track 48–72h CTR and retention, and honor the safety valve: do not publish if QA, bilingual SRT, missing CC tracks, or Content ID is unresolved. If 2 consecutive long videos underperform, pause long-video uploads for 1 day or slow to recovery cadence, run a Module 07 packaging audit, fix thumbnails/titles/hooks, then resume.
 

@@ -14,7 +14,7 @@ Upstream methods distilled here: Chinese narrated-video audio-first pipeline and
 | Caption groups of 2 characters because of word-density splitting | Split by **natural punctuation / meaning clause**. A cue must be readable in one glance. |
 | Guess scene times from the script | Measure the real voiceover first. Lock scene timings to audio. |
 | Simplified punctuation on a Traditional channel | Keep Traditional characters and Traditional punctuation on `zh-Hant` channels. |
-| Wait for a human to approve the voice | This suite self-QAs and self-publishes after the four hard gates PASS. |
+| Wait for a human to approve the voice | This suite self-QAs and self-schedules on T-1 after the four hard gates PASS. |
 
 ## Single-source script
 

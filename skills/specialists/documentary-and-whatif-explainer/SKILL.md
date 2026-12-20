@@ -10,7 +10,7 @@ Upstream methods distilled here: documentary stage pipeline, What-If explainer S
 
 | Incoming habit | Suite rule |
 | --- | --- |
-| Wait for a human to pick a topic or approve a stage | This suite proceeds on the assigned topic and self-publishes after the four hard gates PASS. |
+| Wait for a human to pick a topic or approve a stage | This suite proceeds on the assigned topic and self-schedules on T-1 after the four hard gates PASS. |
 | Invent a missing view count, CTR, or “typical” stat | Unknown stays unknown. Never write `0` for a missing metric. Never invent analytics or load-bearing numbers. |
 | Karaoke or stacked bilingual on-screen lines | Hard-burn **one** primary language. Dual language lives in the two `.srt` tracks. |
 | One-source headline number | A load-bearing number needs **two independent sources** checked this session. |
