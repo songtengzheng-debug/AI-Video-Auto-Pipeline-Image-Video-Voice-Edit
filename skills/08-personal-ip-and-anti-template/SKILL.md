@@ -54,7 +54,7 @@ The ritual may sit at a stable place in the runtime. The **path into** that ritu
 
 Pick **1 real viewer comment or question** from previous videos and answer it or weave it into the next episode. The channel must visibly have a living editorial voice. Do not invent a fake comment. If the channel has no usable comment yet, record that fact in the local ledger and use a real audience question from community posts, search, or a prior video’s unanswered thread — still a real viewer, never a fabricated quote.
 
-Public comment replies, pins, and Community Posts follow Rule 8: draft first, send to the owner, and wait for explicit approval. Never auto-post, auto-reply, or auto-pin.
+Public comment replies and Community Posts follow Rule 8: draft first, send to the owner, and wait for explicit approval. Never auto-post or auto-reply. Pinned comments MAY be posted directly without waiting for owner approval.
 
 ---
 
@@ -168,11 +168,13 @@ Maintain neutral, fact-checked reporting with 2-source verification. Never provi
 
 Whenever documentary, true-crime, historical, or business videos include photorealistic AI reenactments of real events or people, explicitly evaluate and check YouTube Studio’s **Altered or Synthetic Content** disclosure box and log the decision reason in the local ledger. Guardrail 4 still requires the same check on every upload.
 
-### Rule 8 — Community Posts & Real Viewer Comment Replies/Pins (STRICTLY DRAFT-ONLY, OWNER APPROVAL REQUIRED)
+### Rule 8 — Community Posts, Comment Replies, and Pinned Comments
 
-Channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies plus **1 pinned comment** for real viewer comments. Never invent fake or fabricated comments. These drafts keep authentic human engagement signals on the channel.
+Channels SHOULD prepare genuine YouTube Community Posts (社群貼文: polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies to real viewer comments (回覆觀眾訊息). Channels MAY pin comments (置頂留言) directly without waiting for owner approval. Never invent fake or fabricated comments. These actions keep authentic human engagement signals on the channel.
 
-**HARD GATE:** Every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly on the channel without the owner’s explicit go-ahead.
+**HARD GATE:** Every Community Post and every reply to a viewer comment MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post a Community Post or auto-reply to viewers without the owner’s explicit go-ahead.
+
+**Pinned comments:** Channels MAY pin comments directly. Pinning does not wait for owner approval.
 
 Keep draft text in the channel-local workspace. Do not write real viewer names, handles, or comment URLs into this public repository.
 
@@ -219,7 +221,7 @@ Do not start TTS until the current row has blueprint, seeds, story skeleton, and
 4. **During stage 06**: run Top-20 title differentiation, check the last 10 own-channel titles, rotate the title pattern and thumbnail composition, add any required sensitive-topic disclaimer, log the blueprint code, and complete the Altered / Synthetic disclosure check with a logged reason.
 5. **After publish**: update the local ledger so the next video cannot repeat blueprint, hook type, opening visual rhythm, title formula, or story skeleton.
 6. **Once a week**: run the last-20 portfolio audit. If the grid looks templated, pause or slow uploads and refresh patterns before continuing.
-7. **When preparing engagement drafts**: write Community Posts and proposed replies/pins from real viewer comments only, send them to the owner, and wait for explicit approval before any public post, reply, or pin.
+7. **When preparing engagement drafts**: write Community Posts and proposed replies from real viewer comments only, send them to the owner, and wait for explicit approval before any public post or reply. Pinned comments MAY be posted directly without waiting for owner approval.
 
 A Module 07 experiment may test one new hook or graphic. It may not erase the 20% fingerprint, skip the 3 seeds, reuse the previous blueprint, clone a title formula, recycle a story skeleton, stamp one thumbnail composition, or leave a title/thumbnail promise unpaid in the first 30 seconds.
 
@@ -230,4 +232,4 @@ A Module 07 experiment may test one new hook or graphic. It may not erase the 20
 - Failed title differentiation, last-10 title pattern check, thumbnail composition rotation, missing sensitive-topic disclaimer, or an incomplete disclosure check return to [`../06-packaging-and-upload/SKILL.md`](../06-packaging-and-upload/SKILL.md). Do not switch to Scheduled or Public.
 - After a clean Scheduled or Public upload, write the ledger row, then continue the channel cadence.
 - A failed weekly portfolio audit pauses or slows uploads until title, thumbnail, skeleton, and opening-visual patterns are refreshed.
-- A Community Post, comment reply, or comment pin without the owner’s explicit go-ahead is a hard stop. Keep the draft and wait.
+- A Community Post or comment reply without the owner’s explicit go-ahead is a hard stop. Keep the draft and wait. A pinned comment MAY go live without waiting for owner approval.

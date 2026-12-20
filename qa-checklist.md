@@ -98,8 +98,8 @@ Every long-form video and every Short must pass every item before Scheduled (`�
 - [ ] Subtitle rule unchanged: ONLY single primary-language hard-subs (Tier A Bible Sleep skips hard-subs) plus dual `zh-Hant` and `en` `.srt` CC tracks. No stacked bilingual hard-subs.
 - [ ] Differentiated cadence kept (quality over a forced daily long). Sleep / ambient longs stay 3–4 days apart. Own 48–72h CTR and retention tracked in YouTube Studio Analytics. T-1 pre-produce plus next-day Scheduled (`排程`) prime-time slot kept.
 - [ ] Publish safety valve respected: unresolved QA, bilingual SRT failure, missing CC track, Content ID, skipped title differentiation, failed last-10 title pattern check, missing blueprint or title-pattern log, missing required sensitive-topic disclaimer, or unchecked required disclosure means no Scheduled or Public publish.
-- [ ] Rule 8: any Community Post (poll, behind-the-scenes topic teaser, scripture/question prompt), comment reply, or pinned comment was drafted from genuine channel material and real viewer comments only. No fake or fabricated comments.
-- [ ] Rule 8 HARD GATE: every Community Post, comment reply, and comment pin was sent to the owner for explicit approval FIRST. Nothing was auto-posted, auto-replied, or auto-pinned publicly without the owner’s explicit go-ahead.
+- [ ] Rule 8: any Community Post (poll, behind-the-scenes topic teaser, scripture/question prompt), comment reply, or pinned comment used genuine channel material and real viewer comments only. No fake or fabricated comments.
+- [ ] Rule 8 HARD GATE: every Community Post and comment reply was sent to the owner for explicit approval FIRST. Nothing was auto-posted or auto-replied publicly without the owner’s explicit go-ahead. Pinned comments MAY go live without waiting for owner approval.
 - [ ] If 2 consecutive long videos underperformed, long-video uploads paused for 1 day or slowed to recovery cadence, Module 07 packaging audit run, packaging fixed, then cadence resumed.
 
 ## Creative experiment (only if Module 07 was used)

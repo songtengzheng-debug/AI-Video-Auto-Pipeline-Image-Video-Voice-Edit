@@ -198,16 +198,18 @@ Stylized animations such as stick figures, pure text / data cards, or clearly st
 
 Record `required-and-checked` or `not required`, plus the decision reason, in the local ledger. Do not skip the check. Do not switch to Scheduled or Public while a required disclosure is still unchecked.
 
-## Rule 8 — Community Posts & Real Viewer Comment Replies/Pins (STRICTLY DRAFT-ONLY, OWNER APPROVAL REQUIRED)
+## Rule 8 — Community Posts, Comment Replies, and Pinned Comments
 
-After packaging, channels SHOULD prepare genuine YouTube Community Posts (polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies plus **1 pinned comment** for real viewer comments. Never invent fake or fabricated comments. These drafts keep authentic human engagement signals on the channel.
+After packaging, channels SHOULD prepare genuine YouTube Community Posts (社群貼文: polls, behind-the-scenes topic teasers, scripture/question prompts) and propose replies to real viewer comments (回覆觀眾訊息). Channels MAY pin comments (置頂留言) directly without waiting for owner approval. Never invent fake or fabricated comments. These actions keep authentic human engagement signals on the channel.
 
-**HARD GATE:** Every Community Post, comment reply, and comment pin MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post, auto-reply, or auto-pin publicly on the channel without the owner’s explicit go-ahead.
+**HARD GATE:** Every Community Post and every reply to a viewer comment MUST be drafted and sent to the owner for explicit approval FIRST. NEVER auto-post a Community Post or auto-reply to viewers without the owner’s explicit go-ahead.
 
-A scheduled or published video does not authorize a public Community Post, reply, or pin. Keep those drafts in chat or the channel-local workspace until the owner approves the exact text.
+**Pinned comments:** Channels MAY pin comments directly. Pinning does not wait for owner approval.
+
+A scheduled or published video does not authorize a public Community Post or reply. Keep those drafts in chat or the channel-local workspace until the owner approves the exact text.
 
 ## Done
 
-The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the last-10 title pattern check is done, the title pattern code and blueprint code are logged, the thumbnail composition is rotated, the 30-second promise payoff is confirmed, any required sensitive-topic disclaimer is in the description, the Altered / Synthetic disclosure check is recorded with the decision reason, packaging defaults are set, free Auto-Dubbing is enabled for every language Studio offers, localized titles/descriptions are added for the top target markets, `bgm_sfx_only.wav` is archived, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted. Community Posts, comment replies, and comment pins stay draft-only until the owner gives explicit approval. The Top-3 custom dub upgrade may run after publish when analytics justify it.
+The video is done for T-1 delivery only when stages 01–06 are complete, all 4 hard gates PASS, Top-20 title differentiation is done, the last-10 title pattern check is done, the title pattern code and blueprint code are logged, the thumbnail composition is rotated, the 30-second promise payoff is confirmed, any required sensitive-topic disclaimer is in the description, the Altered / Synthetic disclosure check is recorded with the decision reason, packaging defaults are set, free Auto-Dubbing is enabled for every language Studio offers, localized titles/descriptions are added for the top target markets, `bgm_sfx_only.wav` is archived, visibility is **Scheduled (`排程`)** for the next-day prime-time slot (or **Public** only for an explicitly requested same-day catch-up), and the one-line scheduled-link (or published-link) confirmation is posted. Community Posts and comment replies stay draft-only until the owner gives explicit approval. Pinned comments MAY go live without waiting for owner approval. The Top-3 custom dub upgrade may run after publish when analytics justify it.
 
 If this upload carried a Module 07 experiment, keep the experiment log open until the 48–72h CTR/AVD promote-or-rollback decision in [`../07-creative-evolution/SKILL.md`](../07-creative-evolution/SKILL.md).
