@@ -1,0 +1,108 @@
+【01｜頂尖生圖提示詞手冊】
+用途：教 AI 寫出專業級的生圖提示詞（封面、角色、場景、分鏡圖），畫面像真的拍出來或畫出來，不像「AI 圖」。
+用法：生圖前把這份貼給負責寫提示詞的 AI，要求它照這裡的順序和規則寫英文提示詞。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+一、黃金順序：一段生圖提示詞照這 10 段排
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 1. 畫幅與媒介：16:9 橫式／9:16 直式，照片、底片、水彩、油畫、插畫……
+ 2. 角色固定描述：年齡、臉型、眼睛、膚色、髮型髮色、鬍子、每件衣服、配件（整個頻道每次都一字不改地重複）
+ 3. 動作：一個具體動作＋一個身體小反應（例：手指捏緊信紙邊緣）
+ 4. 場景與時代：地點、時間、天氣、時代特徵（服飾、車輛、招牌要符合年代）
+ 5. 鏡頭：景別（遠景／中景／特寫）＋角度＋焦段感（24mm 廣角、50mm 自然、85mm 人像）
+ 6. 前中後景：前景有什麼（可模糊）、主體在中景、背景有什麼
+ 7. 光源：光從哪來、什麼方向、軟或硬、什麼顏色，重要顏色附色碼 #RRGGBB
+ 8. 拍攝來源：用什麼器材拍的（見第三節）
+ 9. 有位置的小瑕疵：至少 3 個，每個都寫清楚在哪裡（見第三節）
+10. 排除項：不該出現的東西（logo、浮水印、多餘文字、多出來的人）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+二、寫法基本功
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 開頭用動詞：Create／Design／Edit（建立／設計／修改），讓模型先知道要做什麼。
+- 寫成完整句子，不要堆關鍵字：壞寫法「car, neon, night, 8k」；好寫法「A wide shot of a car driving through a rainy street at night, neon signs reflecting on wet pavement.」
+- 寫「要什麼」，不要寫「不要什麼」：寫「empty street」（空曠街道）比「street with no cars」有效。例外：排除項可以寫 no logos, no watermark, no extra text。
+- 講具體：顏色寫 #0d3d2d deep emerald（深祖母綠），位置寫 right third（畫面右三分之一）。
+- 說用途：「for a historical documentary thumbnail」（給歷史紀錄片當封面），模型會自己補上合適的構圖。
+- 圖裡要出現的字一定加引號，並寫字重、顏色、位置。但長句子、招牌、日文韓文字很容易變成亂碼字，封面大字最好事後用程式疊上去。
+- 一張圖已經 80% 對了，就只改一處，不要整張重抽：「Change lighting to golden-hour sunset. Keep everything else identical. Change nothing else.」（只把光改成夕陽，其他不變）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+三、「去 AI 味」硬規則（寫實照片風必用；插畫、火柴人、海報不適用）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 禁用這些空話（會讓畫面更像 AI 圖，或白白佔掉字數）：
+   4K、8K、ultra-detailed、hyper-detailed、ultra-realistic、photorealistic render、masterpiece、best quality、sharp focus、crisp、intricate detail、flawless、stunning、perfect
+2. 不寫「逼真」，改寫「這張圖是怎麼拍出來的」：
+   | 想要的質感 | 寫法（英文） | 中文意思 |
+   |---|---|---|
+   | 底片 | 35mm color negative, lab scan, visible grain, soft blacks | 35mm 彩色底片、沖印掃描、看得到顆粒、黑色偏柔 |
+   | 影片截圖 | frame grabbed from handheld footage, slight motion smear | 手持錄影截下的一格，稍微有動態模糊 |
+   | 手機照 | real phone photo, HDR off, faint noise in shadows | 真實手機照片，關 HDR，暗處有細微雜訊 |
+   | 相機照 | natural light, no flash, no retouch, fine sensor noise | 自然光、沒開閃光燈、沒修圖 |
+   寫成「這是一張真實手機照」，不要寫「手機風格的逼真渲染」。
+3. 小瑕疵一定要寫位置，至少 3 個：
+   - 皮膚：pores across the nose and cheeks, one mole below the left jaw（鼻子和臉頰有毛孔，左下顎有一顆痣）
+   - 頭髮：two flyaways above the crown（頭頂有兩根翹髮）
+   - 衣服：creases at the elbow bend, collar slightly askew（手肘有摺痕，領子微歪）
+   - 環境：scuffed baseboard behind the subject（身後踢腳板有刮痕）
+   - 鏡頭：one blown highlight on the forehead（額頭有一處過曝）
+4. 色調：自然、不鮮豔、低對比；不要 HDR、bloom（光暈）、發光皮膚、油亮頭髮。
+5. 模型愛自己加的東西（眼鏡、耳環、第二個人、招牌、字幕）要明寫不出現。
+6. 跟參考圖不一樣的地方（例如眼睛比較細）要寫兩次：一次在描述裡具體寫，一次在排除項裡再強調。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+四、用色碼指定顏色（FLUX 等模型支援）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 色碼一定配顏色名稱：寫「#FF6B6B (coral pink)」，不要只寫「#FF6B6B」。
+- 講清楚哪個東西是哪個顏色：「the LEFT chair in #1B2A4A (navy)」。
+- 一張圖 3～5 個顏色最好，太多會混濁、串色。
+- 同一頻道的每張圖都用同一組主色碼，整排封面才會像同一個頻道。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+五、角色鎖定：讓同一個角色每張都長一樣
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 先做一張「角色定裝圖」，之後每張圖都附上它當參考圖。
+2. 每張參考圖都寫編號和用途，也寫清楚「不要抄什麼」：
+   Image 1: face reference (keep likeness only)（圖1：臉的參考，只保留長相）
+   Image 2: outfit reference (apply garment only; ignore studio backdrop)（圖2：服裝參考，只取衣服，不要背景）
+   Image 3: background location (use environment and daylight)（圖3：場景參考，只取環境和光線）
+3. 保持臉不變的固定寫法：
+   「Use the person from Image 1. Keep facial features and proportions exactly the same. Change: [姿勢／服裝／場景].」
+   （使用圖1的人物，五官和臉部比例完全不變，只換：……）
+4. 同一個角色換場景：「The same person from image 1, now seated at a desk, same clothing and hairstyle, different environment.」
+5. 多個角色同框：每個角色各自對應一張參考圖，並寫「clothing colors, hairstyles, and facial features must all be distinct」（服裝顏色、髮型、五官都要明顯不同），避免兩個人長成雙胞胎。
+6. 存檔：角色固定描述＋定裝圖，之後每支片都用同一份。
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+六、可直接套用的範本
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【範本 A｜封面縮圖底圖（不在圖裡生字，大字事後疊上）】
+16:9 YouTube thumbnail background.
+[角色固定描述], on the [left/right] third, [表情：shocked / suspicious / determined], pointing toward [關鍵物件].
+[關鍵物件] large and clear on the opposite side, slightly closer to camera.
+Foreground: [前景小物，可模糊]. Background: blurred [場景], muted [主色 #XXXXXX].
+Lighting: single [方向] key light, rim light separating subject from background.
+Shot on 35mm film, visible grain. Leave clean empty space in the [上／下] third for headline text.
+no text, no logos, no watermark.
+【範本 B｜有人物的封面（參考圖法）】
+Design a thumbnail using the person from Image 1.
+Face: keep features exactly the same, change expression to [surprised / worried / curious].
+Pose on [left/right], pointing toward [物件]; [物件] on the opposite side.
+Background: blurred [場景]. High contrast between subject and background, natural skin texture.
+no text, no watermark.   ← 大字和箭頭事後用程式加上，字才不會變亂碼
+【範本 C｜角色三視圖定裝表】
+Clean white background, flat even lighting, thin gray height reference lines.
+[角色固定描述], shown in three views left to right: front view, three-quarter side view, back view.
+All three views identical proportions, feet on the same baseline, arms relaxed at sides, neutral standing pose.
+Small color callouts: [衣服色 #XXXXXX], [膚色 #XXXXXX], [髮色 #XXXXXX].
+no background elements, no props, no dramatic poses, no shadows.
+【範本 D｜助眠／聖經長片頻道場景圖】
+16:9, [場景：湖邊小屋／夜晚聖殿／雪地森林], early night, [柔和月光或燭光] from [方向].
+Soft diffused light, low contrast, muted cool palette: #1B2A41 (deep blue), #3E5C76 (slate), #E8DCC4 (warm cream).
+Gentle mist, still water reflections. Calm, quiet, dreamy.
+35mm film scan, soft grain. no people looking at camera, no text, no harsh light.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+七、複雜畫面用 JSON 先整理，再翻成句子
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+元素很多時，先用 JSON 分開列清楚，避免互相干擾，最後再轉成一段自然語言句子丟給生圖模型。
+{"subject": {"who": "[角色固定描述]", "action": "[動作]"},
+ "scene": {"setting": "[地點與時代]", "time": "[時間天氣]"},
+ "camera": {"shot": "[景別與角度]", "lens": "50mm feel"},
+ "layers": {"foreground": "[前景]", "midground": "[主體]", "background": "[背景]"},
+ "lighting": {"source": "[光源]", "direction": "[方向]"}, "colors": {"primary": "#XXXXXX (色名)"},
+ "medium": "35mm film scan, visible grain", "imperfections": ["[位置＋瑕疵]×3"],
+ "exclude": "no text, no logos, no watermark"}
