@@ -1,0 +1,144 @@
+【02｜頂尖生影片與分鏡提示詞手冊】
+用途：教 AI 寫出電影感的 AI 影片提示詞、排好分鏡，並避免換臉、多手指、光線亂跳、自己冒出字幕等常見失敗。
+用法：生成影片片段前，把這份貼給負責寫影片提示詞的 AI。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+一、通用影片提示詞公式（每段 5～10 秒）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+照這個順序寫，一段英文完整句子：
+  [景別＋角度] → [角色固定描述] → [單一主要動作] → [場景] → [單一主要運鏡] → [光線] → [具體色調] → [聲音／環境音] → [連戲要求] → no subtitles, no on-screen text（不要字幕、不要畫面文字）
+
+範例：
+Medium close-up, eye level, [角色固定描述], slowly opens a sealed letter, his fingers tremble slightly.
+Small candlelit study at night, dust floating in the candlelight.
+Slow 50mm push-in. Warm candlelight from frame-left, cool moonlight from the window behind.
+Muted amber and deep blue palette, 35mm film grain.
+Audio: candle crackle, paper rustle, distant wind.
+Same face, hair and clothing as the previous clip. Ends on his eyes widening at the signature.
+no subtitles, no on-screen text, no background music.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+二、每一鏡必備的 3 個具體細節（少一個就是填充鏡頭）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 一個環境壓力：冷白冰箱光、沸水冒出的蒸氣、濕瀝青、閃爍日光燈、窗簾被冷氣吹動。
+2. 一個身體小動作：下巴咬緊、握叉子的指節發白、用力吞口水、手指扣住門框。
+   情緒不要直接寫「他很害怕」，要寫身體：「His jaw locks. He stops breathing for one beat.」（他咬緊下巴，停了一拍沒呼吸）
+   一個情緒轉折寫 2～4 個身體反應剛好，太多會像過度表演。
+3. 一個聲音或重複出現的畫面記號：第 2 秒的肚子叫、窗戶上的雨、每次切換前燈閃一下。
+- 禁用空話：cinematic、professional、high quality、masterpiece、stunning、epic、beautiful lighting、dynamic camera、intense moment。
+- 寫「後果」：不只寫輪胎壓過水坑，要寫「tires kick up curtains of water」（輪胎濺起水幕）。
+- 不要互相矛盾：「安靜的池塘」＋「流動的水」、「特寫」＋「遼闊大遠景」會讓模型亂做。
+- 每段都要寫最後停在哪個畫面：「Ends on his face frozen in the blue light.」
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+三、運鏡 × 情緒對照表（每段只挑 1 種主要運鏡）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 運鏡（英文） | 中文 | 給觀眾的感覺／適合用在 |
+|---|---|---|
+| Static shot / locked-off | 固定鏡頭 | 穩重、客觀、對談、助眠 |
+| Slow dolly in / slow push-in | 慢推近 | 專注、發現真相、靠近情緒 |
+| Slow dolly out / pull back to reveal | 慢拉遠 | 孤單、揭露全貌、結尾 |
+| Slow pan left/right | 慢搖鏡 | 掃過風景、跟著角色視線 |
+| Tilt up / tilt down | 往上仰／往下俯 | 仰：宏偉、尊敬；俯：弱小、失落 |
+| Tracking / side tracking | 跟隨平移 | 跟著移動中的角色一起走 |
+| Following / leading shot | 從背後跟／在前面倒退拍 | 跟：帶觀眾進入；前拍：看到角色表情 |
+| Arc shot / 360 orbit | 繞著角色轉 | 英雄時刻、關鍵人物登場 |
+| Crane shot up | 升降鏡頭往上 | 壯闊、段落收尾 |
+| Slow zoom in | 慢變焦推近 | 強調，但空間感比推軌平 |
+| Crash zoom | 急速變焦 | 驚嚇、誇張、搞笑 |
+| Dolly zoom (vertigo effect) | 推軌同時反向變焦 | 眩暈、突然領悟、世界崩塌 |
+| Whip pan | 快速甩鏡 | 快速轉場、混亂 |
+| Handheld, slight shake | 手持微晃 | 真實、紀實、爭執 |
+| Steadicam / gimbal smooth | 穩定器滑順移動 | 流暢、夢幻 |
+| Reveal, sliding past foreground | 掠過前景露出主體 | 揭曉、製造懸念 |
+| FPV drone / aerial flyover | 空拍飛越 | 大場景、地理、旅行 |
+| Continuous long take | 一鏡到底 | 沉浸、連貫敘事 |
+
+情緒快速配方：
+| 想要的感覺 | 角度 | 光線 | 運鏡 | 色調 |
+|---|---|---|---|---|
+| 悲傷、孤單 | 俯角、遠景、人物很小 | 陰天、藍調時刻 | 慢拉遠 | 冷色、低飽和 |
+| 強大、有權力 | 仰角 | 輪廓光、硬光 | 慢推近或繞拍 | 高對比 |
+| 神祕、恐懼 | 斜角（Dutch tilt）、仰角 | 低光、單一光源、霧 | 手持、慢推近 | 冷色、深陰影 |
+| 溫暖、懷舊 | 中景 | 黃金時刻、樹葉光斑 | 固定或慢搖 | 暖色、褪色底片 |
+| 壯闊、驚嘆 | 貼地仰拍、大遠景 | 穿透空氣的光束 | 升降往上、空拍 | 鮮明 |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+四、節奏與鏡頭數硬規則
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 一段 5 秒內最多 1 個主要運鏡，最多只能再加一點點微調（輕微手持晃動、慢慢轉焦）。
+- 一段 10 秒最多 3～5 個動作節拍；列 11 樣東西模型只會出現 4～5 樣，塞太多會漏。
+- 一個片段只放一個場景；換場景就換下一個片段（換場景時最容易換臉）。
+- 多節拍片段用秒數分段寫，模型誤差約 1～3 秒：
+  0-4s: [景別＋角度], [動作1], [背景動態：風／落葉／火星].
+  4-10s: [動作2或揭露], camera [1 種運鏡].
+- 要幾鏡就寫清楚：「8 hard-cut shots, total 20s」（8 個硬切鏡頭，共 20 秒）。
+- 要一鏡到底就寫：「single continuous shot, no cuts」（單一連續鏡頭，不切換）；長鏡頭用路線寫：「always moving forward, never turning back. Route: A → B → C」。
+- 整支片拆成多段：10 秒＝2 段×5 秒、30 秒＝6 段×5 秒；不要把 30 秒故事塞進 5 秒。
+- 突發事件要寫「位置＋時間點＋看得見的結果」：「at 4s the second door on the left swings fully open, revealing pitch darkness」。
+- 罕見動物或特殊造型要逐部位描述，不要只叫名字。
+- 數字類設定（例如「24 秒」）常被忽略；但寫具體時間「3:40 PM」有助多鏡光線一致。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+五、不同模型的寫法差別
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 項目 | Kling | Seedance | Veo |
+|---|---|---|---|
+| 負面提示詞 | 有專門欄位：blurry, distorted hands, extra fingers, melted face, watermark, subtitles, jitter | 不穩，改用正面描述 | 可在內文寫 |
+| 手部 | 負面欄位寫 extra fingers, distorted hands | 寫 anatomically correct hands, clean finger separation | 同 Seedance，用正面寫法 |
+| 角色鎖定 | 3～4 張參考圖（正面、側面、四分之三側）；新版可用 [Character A: 完整描述] 標籤 | 參考圖＋每段重複角色描述 | 參考圖；複雜連戲用 JSON |
+| 多鏡 | 新版一段最多約 6 鏡、15 秒 | 一段內用「Cut to.」切 2～3 鏡 | 每段 4／6／8 秒 |
+| 聲音 | 部分版本支援 | 部分版本支援 | 原生同步聲音；對白寫 A woman says, "..."，一段最多 8 秒說話量 |
+| 圖生影片 | Preserve [要保留的特徵]. [1 種運鏡]. [1～2 個動作動詞]. | 同上原則 | 指定第一格畫面 |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+六、失敗修復表
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 出了什麼問題 | 怎麼修 |
+|---|---|
+| 換場景或換光後臉變了 | 每段開頭重複完整角色描述；附參考圖；Kling 用 3～4 張參考圖；加「Preserve the exact character in every shot. Same face shape, same eye color, same hair, same clothing.」 |
+| 手融化、多手指 | Kling 負面欄位：distorted hands, extra fingers；Seedance／Veo：anatomically correct hands, clean finger separation, realistic proportions |
+| 每段光線不一樣 | 寫死主光源和方向，每段一字不改重複：「Lighting constant. Cold window light as key from frame-right.」 |
+| 模型不理運鏡指示 | 把運鏡搬到提示詞最前面：「Slow 50mm push-in. A man opens the door.」 |
+| 想要剪接卻變成一鏡到底 | 「This must be a multi-shot sequence with visible hard cuts.」；Seedance 在內文加「Cut to.」 |
+| 想要一鏡到底卻被切碎 | 寫「single continuous shot, no cuts」 |
+| 道具中途消失 | 寫道具狀態變化：「The letter moves: desk → hand → fireplace.」「The same object remains visible or clearly implied in every beat.」 |
+| 畫面自己冒出字幕或配樂 | 結尾寫「no subtitles, no on-screen text, no background music」；舊版模型連提到文字或配樂都可能把它生出來，不要提 |
+| 臉很「AI」 | 拿掉 8K、masterpiece，改寫「Shot on 50mm, natural skin texture, motivated lighting, documentary feel.」 |
+| 兩個角色長成雙胞胎 | 每個角色各自綁參考圖，寫「Clothing colors, hairstyles, and facial features must all be distinct.」 |
+| 情緒演過頭（例如哭到崩潰） | 寫順序：「surprise → eyes welling → one tear falls」；要克制就明寫「tears stay in her eyes and never fall, no crying」 |
+| 對白講太快（Veo） | 刪短台詞，一段說話量不超過 8 秒，用正常速度唸一次確認 |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+七、連戲帳本：「身分」和「狀態」分開記
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+道具和衣服常常會憑空多出一份、消失，或交接時兩個人手上各拿一把。原因是把「這是什麼」和「它現在怎樣」混在一起。分開記：
+- 身分（固定不變）：這個角色／道具是誰、長什麼樣、故事裡總共有幾個。例如「U1 雨傘：黑色長柄傘，全片只有 1 把」。
+- 狀態（會隨劇情改變）：在誰手上、在哪裡、開或關、壞了沒、穿著沒、看不看得到。
+規則：
+1. 下一個鏡頭預設繼承上一個鏡頭結束時的狀態。
+2. 狀態要變，必須有畫面上發生的事件（交出、打開、摔壞）；沒有事件就不准自己恢復或消失。
+3. 交接要檢查兩邊：B 拿到了，A 手上也要變空；兩人同時握著不算兩把。
+4. 角色被擋住或在畫面外，不等於東西不存在。
+5. 舊的定裝圖裡如果有劇情已經拿掉的配件，不能再拿它當角色參考。
+連戲帳本格式：
+| 鏡號 | 物件／角色 | 鏡頭開始時狀態 | 發生的事件 | 鏡頭結束時應有狀態 | 生成後實際看到 | 結論 |
+|---|---|---|---|---|---|---|
+| 5 | U1 雨傘 | A 拿著、收合、1 把 | B 接過、A 放手 | B 拿著、A 空手 | （生成後填） | 通過／重做 |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+八、八欄分鏡表（生成前先排好）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+| 鏡號 | 秒數 | 景別＋角度 | 角色動作與身體反應 | 運鏡 | 光線＋色調 | 聲音 | 結束畫面／交給下一鏡的狀態 |
+|---|---|---|---|---|---|---|---|
+| 01 | 0-5 | 中近景、平視 | 打開信封，手指發抖 | 慢推近 | 左側燭光，琥珀＋深藍 | 燭火、紙聲 | 停在他看到簽名瞪大眼 |
+每鏡都填滿，並確認至少有第二節的 3 個具體細節。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+九、頻道畫面規則
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 說書／歷史／奇案／商業：電影感，明確主光源、具體色調、運鏡跟著情緒走；奇案用低光、冷色、慢推近或手持，但不出現血腥畫面。
+- 助眠／聖經長片頻道：只用極慢推近／極慢拉遠或固定鏡頭；柔光、低對比、冷暖柔和色；不要急速變焦、甩鏡、手持晃動、閃光；動作越少越好。
+  範例：Wide shot, static camera, a quiet lakeside cabin at night, soft moonlight on still water, faint mist drifting slowly.
+  Extremely slow push-in. Low contrast, muted deep blue and warm cream palette. Audio: gentle water lapping, soft night insects.
+  no subtitles, no on-screen text, no sudden motion.
