@@ -1,6 +1,6 @@
 # Verified open-source engines (2026)
 
-Engineering reference for the v5.0 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees. The stack stays **$0**. Paid promo / SaaS tools such as Sollo, Skool, and paid dubbing services are forbidden.
+Engineering reference for the v6.0 skill suite. Prefer actively maintained projects with a clear license. This repository’s `scripts/` are original code; do not paste from unlicensed or non-commercial trees. The stack stays **$0**. Paid promo / SaaS tools such as Sollo, Skool, and paid dubbing services are forbidden.
 
 Licenses below were checked against upstream LICENSE files and project docs in December 2026. Re-read the upstream license before shipping a derivative.
 
