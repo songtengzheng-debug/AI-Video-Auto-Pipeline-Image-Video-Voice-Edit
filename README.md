@@ -1,23 +1,13 @@
 # 影片生成全自動流程｜圖片、影片、配音、剪輯 Skill
 
-從選題、劇本、畫面、配音到剪輯上傳，照檔案順序做就能產出可營利的 YouTube 影片。
-
-## 功能
-
-- 選題拆爆款：先下載參考片，用 30fps 數值量測找真爆點
-- 劇本、分鏡、三視圖、首幀、影片生成、圖片
-- 配音、音樂音效、剪輯字幕
-- 品管防穿幫、標題封面、上傳復盤、營利檢查
-- 打鬥特效、70 種風格庫、專業小抄
-- 全套 **700** 組專業提示詞
+每一步都從至少 50 份頂尖來源濃縮成一份精簡檔（主模板＋3–5 個變體）。內含 70 種風格庫與變體配對表；每份檔案開頭都有白話中文使用說明書。
 
 ## 怎麼用
 
-1. 先看 [`prompts-99/README_先看這個.md`](./prompts-99/README_先看這個.md)
-2. 先選風格：[`prompts-99/15_風格挑選庫.md`](./prompts-99/15_風格挑選庫.md)，再抄 [`prompts-99/16_專業小抄_配色角度焦段光線.md`](./prompts-99/16_專業小抄_配色角度焦段光線.md)
-3. 照 [`prompts-99/00_總流程地圖.md`](./prompts-99/00_總流程地圖.md) 的順序做
-4. 總入口與步驟對照見 [`SKILL.md`](./SKILL.md)
+1. 只讀 [`SKILL.md`](./SKILL.md) 與 [`steps/README_先看這個.md`](./steps/README_先看這個.md)。
+2. 在 [`steps/15_風格挑選庫.md`](./steps/15_風格挑選庫.md) 只選 1 種風格，並依配對表鎖定配音／音樂／剪輯／封面／特效變體。
+3. 做到哪一步，才打開 [`steps/`](./steps/) 裡對應的那一份步驟檔。
 
-程式寫動畫的獨立做法放在另一個倉庫：[Code-Animation-Generator](https://github.com/songtengzheng-debug/Code-Animation-Generator)。舊式簡陋 HTML／SVG／GSAP 火柴人禁止；不走該倉庫時，畫面用 AI 圖片／影片模型生成。
+程式寫動畫：[Code-Animation-Generator](https://github.com/songtengzheng-debug/Code-Animation-Generator)。原片＋動畫混剪：[Footage-Animation-Hybrid-Edit](https://github.com/songtengzheng-debug/Footage-Animation-Hybrid-Edit)。舊式簡陋 HTML／SVG／GSAP 火柴人禁止；不走程式動畫倉庫時，畫面用 AI 圖片／影片模型生成。
 
 授權見 [`LICENSE`](./LICENSE)。
